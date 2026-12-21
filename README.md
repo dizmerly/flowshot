@@ -1,6 +1,6 @@
 # Flowshot
 
-Fast first-person score-attack game in Godot 4.8 (GDScript). Current state: grey-box movement prototype.
+Built for former players of fast paced first person shooters. The goal is to make a game that is fast paced enough and difficult enough for people with good aim that it makes it fun enough to play even though that it is a single player game. 4.8 (GDScript). Current state: grey-box movement prototype.
 
 Run: open `project.godot` in Godot 4.8 and press F5.
 
