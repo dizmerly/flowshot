@@ -74,7 +74,7 @@ func _box(pos: Vector3, size: Vector3, color: Color, solid := true) -> CSGBox3D:
 	b.size = size
 	b.use_collision = solid
 	var m := StandardMaterial3D.new()
-	m.albedo_color = color
+	m.albedo_color = Color.from_hsv(0, 0, color.get_luminance()) if solid else color  # grey-box: solids grey, markings keep color
 	b.material = m
 	add_child(b)
 	return b
