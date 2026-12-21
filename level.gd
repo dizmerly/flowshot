@@ -39,12 +39,22 @@ func _ready() -> void:
 	_gate(0.0, Color(0.2, 1, 0.4))
 	_gate(-STREET_LENGTH, Color(1, 0.3, 0.3))
 
+	_surf_course()
+
 	player = preload("res://player.gd").new()
 	player.position = Vector3(0, 0.1, 6)
 	add_child(player)
 
 	var ui := CanvasLayer.new()
 	add_child(ui)
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(center)
+	var dot := ColorRect.new()
+	dot.custom_minimum_size = Vector2(4, 4)
+	dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	center.add_child(dot)
 	hud = Label.new()
 	hud.position = Vector2(12, 8)
 	hud.add_theme_font_size_override("font_size", 22)
@@ -86,6 +96,30 @@ func _ramp(pos: Vector3, angle_deg: float) -> void:
 	for dir in [1, -1]:
 		var r := _box(pos + Vector3(0, rise - 0.2, dir * length / 2 * cos(deg_to_rad(angle_deg)) / 2), Vector3(6, 0.4, length / 2 + 0.3), Color(0.85, 0.6, 0.3))
 		r.rotation_degrees.x = angle_deg * dir
+
+
+func _surf_course() -> void:
+	# Beside the street at x=60: stairs up to a 25 m platform, then four descending ridge-shaped surf ramps (60 deg faces).
+	var x := 60.0
+	for k in range(1, 21):
+		_box(Vector3(x, 0.6 * k, 2.0 * (20 - k) + 1.0), Vector3(6, 1.2 * k, 2), Color(0.5, 0.5, 0.5))
+	_box(Vector3(x, 24.5, -10), Vector3(16, 1, 20), Color(0.5, 0.5, 0.5))  # start platform, top at y=25
+	var length := 48.0
+	var pitch := 7.0
+	var half_w := 8.0
+	var h := half_w * tan(deg_to_rad(60.0))
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.5, 0.5, 0.5)
+	for i in 4:
+		var r := CSGPolygon3D.new()
+		r.polygon = PackedVector2Array([Vector2(-half_w, -h), Vector2(0, 0), Vector2(half_w, -h)])
+		r.depth = length
+		r.use_collision = true
+		r.material = m
+		r.position = Vector3(x, 25.0 - 8.0 * i, -20.0 - 62.0 * i)  # apex line starts here, extrudes toward -Z
+		r.rotation_degrees.x = -pitch
+		add_child(r)
+	_box(Vector3(x, -0.5, -260), Vector3(40, 1, 100), Color(0.5, 0.5, 0.5))  # landing area
 
 
 func _gate(z: float, color: Color) -> void:

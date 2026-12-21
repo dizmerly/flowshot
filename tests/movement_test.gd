@@ -24,5 +24,10 @@ func _init() -> void:
 		g = P.apply_friction(g, 6.0, 3.0, dt)
 	ok = ok and g.length() < 0.01
 
-	print("movement_test: %s" % ("PASS" if ok else "FAIL"))
+	# Rope: outward velocity beyond the length is removed, tangential kept; inside the length nothing changes.
+	var pulled: Vector3 = P.rope_constrain(Vector3(10, 5, 0), Vector3(5, 0, 0), Vector3.ZERO, 4.0)
+	ok = ok and pulled.is_equal_approx(Vector3(0, 5, 0))
+	ok = ok and P.rope_constrain(Vector3(10, 0, 0), Vector3(3, 0, 0), Vector3.ZERO, 4.0) == Vector3(10, 0, 0)
+
+	print("movement_test:%s" % ("PASS" if ok else "FAIL"))
 	quit(0 if ok else 1)

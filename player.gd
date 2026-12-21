@@ -21,7 +21,10 @@ var slide_friction := 1.0
 var wall_jump_push := 6.0
 var mantle_max_height := 1.5
 var grapple_range := 30.0
-var grapple_pull := 25.0
+var grapple_pull := 60.0
+var bob_amount := 0.05
+var bob_freq := 1.6  # stride cycles per second at 10 m/s
+var land_shake := 1.0
 var auto_hop := true
 
 var spawn := Vector3.ZERO
@@ -32,6 +35,13 @@ var wall_normal := Vector3.ZERO
 var wall_timer := 0.0
 var grapple_point = null  # Vector3 while hooked
 var rope_mesh := ImmediateMesh.new()
+var rope_len := 0.0
+var cam_height := 1.6
+var bob_phase := 0.0
+var bob_w := 0.0  # 0..1, how much ground-running bob is active
+var trauma := 0.0
+var was_floor := false
+var legs: Array[Node3D] = []
 
 
 static func accelerate(vel: Vector3, wishdir: Vector3, wishspeed: float, accel: float, delta: float, cap := INF) -> Vector3:
@@ -48,6 +58,15 @@ static func apply_friction(vel: Vector3, friction: float, stop: float, delta: fl
 		return Vector3.ZERO
 	var drop := maxf(speed, stop) * friction * delta
 	return vel * (maxf(speed - drop, 0.0) / speed)
+
+
+static func rope_constrain(vel: Vector3, pos: Vector3, anchor: Vector3, length: float) -> Vector3:
+	# Beyond the rope length, drop the outward radial velocity so the player swings instead of stretching it.
+	var d := pos - anchor
+	if d.length() <= length:
+		return vel
+	var n := d.normalized()
+	return vel - n * maxf(vel.dot(n), 0.0)
 
 
 func jump_velocity(height: float) -> float:
@@ -70,6 +89,23 @@ func _ready() -> void:
 	camera.fov = fov
 	camera.near = 0.05
 	add_child(camera)
+
+	var leg_mat := StandardMaterial3D.new()
+	leg_mat.albedo_color = Color(0.5, 0.5, 0.5)
+	for side in [-1, 1]:
+		var hip := Node3D.new()
+		hip.position = Vector3(side * 0.15, 0.9, -0.12)
+		var leg := MeshInstance3D.new()
+		var cap := CapsuleMesh.new()
+		cap.radius = 0.09
+		cap.height = 0.8
+		leg.mesh = cap
+		leg.material_override = leg_mat
+		leg.position.y = -0.4
+		leg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		hip.add_child(leg)
+		add_child(hip)
+		legs.append(hip)
 
 	var rope := MeshInstance3D.new()
 	rope.mesh = rope_mesh
@@ -131,7 +167,7 @@ func _physics_process(delta: float) -> void:
 
 	if on_floor:
 		air_jumps = 1
-	if is_on_wall_only():
+	if is_on_wall_only() and get_wall_normal().y <= 0.2:  # steep slopes are surf ramps, not wall-jump walls
 		wall_normal = get_wall_normal()
 		wall_timer = 0.2  # short grace window so wall jumps don't need frame-perfect timing
 	wall_timer -= delta
@@ -168,11 +204,16 @@ func _physics_process(delta: float) -> void:
 		hvel = accelerate(hvel, wishdir, wishspeed, air_accel, delta, air_cap)
 	velocity = Vector3(hvel.x, velocity.y - gravity * delta, hvel.z)
 
-	if wishdir != Vector3.ZERO and is_on_wall():
+	if wishdir != Vector3.ZERO and is_on_wall() and get_wall_normal().y <= 0.2:
 		_try_mantle(wishdir)
 	_update_grapple(delta, jump_pressed)
 
+	var pre_vy := velocity.y
 	move_and_slide()
+	var fall := -pre_vy - 6.0  # hops under 6 m/s (incl. bhop landings, ~7) give next to nothing
+	if is_on_floor() and not was_floor and fall > 0.0:
+		trauma = minf(trauma + clampf(fall / 15.0, 0.0, 1.0) * land_shake, 1.0)
+	was_floor = is_on_floor()
 	_update_camera(delta)
 
 
@@ -201,6 +242,7 @@ func _update_grapple(delta: float, jump_pressed: bool) -> void:
 		var hit := get_world_3d().direct_space_state.intersect_ray(q)
 		if not hit.is_empty():
 			grapple_point = hit.position
+			rope_len = from.distance_to(grapple_point)
 			air_jumps = 1
 	if Input.is_action_just_released("grapple") or jump_pressed:
 		grapple_point = null
@@ -208,7 +250,10 @@ func _update_grapple(delta: float, jump_pressed: bool) -> void:
 	rope_mesh.clear_surfaces()
 	if grapple_point == null:
 		return
-	velocity += (grapple_point - camera.global_position).normalized() * grapple_pull * delta
+	var cam_pos := camera.global_position
+	velocity += (grapple_point - cam_pos).normalized() * grapple_pull * delta
+	rope_len = maxf(minf(rope_len, cam_pos.distance_to(grapple_point)) - grapple_pull * 0.15 * delta, 2.0)  # reel in
+	velocity = rope_constrain(velocity, cam_pos, grapple_point, rope_len)
 	rope_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 	rope_mesh.surface_add_vertex(camera.global_position + Vector3.DOWN * 0.3)
 	rope_mesh.surface_add_vertex(grapple_point)
@@ -219,4 +264,25 @@ func _update_camera(delta: float) -> void:
 	var hspeed := Vector2(velocity.x, velocity.z).length()
 	var target_fov := fov + clampf((hspeed - sprint_speed) / 15.0, 0.0, 1.0) * fov_stretch
 	camera.fov = lerpf(camera.fov, target_fov, 8.0 * delta)
-	camera.position.y = lerpf(camera.position.y, 1.0 if sliding else 1.6, 12.0 * delta)
+	cam_height = lerpf(cam_height, 1.0 if sliding else 1.6, 12.0 * delta)
+
+	bob_phase += TAU * bob_freq * hspeed / 10.0 * delta
+	var running := is_on_floor() and not sliding and hspeed > 1.0
+	bob_w = lerpf(bob_w, 1.0 if running else 0.0, 8.0 * delta)
+	var bob := bob_amount * bob_w
+	camera.position = Vector3(cos(bob_phase) * 0.5 * bob, cam_height + sin(bob_phase * 2.0) * bob, 0)
+
+	trauma = maxf(trauma - delta / 0.25, 0.0)
+	var s := trauma * trauma
+	camera.h_offset = randf_range(-1, 1) * s * 0.15
+	camera.v_offset = randf_range(-1, 1) * s * 0.15
+	camera.rotation.z = randf_range(-1, 1) * s * 0.06
+
+	for i in legs.size():
+		var side := 1.0 if i == 0 else -1.0
+		var target := sin(bob_phase + (PI if i == 0 else 0.0)) * 0.7 * bob_w
+		if sliding:
+			target = 1.35
+		elif not is_on_floor():
+			target = 0.35 + 0.15 * side
+		legs[i].rotation.x = lerpf(legs[i].rotation.x, target, 15.0 * delta)

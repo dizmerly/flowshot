@@ -21,7 +21,10 @@ const VALUES := [
 	["wall_jump_push", 0.0, 20.0, 0.1],
 	["mantle_max_height", 0.0, 3.0, 0.05],
 	["grapple_range", 5.0, 80.0, 1.0],
-	["grapple_pull", 0.0, 80.0, 0.5],
+	["grapple_pull", 0.0, 150.0, 0.5],
+	["bob_amount", 0.0, 0.2, 0.005],
+	["bob_freq", 0.0, 5.0, 0.05],
+	["land_shake", 0.0, 3.0, 0.05],
 ]
 
 var player: Node
