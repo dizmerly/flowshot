@@ -122,7 +122,7 @@ func _laps() -> void:
 	check("finish without a start doesn't record a lap", game.last_lap == 0.0)
 	place(Vector3(-60, 3, 4), Vector3.INF, Vector3(0, 5, -200))  # over 1.6 m a tick through a 1 m gate
 	await ticks(40)
-	check("gates catch a player at 200 m/s", game.last_lap > 0.0 and game.lap_start < 0.0)
+	check("gates catch a player at 200 m/s, and 40 m takes 0.2 s of game time (%.3f)" % game.last_lap, absf(game.last_lap - 0.2) < 0.03 and game.lap_start < 0.0)
 
 
 func _score() -> void:

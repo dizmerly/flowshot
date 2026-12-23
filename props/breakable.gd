@@ -13,6 +13,7 @@ signal broken(prop: Breakable)
 const LAYER := 2  # own physics layer, so blast line-of-sight checks can look past other props
 
 @export var points := 100
+@export var smashable := false  ## The player can break it by running into it, and gets helped through the hole.
 
 var intact := true
 var bounds: AABB:  # local box around all meshes, measured on first use
@@ -53,4 +54,4 @@ func restore() -> void:
 func _set_intact(on: bool) -> void:
 	intact = on
 	visible = on
-	set_deferred("collision_layer", LAYER if on else 0)
+	collision_layer = LAYER if on else 0

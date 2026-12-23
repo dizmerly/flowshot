@@ -3,7 +3,7 @@
 # scene with a different size.
 #
 # To add one to a house: drag it onto the house's Shell node and slide it into a wall.
-# To change its size: set Opening in the Inspector.
+# To change its size: set Opening in the Inspector. Tick Smashable to let the player break it by running into it.
 
 @tool
 class_name WallOpening
@@ -13,10 +13,12 @@ extends CSGBox3D
 	set(v):
 		opening = v
 		_resize()
+@export var smashable := false  ## Can be broken by running into it. On for windows, off for doors.
 
 
 func _ready() -> void:
 	_resize()
+	$Pane.smashable = smashable
 
 
 func _resize() -> void:

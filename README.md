@@ -16,7 +16,7 @@ Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays 
 | `buildings/houses/` | Premade houses: cottage, two-storey, townhouse, ranch |
 | `buildings/lots/` | A house with its driveway, car, mailbox, trash can and fence, 20 m wide |
 | `buildings/parts/` | Windows, doors and stairs that cut their own hole |
-| `props/breakable/`, `props/solid/` | Cars, trash cans, mailboxes / street lamps, fences, sheds |
+| `props/breakable/`, `props/solid/` | Cars, trash cans, mailboxes, lamp lights / street lamps, fences, sheds |
 | `map_pieces/` | Road segments, driveway, road hump, surf ramp, lap gate, lighting |
 | `player/`, `weapons/`, `ui/`, `game/` | Player and movement, rocket launcher, HUD and tuning panel, scoring and lap rules |
 | `art/materials/`, `art/low_poly/` | Shared colors, and the mesh shapes all models are made of |
@@ -40,5 +40,5 @@ Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays 
 ## Tests
 
 ```
-for t in movement surf weapon map clip destruction fuzz; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
+for t in movement surf weapon map clip destruction window fuzz; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
 ```

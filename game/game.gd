@@ -13,6 +13,7 @@ var surf_start: Node3D
 var lap_start := -1.0
 var last_lap := 0.0
 var best_lap := INF
+var clock := 0.0  # simulated seconds, so a frame hitch can't stretch or shrink a lap
 
 @onready var hud: Hud = $HUD
 
@@ -36,10 +37,14 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var lap := "Lap: --"
 	if lap_start >= 0.0:
-		lap = "Lap: %.2f s" % (_now() - lap_start)
+		lap = "Lap: %.2f s" % (clock - lap_start)
 	elif last_lap > 0.0:
 		lap = "Last: %.2f s   Best: %.2f s" % [last_lap, best_lap]
 	hud.show_run(_speed(), lap)
+
+
+func _physics_process(delta: float) -> void:
+	clock += delta
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -49,10 +54,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 func _speed() -> float:
 	return Vector2(player.velocity.x, player.velocity.z).length()
-
-
-func _now() -> float:
-	return Time.get_ticks_msec() / 1000.0
 
 
 func _on_broken(prop: Breakable) -> void:
@@ -70,8 +71,8 @@ func _on_gate(body: Node3D, is_finish: bool) -> void:
 	if body != player:
 		return
 	if not is_finish:
-		lap_start = _now()
+		lap_start = clock
 	elif lap_start >= 0.0:
-		last_lap = _now() - lap_start
+		last_lap = clock - lap_start
 		best_lap = minf(best_lap, last_lap)
 		lap_start = -1.0

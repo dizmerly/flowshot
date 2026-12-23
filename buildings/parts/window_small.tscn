@@ -4,3 +4,4 @@
 
 [node name="WindowSmall" instance=ExtResource("1")]
 opening = Vector2(1, 1)
+smashable = true

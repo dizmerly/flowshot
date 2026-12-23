@@ -5,11 +5,11 @@
 # To change the feel: select the Player node and edit the values in the Inspector, or press F1 in game. No code needed.
 #
 # How to read it, top to bottom:
-#   1. Tuning values, grouped as Look, Ground, Air and Grapple
+#   1. Tuning values, grouped as Look, Ground, Air, Smashing and Grapple
 #   2. Small maths helpers (accelerate, friction, rope, clipping). These hold the Quake and Source physics.
 #   3. _physics_process: what happens each tick, in order. Start here.
 #   4. _ground_move and _air_move: moving without going through things. _air_move is what makes surfing work.
-#   5. Rocket jump (blast), mantle, grapple, camera
+#   5. Smashing through windows, rocket jump (blast), mantle, grapple, camera
 
 class_name Player
 extends CharacterBody3D
@@ -45,6 +45,9 @@ const CS_YAW := 0.022  # degrees per mouse count at sens 1, same as CS m_yaw
 @export_range(0, 20, 0.1) var wall_jump_push := 6.0
 @export_range(0, 3, 0.05) var mantle_max_height := 1.5
 @export var auto_hop := true  ## Hold Space to bunny hop.
+
+@export_group("Smashing")
+@export_range(1, 30, 0.5) var smash_speed := 5.0  ## How fast you must hit a window, straight on, to go through it.
 
 @export_group("Grapple")
 @export_range(5, 80, 1) var grapple_range := 30.0
@@ -191,6 +194,7 @@ func _physics_process(delta: float) -> void:
 	if wishdir != Vector3.ZERO and touching_wall:
 		_try_mantle(wishdir)
 	_update_grapple(delta, jump_pressed)
+	_smash_through(delta)
 
 	var pre_vy := velocity.y
 	var was_grounded := grounded
@@ -255,6 +259,44 @@ func _touch(normal: Vector3) -> void:
 		touching_wall = true
 	elif normal.y > 0.0 and normal.y < FLOOR_NORMAL_Y:
 		surfing = true
+
+
+func _smash_through(delta: float) -> void:
+	# Breaks a window just before the body reaches it, so the wall below never gets to stop you, and lines you up with
+	# the hole. Without that nudge you'd have to jump to within a few centimeters to fit.
+	var flat := Vector3(velocity.x, 0, velocity.z)
+	if flat.length() < smash_speed:
+		return
+	var reach := flat.normalized() * 1.5 + flat * delta
+	for height: float in [1.0, 1.6, 0.3]:
+		var from := global_position + Vector3.UP * height
+		var q := PhysicsRayQueryParameters3D.create(from, from + reach, collision_mask)
+		q.exclude = [get_rid()]
+		var hit := get_world_3d().direct_space_state.intersect_ray(q)
+		var pane := hit.get("collider") as Breakable
+		if pane == null or not pane.smashable:
+			continue
+		var closing: float = -flat.dot(hit.normal)
+		var gap: float = (from - hit.position).dot(hit.normal)
+		if closing < smash_speed or gap > 0.6 + closing * delta:  # 0.6: body radius plus how deep a pane sits in its wall
+			continue
+		pane.shatter(from)
+		trauma = minf(trauma + 0.3, 1.0)
+		_fit_through(pane)
+		return
+
+
+func _fit_through(pane: Breakable) -> void:
+	var room := pane.bounds.size / 2 - Vector3(0.42, 0.92, 0)  # half the hole minus half the body
+	if room.x < 0.0 or room.y < 0.0:
+		return  # too small to fit: it still breaks, but the wall stops you
+	var at := pane.to_local(global_position + Vector3.UP * 0.9)
+	var nudge := Vector3(clampf(at.x, -room.x, room.x) - at.x, clampf(at.y, -room.y, room.y) - at.y, 0)
+	var before := global_position.y
+	move_and_collide(pane.global_basis * nudge)
+	cam_height -= global_position.y - before  # the camera eases over instead of jumping
+	velocity.y = 1.0  # just enough hang time to clear the sill
+	grounded = false
 
 
 func blast(at: Vector3, radius: float, strength: float) -> void:

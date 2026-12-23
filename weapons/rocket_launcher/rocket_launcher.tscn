@@ -158,6 +158,19 @@ script = ExtResource("9_yxt4g")
 path = PackedVector3Array(-0.01368491, 0.088953495, -0.1, -0.064477354, 0.0627907, -0.125, -0.08434651, 0.031395353, -0.12, -0.088799454, 0.0146511635, -0.085, -0.08800659, 0.018837208, -0.02, -0.08434651, 0.031395353, 0.07, -0.08578843, 0.027209302, 0.13, -0.09, 0, 0.16, -0.08434651, -0.031395353, 0.165)
 radius = 0.0045
 
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_pfxm3"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("8_n2n38")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("9_yxt4g")
+path = PackedVector3Array(0.01368491, 0.088953495, -0.1, 0.064477354, 0.0627907, -0.125, 0.08434651, 0.031395353, -0.12, 0.088799454, 0.0146511635, -0.085, 0.08800659, 0.018837208, -0.02, 0.08434651, 0.031395353, 0.07, 0.08578843, 0.027209302, 0.13, 0.09, 0, 0.16, 0.08434651, -0.031395353, 0.165)
+radius = 0.0045
+
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_seuts"]
 resource_local_to_scene = false
 resource_name = ""
@@ -169,6 +182,19 @@ add_uv2 = false
 uv2_padding = 2.0
 script = ExtResource("9_yxt4g")
 path = PackedVector3Array(-0.01368491, 0.088953495, -0.1039, -0.064477354, 0.0627907, -0.138, -0.08657473, 0.024593022, -0.133, -0.089993924, 0.0010465117, -0.085, -0.089847766, 0.005232558, -0.02, -0.088224106, 0.0177907, 0.07, -0.0889658, 0.013604651, 0.117, -0.09, 0, 0.147, -0.08434651, -0.031395353, 0.152)
+radius = 0.0045
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_8kc6i"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("6_ff5h8")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("9_yxt4g")
+path = PackedVector3Array(0.01368491, 0.088953495, -0.1039, 0.064477354, 0.0627907, -0.138, 0.08657473, 0.024593022, -0.133, 0.089993924, 0.0010465117, -0.085, 0.089847766, 0.005232558, -0.02, 0.088224106, 0.0177907, 0.07, 0.0889658, 0.013604651, 0.117, 0.09, 0, 0.147, 0.08434651, -0.031395353, 0.152)
 radius = 0.0045
 
 [sub_resource type="PrimitiveMesh" id="PrimitiveMesh_4h5wh"]
@@ -224,6 +250,7 @@ cast_shadow = 0
 mesh = SubResource("PrimitiveMesh_2pr20")
 
 [node name="Vents" type="Node3D" parent="Model" unique_id=1484344544]
+transform = Transform3D(0.57357645, 0.81915206, 0, -0.81915206, 0.57357645, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Front" type="Node3D" parent="Model/Vents" unique_id=709168765]
 transform = Transform3D(1, 0, 0, 0, 0.9286646, 0.37092048, 0, -0.37092048, 0.9286646, 0, 0.06, -0.325)
@@ -319,13 +346,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.145, 0.215)
 cast_shadow = 0
 mesh = SubResource("PrimitiveMesh_87j0f")
 
-[node name="Wire1" type="MeshInstance3D" parent="Model" unique_id=2031274251]
+[node name="WireLeft1" type="MeshInstance3D" parent="Model" unique_id=2031274251]
 cast_shadow = 0
 mesh = SubResource("PrimitiveMesh_pen0y")
 
-[node name="Wire2" type="MeshInstance3D" parent="Model" unique_id=915372823]
+[node name="WireRight1" type="MeshInstance3D" parent="Model" unique_id=409427214]
+cast_shadow = 0
+mesh = SubResource("PrimitiveMesh_pfxm3")
+
+[node name="WireLeft2" type="MeshInstance3D" parent="Model" unique_id=915372823]
 cast_shadow = 0
 mesh = SubResource("PrimitiveMesh_seuts")
+
+[node name="WireRight2" type="MeshInstance3D" parent="Model" unique_id=1529256990]
+cast_shadow = 0
+mesh = SubResource("PrimitiveMesh_8kc6i")
 
 [node name="Tube" type="MeshInstance3D" parent="Model" unique_id=1170264877]
 cast_shadow = 0

@@ -46,9 +46,11 @@ flowchart LR
 
 ![Three lots](docs/images/lots.jpg)
 
-**Props** (`props/`): car, trash can and mailbox break. The street lamp, fence and shed are solid.
+**Props** (`props/`): car, trash can and mailbox break. The fence and shed are solid. A street lamp's pole is solid, so you can always grapple it, but its light breaks.
 
 ![Props](docs/images/props.jpg)
+
+<img src="docs/images/lamp.jpg" alt="Street lamp with a breakable light" width="450">
 
 ### Drop-in parts
 
@@ -56,12 +58,30 @@ flowchart LR
 
 Drag `window.tscn`, `door.tscn` or `stairs.tscn` onto a house's **Shell** node and move it into place. Windows and doors cut their own hole in the wall. Stairs cut their own hole in the floor above.
 
+## Running through windows
+
+Hit a window at 5 m/s or more and you go straight through, keep your speed and get the points.
+
+```mermaid
+flowchart LR
+  A[Running at a window] --> B{Fast enough,<br>straight on?}
+  B -- no --> C[It stops you]
+  B -- yes --> D[Glass breaks just<br>before you touch it]
+  D --> E{Do you fit?}
+  E -- yes --> F[You're nudged to line up<br>with the hole and fly through]
+  E -- no, small window --> G[It breaks,<br>the wall stops you]
+```
+
+The speed needed is **Smash Speed** on the player, also in F1. To let any other opening break this way, tick **Smashable** on it. Doors have it off.
+
 ## Your weapon
 
 | Sketch | In game |
 | --- | --- |
-| ![Launcher sketch](docs/images/sketch_launcher.jpg) | ![Launcher model, side](docs/images/launcher_side.jpg) ![Launcher model](docs/images/launcher.jpg) |
+| ![Launcher sketch](docs/images/sketch_launcher.jpg) | ![Launcher, left side](docs/images/launcher_side.jpg) ![Launcher, front left](docs/images/launcher.jpg) ![Launcher, front right](docs/images/launcher_right.jpg) |
 | ![Rocket sketch](docs/images/sketch_rocket.jpg) | ![Rocket model](docs/images/rocket.jpg) |
+
+The launcher is asymmetric on purpose: vents on the right, tube on the left, wires down both sides. To swing the vents further round, rotate **Vents** on Z.
 
 Both are in `weapons/rocket_launcher/`. Every piece is a named part under **Model**: click one and edit its numbers in the Inspector.
 
@@ -106,7 +126,7 @@ It also lets go if you jump, release the button, or the thing you hooked gets de
 
 | To change | Go to |
 | --- | --- |
-| Speed, jumps, air control, grapple | `player/player.tscn`, root node, Inspector |
+| Speed, jumps, air control, window smashing, grapple | `player/player.tscn`, root node, Inspector |
 | Fire rate, rocket speed, blast size, rocket jump | `weapons/rocket_launcher/rocket_launcher.tscn`, root node |
 | How much speed pays | `ui/hud.tscn`, Speed Bonus |
 | Points for one kind of prop | that prop's scene, Points |
@@ -121,8 +141,9 @@ F1 changes the first three while you play. **Save** there keeps your values for 
 | --- | --- |
 | `clip_test` | Getting through or stuck in walls, corners, floors, ceilings, ramps, houses and stairs at up to 200 m/s |
 | `destruction_test` | Rockets, splash, 30 breaks at once, resets, laps, saved settings |
+| `window_test` | Going through windows at angles, off-center, falling, from inside, at 200 m/s, and what must not break |
 | `fuzz_test` | A bot mashing random buttons for six minutes of game time |
 | `movement_test` | The physics maths, including 20,000 random collisions |
 | `surf_test`, `weapon_test`, `map_test` | The surf course, weapon and grapple in real situations, and every map loading properly |
 
-Bugs these tests found, now fixed: a lip that blocked the stairs, score popups running off the top of the screen, and rockets still flying after a reset.
+Bugs these tests found, now fixed: a lip that blocked the stairs, score popups running off the top of the screen, rockets still flying after a reset, and a lap timer that a frame hitch could throw off.
