@@ -1,5 +1,6 @@
 # LOW POLY LATHE
-# An outline spun around an axis, like a pot on a wheel. Used for the launcher barrel, its collar, and the rocket body.
+# An outline spun around an axis, like a pot on a wheel. Used for the launcher barrel, its collar, the rocket body
+# and the street lamp's light.
 # Each Profile point is (distance from the center, height), listed from the bottom up. Turning back down inside makes a
 # hollow bore.
 

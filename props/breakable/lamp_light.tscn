@@ -1,18 +1,17 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://props/breakable.gd" id="1"]
-[ext_resource type="Script" path="res://art/low_poly/low_poly_prism.gd" id="2"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_lathe.gd" id="2"]
 [ext_resource type="Material" path="res://art/materials/breakable.tres" id="3"]
 
 [sub_resource type="PrimitiveMesh" id="mesh"]
 material = ExtResource("3")
 script = ExtResource("2")
-bottom_radius = 0.28
-top_radius = 0.14
-height = 0.35
+profile = PackedVector2Array(0, -0.24, 0.13, -0.217, 0.24, -0.144, 0.3, 0, 0, 0)
+sides = 12
 
 [sub_resource type="BoxShape3D" id="shape"]
-size = Vector3(0.5, 0.35, 0.5)
+size = Vector3(0.6, 0.24, 1)
 
 [node name="LampLight" type="StaticBody3D"]
 collision_layer = 2
@@ -20,7 +19,9 @@ collision_mask = 0
 script = ExtResource("1")
 
 [node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1.7, 0, 0, 0)
 mesh = SubResource("mesh")
 
 [node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
 shape = SubResource("shape")

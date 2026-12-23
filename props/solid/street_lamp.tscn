@@ -18,4 +18,4 @@ size = Vector3(0.25, 0.25, 3)
 material = ExtResource("1_thcre")
 
 [node name="Light" parent="." instance=ExtResource("light")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 2.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.675, 2.4)
