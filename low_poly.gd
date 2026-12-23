@@ -24,6 +24,54 @@ static func taper(bottom: Vector2, top: Vector2, height: float, top_z := 0.0) ->
 	return _loft(lo, hi)
 
 
+## Shape spun around the Y axis, for barrels and rings. Profile points are (radius, y), walked with the outside on the left
+## when going up, so start at the bottom. A profile that turns back down inside makes a bore.
+static func lathe(profile: PackedVector2Array, sides := 10) -> ArrayMesh:
+	var rings: Array[PackedVector3Array] = []
+	for p in profile:
+		var ring := PackedVector3Array()
+		for i in sides:
+			var a := TAU * (i + 0.5) / sides
+			ring.append(Vector3(cos(a) * p.x, p.y, sin(a) * p.x))
+		rings.append(ring)
+	return _skin(rings, false)
+
+
+## Pipe or wire following a path.
+static func pipe(path: PackedVector3Array, radius: float, sides := 5) -> ArrayMesh:
+	var rings: Array[PackedVector3Array] = []
+	var side := Vector3.ZERO
+	for i in path.size():
+		var along := (path[mini(i + 1, path.size() - 1)] - path[maxi(i - 1, 0)]).normalized()
+		# Carry the previous ring's direction forward so the pipe doesn't twist between bends.
+		var guide := side if side != Vector3.ZERO else (Vector3.RIGHT if absf(along.x) < 0.9 else Vector3.UP)
+		side = (guide - along * guide.dot(along)).normalized()
+		var up := side.cross(along)
+		var ring := PackedVector3Array()
+		for k in sides:
+			var a := TAU * k / sides
+			ring.append(path[i] + (side * cos(a) + up * sin(a)) * radius)
+		rings.append(ring)
+	return _skin(rings, true)
+
+
+static func _skin(rings: Array[PackedVector3Array], caps: bool) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var n := rings[0].size()
+	for r in rings.size() - 1:
+		for i in n:
+			var j := (i + 1) % n
+			_tri(st, rings[r][i], rings[r + 1][i], rings[r + 1][j])
+			_tri(st, rings[r][i], rings[r + 1][j], rings[r][j])
+	if caps:
+		var last := rings[rings.size() - 1]
+		for i in range(1, n - 1):
+			_tri(st, last[0], last[i + 1], last[i])
+			_tri(st, rings[0][0], rings[0][i], rings[0][i + 1])
+	return st.commit()
+
+
 static func _loft(lo: PackedVector3Array, hi: PackedVector3Array) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
