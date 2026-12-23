@@ -11,7 +11,7 @@ What's in the project, how it fits together, and where to click to change it. Co
 | `maps/sample_street.tscn` (F5) | `maps/movement_gym.tscn` |
 | --- | --- |
 | ![Sample street from above](docs/images/sample_street.jpg) | ![Surf course from above](docs/images/surf_course.jpg) |
-| Three house types, street lamps, cars at the curb and in driveways | Fences, humps and the surf course. Press T to jump to the ramps |
+| 740 m of winding street with 60 houses of three types, street lamps, cars at the curb and in driveways | Fences, humps and the surf course. Press T to jump to the ramps |
 
 To start your own, duplicate `maps/map_template.tscn`, drag pieces in, and press F6.
 
@@ -32,10 +32,13 @@ flowchart LR
   M[mailbox] --> L
   T[trash can] --> L
   DR[driveway] --> L
-  L --> MAP[your map]
-  R[road segment] --> MAP
-  LA[street lamp] --> MAP
-  C --> MAP
+  R[road segment] --> ST[Street]
+  RC[road curve] --> ST
+  L --> ST
+  ST --> MAP
+  LA[street lamp] --> ST
+  C --> ST
+  MAP[your map]
 ```
 
 **Houses** (`buildings/houses/`): cottage, two-storey, townhouse, ranch. All are hollow, so you can go in through anything you break.
@@ -57,6 +60,23 @@ flowchart LR
 ![Inside the two-storey house](docs/images/inside.jpg)
 
 Drag `window.tscn`, `door.tscn` or `stairs.tscn` onto a house's **Shell** node and move it into place. Windows and doors cut their own hole in the wall. Stairs cut their own hole in the floor above.
+
+## Shaping the street
+
+![A bend in the sample street](docs/images/street_curve.jpg)
+
+Open `maps/sample_street.tscn` and look under **Street** in the Scene dock. Each piece of road starts where the one above it ends, and holds its own houses, lamps and cars.
+
+| To do this | Do this |
+| --- | --- |
+| Bend a curve more, less, or the other way | Click it, change **Angle** (plus is right, minus is left) and **Radius** |
+| Make the street longer | Duplicate a Straight piece (Ctrl+D, or Cmd+D on a Mac). Its houses come with it |
+| Add a curve | Drag `map_pieces/road_curve.tscn` onto **Street**, then drag it up or down the list |
+| Move a house or car | Drag it, or put it under a different piece |
+
+Everything after the piece you changed moves along with it. Two things you still check yourself: houses can end up overlapping after you re-bend a curve, and **Ground/Grass** may need to be bigger. `street_test` finds both.
+
+To use this in your own map, add a Node3D, attach `map_pieces/street.gd`, and drop road pieces under it.
 
 ## Running through windows
 
@@ -142,6 +162,7 @@ F1 changes the first three while you play. **Save** there keeps your values for 
 | `clip_test` | Getting through or stuck in walls, corners, floors, ceilings, ramps, houses and stairs at up to 200 m/s |
 | `destruction_test` | Rockets, splash, 30 breaks at once, resets, laps, saved settings |
 | `window_test` | Going through windows at angles, off-center, falling, from inside, at 200 m/s, and what must not break |
+| `street_test` | Curves from 5 to 180 degrees, editing the street, overlapping houses, and full runs from start to finish |
 | `fuzz_test` | A bot mashing random buttons for six minutes of game time |
 | `movement_test` | The physics maths, including 20,000 random collisions |
 | `surf_test`, `weapon_test`, `map_test` | The surf course, weapon and grapple in real situations, and every map loading properly |

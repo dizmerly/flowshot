@@ -31,7 +31,7 @@ func run() -> void:
 					p.launcher.fire()
 				await ticks(30)
 				top = maxf(top, p.velocity.length())
-				if p.global_position.y < -1.0 and absf(p.global_position.x) < 50 and p.global_position.z > -170 and p.global_position.z < 20:
+				if p.global_position.y < -1.0 and under_floor():
 					fell += 1
 					place(p.spawn)
 				if step % 20 == 19:
@@ -40,3 +40,10 @@ func run() -> void:
 			for a: String in ACTIONS:
 				Input.action_release(a)
 			check("%s seed %d: %d s of mashing, top speed %.0f m/s, fell through %d, stuck %d" % [file, run_seed, SECONDS, top, fell, stuck], not tunnelled() and fell == 0 and stuck == 0)
+
+
+## Below the map with something solid overhead. Dropping off the edge of the map is fine, falling through it is not.
+func under_floor() -> bool:
+	var q := PhysicsRayQueryParameters3D.create(p.global_position, p.global_position + Vector3.UP * 40.0, 1)
+	q.exclude = [p.get_rid()]
+	return not p.get_world_3d().direct_space_state.intersect_ray(q).is_empty()

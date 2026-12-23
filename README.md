@@ -17,7 +17,7 @@ Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays 
 | `buildings/lots/` | A house with its driveway, car, mailbox, trash can and fence, 20 m wide |
 | `buildings/parts/` | Windows, doors and stairs that cut their own hole |
 | `props/breakable/`, `props/solid/` | Cars, trash cans, mailboxes, lamp lights / street lamps, fences, sheds |
-| `map_pieces/` | Road segments, driveway, road hump, surf ramp, lap gate, lighting |
+| `map_pieces/` | Road segments, road curves, driveway, road hump, surf ramp, lap gate, lighting |
 | `player/`, `weapons/`, `ui/`, `game/` | Player and movement, rocket launcher, HUD and tuning panel, scoring and lap rules |
 | `art/materials/`, `art/low_poly/` | Shared colors, and the mesh shapes all models are made of |
 | `tests/` | Automated checks |
@@ -25,7 +25,7 @@ Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays 
 ## Building a map
 
 1. Duplicate `maps/map_template.tscn` and open the copy.
-2. Drag lots, houses, props and road segments from the FileSystem dock into the 3D view. Turn on grid snap (Y). Road segments and lots are 20 m long, and fronts face +Z (the blue arrow).
+2. Drag lots, houses, props and road segments from the FileSystem dock into the 3D view. Turn on grid snap (Y). Lots are 20 m wide, and fronts face +Z (the blue arrow). For a road that joins itself up, see [Shaping the street](documentation.md#shaping-the-street).
 3. Press F6. Anything breakable scores by itself, with no wiring.
 
 ## Common edits
@@ -40,5 +40,5 @@ Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays 
 ## Tests
 
 ```
-for t in movement surf weapon map clip destruction window fuzz; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
+for t in movement surf weapon map clip destruction window street fuzz; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
 ```

@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_pieces/road_curve.gd" id="1"]
+[ext_resource type="Material" path="res://art/materials/road.tres" id="2"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="3"]
+[ext_resource type="Material" path="res://art/materials/pale.tres" id="4"]
+
+[node name="RoadCurve" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Asphalt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.02, 0)
+material_override = ExtResource("2")
+
+[node name="SidewalkInside" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.02, 0)
+material_override = ExtResource("3")
+
+[node name="SidewalkOutside" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.02, 0)
+material_override = ExtResource("3")
+
+[node name="Dashes" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0.03, 0)
+material_override = ExtResource("4")
+
+[node name="End" type="Marker3D" parent="."]
