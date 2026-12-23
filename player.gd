@@ -1,6 +1,9 @@
 extends CharacterBody3D
 ## Quake-style first-person movement. Every tuning value is a plain var so the F1 panel can edit it live.
 
+signal run_reset  # R pressed
+
+const FLOOR_NORMAL_Y := 0.7  # steeper than this (about 45 deg) can't be stood on, same as Source
 const CS_YAW := 0.022  # degrees per mouse count at sens 1, same as CS m_yaw
 
 var sensitivity := 1.0
@@ -21,7 +24,14 @@ var slide_friction := 1.0
 var wall_jump_push := 6.0
 var mantle_max_height := 1.5
 var grapple_range := 30.0
-var grapple_pull := 60.0
+var grapple_reel := 6.0  # m/s the rope always shortens by, whatever gravity does
+var grapple_pull := 25.0  # extra acceleration on top of the reel
+var grapple_break_dist := 3.0
+var rocket_speed := 45.0
+var fire_interval := 0.7
+var blast_radius := 4.5
+var rocket_knockback := 14.0
+var speed_bonus := 1.0  # extra score multiplier per 10 m/s
 var bob_amount := 0.05
 var bob_freq := 1.6  # stride cycles per second at 10 m/s
 var land_shake := 1.0
@@ -34,13 +44,16 @@ var sliding := false
 var wall_normal := Vector3.ZERO
 var wall_timer := 0.0
 var grapple_point = null  # Vector3 while hooked
+var grapple_target: Object  # what the hook is in
 var rope_mesh := ImmediateMesh.new()
-var rope_len := 0.0
 var cam_height := 1.6
 var bob_phase := 0.0
 var bob_w := 0.0  # 0..1, how much ground-running bob is active
 var trauma := 0.0
-var was_floor := false
+var grounded := false
+var surfing := false  # touching a slope too steep to stand on
+var touching_wall := false
+var launcher := Launcher.new()
 var legs: Array[Node3D] = []
 
 
@@ -60,13 +73,28 @@ static func apply_friction(vel: Vector3, friction: float, stop: float, delta: fl
 	return vel * (maxf(speed - drop, 0.0) / speed)
 
 
-static func rope_constrain(vel: Vector3, pos: Vector3, anchor: Vector3, length: float) -> Vector3:
-	# Beyond the rope length, drop the outward radial velocity so the player swings instead of stretching it.
-	var d := pos - anchor
-	if d.length() <= length:
-		return vel
-	var n := d.normalized()
-	return vel - n * maxf(vel.dot(n), 0.0)
+static func rope_reel(vel: Vector3, pos: Vector3, anchor: Vector3, reel: float) -> Vector3:
+	# The rope is always taut and shortening: closing speed never drops below `reel`, sideways speed is untouched.
+	# That holds against gravity at any reel speed, so a slow reel still lifts you, and each swing ends higher.
+	var n := (anchor - pos).normalized()
+	return vel + n * maxf(reel - vel.dot(n), 0.0)
+
+
+static func clip_planes(vel: Vector3, planes: Array[Vector3]) -> Vector3:
+	# Source's TryPlayerMove clipping: slide along the first plane that leaves us clear of the others, else the crease.
+	for i in planes.size():
+		var out := vel - planes[i] * minf(vel.dot(planes[i]), 0.0)
+		var clear := true
+		for j in planes.size():
+			if j != i and out.dot(planes[j]) < -0.001:
+				clear = false
+				break
+		if clear:
+			return out
+	if planes.size() == 2:
+		var crease := planes[0].cross(planes[1]).normalized()
+		return crease * vel.dot(crease)
+	return Vector3.ZERO
 
 
 func jump_velocity(height: float) -> float:
@@ -89,6 +117,8 @@ func _ready() -> void:
 	camera.fov = fov
 	camera.near = 0.05
 	add_child(camera)
+	launcher.player = self
+	camera.add_child(launcher)
 
 	var leg_mat := StandardMaterial3D.new()
 	leg_mat.albedo_color = Color(0.5, 0.5, 0.5)
@@ -96,10 +126,7 @@ func _ready() -> void:
 		var hip := Node3D.new()
 		hip.position = Vector3(side * 0.15, 0.9, -0.12)
 		var leg := MeshInstance3D.new()
-		var cap := CapsuleMesh.new()
-		cap.radius = 0.09
-		cap.height = 0.8
-		leg.mesh = cap
+		leg.mesh = LowPoly.prism(0.07, 0.11, 0.8)
 		leg.material_override = leg_mat
 		leg.position.y = -0.4
 		leg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
@@ -116,6 +143,8 @@ func _ready() -> void:
 	rope.material_override = rope_mat
 	add_child(rope)
 
+	collision_mask = 1 | Breakable.LAYER
+	floor_max_angle = acos(FLOOR_NORMAL_Y)
 	floor_snap_length = 0.3
 	spawn = global_position
 	Input.use_accumulated_input = false
@@ -139,6 +168,11 @@ func _bind_inputs() -> void:
 	var rmb := InputEventMouseButton.new()
 	rmb.button_index = MOUSE_BUTTON_RIGHT
 	InputMap.action_add_event("grapple", rmb)
+	if not InputMap.has_action("fire"):
+		InputMap.add_action("fire")
+		var lmb := InputEventMouseButton.new()
+		lmb.button_index = MOUSE_BUTTON_LEFT
+		InputMap.action_add_event("fire", lmb)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -153,22 +187,21 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("respawn") or global_position.y < -30.0:
-		global_position = spawn
-		velocity = Vector3.ZERO
-		grapple_point = null
+		teleport(spawn)
+		if Input.is_action_just_pressed("respawn"):
+			run_reset.emit()
 
 	var input := Input.get_vector("left", "right", "forward", "back")
 	var wishdir := (transform.basis * Vector3(input.x, 0, input.y)).normalized()
 	var wishspeed := sprint_speed if Input.is_action_pressed("sprint") else run_speed
 	var hvel := Vector3(velocity.x, 0, velocity.z)
-	var on_floor := is_on_floor()
+	var on_floor := grounded
 	var jump_pressed := Input.is_action_just_pressed("jump")
 	var wants_jump := jump_pressed or (auto_hop and Input.is_action_pressed("jump"))
 
 	if on_floor:
 		air_jumps = 1
-	if is_on_wall_only() and get_wall_normal().y <= 0.2:  # steep slopes are surf ramps, not wall-jump walls
-		wall_normal = get_wall_normal()
+	if touching_wall and not on_floor:
 		wall_timer = 0.2  # short grace window so wall jumps don't need frame-perfect timing
 	wall_timer -= delta
 
@@ -204,22 +237,92 @@ func _physics_process(delta: float) -> void:
 		hvel = accelerate(hvel, wishdir, wishspeed, air_accel, delta, air_cap)
 	velocity = Vector3(hvel.x, velocity.y - gravity * delta, hvel.z)
 
-	if wishdir != Vector3.ZERO and is_on_wall() and get_wall_normal().y <= 0.2:
+	if wishdir != Vector3.ZERO and touching_wall:
 		_try_mantle(wishdir)
 	_update_grapple(delta, jump_pressed)
 
 	var pre_vy := velocity.y
-	move_and_slide()
+	var was_grounded := grounded
+	touching_wall = false
+	surfing = false
+	if on_floor and velocity.y <= 0.0:
+		_ground_move()
+	else:
+		_air_move(delta)
 	var fall := -pre_vy - 6.0  # hops under 6 m/s (incl. bhop landings, ~7) give next to nothing
-	if is_on_floor() and not was_floor and fall > 0.0:
+	if grounded and not was_grounded and fall > 0.0:
 		trauma = minf(trauma + clampf(fall / 15.0, 0.0, 1.0) * land_shake, 1.0)
-	was_floor = is_on_floor()
 	_update_camera(delta)
+
+
+func teleport(to: Vector3) -> void:
+	global_position = to
+	velocity = Vector3.ZERO
+	grapple_point = null
+	grounded = false
+
+
+func _ground_move() -> void:
+	move_and_slide()
+	grounded = is_on_floor()
+	if is_on_wall():
+		_touch(get_wall_normal())
+
+
+func _air_move(delta: float) -> void:
+	# Port of Source's TryPlayerMove. Godot's move_and_slide treats a steep slope as a wall: it cancels the push into
+	# the slope and leaves gravity in `velocity`, so you drop down a surf ramp. Clipping velocity against the slope
+	# instead turns gravity and strafe input into speed along it, which is all surfing is.
+	grounded = false
+	var planes: Array[Vector3] = []
+	var start := velocity
+	var before := velocity  # velocity when the current set of planes started building up
+	var time_left := delta
+	for bump in 4:
+		var motion := velocity * time_left
+		var hit := move_and_collide(motion)
+		if hit == null:
+			return
+		if hit.get_travel().length() > 0.001:
+			planes.clear()
+			before = velocity
+		time_left *= clampf(hit.get_remainder().length() / maxf(motion.length(), 0.00001), 0.0, 1.0)
+		var n := hit.get_normal()
+		_touch(n)
+		planes.append(n)
+		velocity = clip_planes(before, planes)
+		if n.y >= FLOOR_NORMAL_Y and velocity.y < 2.7:  # Source: rising faster than this never counts as landed
+			grounded = true
+		if velocity.dot(start) <= 0.0:  # don't jitter back and forth in corners
+			velocity = Vector3.ZERO
+			return
+
+
+func _touch(normal: Vector3) -> void:
+	if absf(normal.y) <= 0.2:
+		wall_normal = normal
+		touching_wall = true
+	elif normal.y > 0.0 and normal.y < FLOOR_NORMAL_Y:
+		surfing = true
+
+
+func blast(at: Vector3, radius: float, strength: float) -> void:
+	# Rocket jump: push away from the blast, full strength at contact and half at the edge. Never hurts you.
+	var center := global_position + Vector3.UP * 0.9
+	var closest := global_position + Vector3.UP * clampf(at.y - global_position.y, 0.0, 1.8)
+	var dist := maxf(closest.distance_to(at) - 0.4, 0.0)
+	if dist > radius:
+		return
+	var falloff := 1.0 - 0.5 * dist / radius
+	velocity += (center - at).normalized() * strength * falloff
+	if velocity.y > 0.0:
+		grounded = false
+	trauma = minf(trauma + 0.4 * falloff, 1.0)
 
 
 func _try_mantle(wishdir: Vector3) -> void:
 	# Auto-vault: if a ledge sits within reach in front, pop up just enough to land on it, keeping forward speed.
-	var into := -get_wall_normal()
+	var into := -wall_normal
 	into.y = 0
 	if into.length() < 0.5 or wishdir.dot(into.normalized()) < 0.5:
 		return
@@ -240,9 +343,9 @@ func _update_grapple(delta: float, jump_pressed: bool) -> void:
 		var q := PhysicsRayQueryParameters3D.create(from, from - camera.global_basis.z * grapple_range)
 		q.exclude = [get_rid()]
 		var hit := get_world_3d().direct_space_state.intersect_ray(q)
-		if not hit.is_empty():
+		if not hit.is_empty() and from.distance_to(hit.position) > grapple_break_dist:
 			grapple_point = hit.position
-			rope_len = from.distance_to(grapple_point)
+			grapple_target = hit.collider
 			air_jumps = 1
 	if Input.is_action_just_released("grapple") or jump_pressed:
 		grapple_point = null
@@ -251,9 +354,12 @@ func _update_grapple(delta: float, jump_pressed: bool) -> void:
 	if grapple_point == null:
 		return
 	var cam_pos := camera.global_position
+	var hook_gone: bool = grapple_target is Breakable and not grapple_target.intact
+	if hook_gone or cam_pos.distance_to(grapple_point) <= grapple_break_dist:
+		grapple_point = null  # let go on arrival and keep the speed
+		return
 	velocity += (grapple_point - cam_pos).normalized() * grapple_pull * delta
-	rope_len = maxf(minf(rope_len, cam_pos.distance_to(grapple_point)) - grapple_pull * 0.15 * delta, 2.0)  # reel in
-	velocity = rope_constrain(velocity, cam_pos, grapple_point, rope_len)
+	velocity = rope_reel(velocity, cam_pos, grapple_point, grapple_reel)
 	rope_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 	rope_mesh.surface_add_vertex(camera.global_position + Vector3.DOWN * 0.3)
 	rope_mesh.surface_add_vertex(grapple_point)
@@ -267,7 +373,7 @@ func _update_camera(delta: float) -> void:
 	cam_height = lerpf(cam_height, 1.0 if sliding else 1.6, 12.0 * delta)
 
 	bob_phase += TAU * bob_freq * hspeed / 10.0 * delta
-	var running := is_on_floor() and not sliding and hspeed > 1.0
+	var running := grounded and not sliding and hspeed > 1.0
 	bob_w = lerpf(bob_w, 1.0 if running else 0.0, 8.0 * delta)
 	var bob := bob_amount * bob_w
 	camera.position = Vector3(cos(bob_phase) * 0.5 * bob, cam_height + sin(bob_phase * 2.0) * bob, 0)
@@ -283,6 +389,6 @@ func _update_camera(delta: float) -> void:
 		var target := sin(bob_phase + (PI if i == 0 else 0.0)) * 0.7 * bob_w
 		if sliding:
 			target = 1.35
-		elif not is_on_floor():
+		elif not grounded:
 			target = 0.35 + 0.15 * side
 		legs[i].rotation.x = lerpf(legs[i].rotation.x, target, 15.0 * delta)

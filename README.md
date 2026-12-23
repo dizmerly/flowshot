@@ -4,6 +4,14 @@ Built for former players of fast paced first person shooters. The goal is to mak
 
 Run: open `project.godot` in Godot 4.8 and press F5.
 
-Controls: WASD move, Shift sprint, Space jump (hold to bunny hop, press in air to double jump or wall jump), Ctrl or C slide, E or right mouse grapple (hold), R respawn, F1 tuning panel, Esc free mouse.
+Controls: WASD move, Shift sprint, Space jump (hold to bunny hop, press in air to double jump or wall jump), Ctrl or C slide, E or right mouse grapple (hold), left mouse fire rocket (hold), R reset run, T jump to the surf course, F1 tuning panel, Esc free mouse.
 
-Movement self-test: `godot --headless --path . -s res://tests/movement_test.gd`
+Style: every object is low poly with flat-shaded facets (build them with `low_poly.gd`). Orange means breakable. The launcher and rocket are placeholders, swapped in `Launcher.build_model()` and `Rocket.build_model()`.
+
+Self-tests:
+
+```
+godot --headless --path . -s res://tests/movement_test.gd
+godot --headless --path . --fixed-fps 120 -s res://tests/surf_test.gd
+godot --headless --path . --fixed-fps 120 -s res://tests/weapon_test.gd
+```

@@ -24,10 +24,19 @@ func _init() -> void:
 		g = P.apply_friction(g, 6.0, 3.0, dt)
 	ok = ok and g.length() < 0.01
 
-	# Rope: outward velocity beyond the length is removed, tangential kept; inside the length nothing changes.
-	var pulled: Vector3 = P.rope_constrain(Vector3(10, 5, 0), Vector3(5, 0, 0), Vector3.ZERO, 4.0)
-	ok = ok and pulled.is_equal_approx(Vector3(0, 5, 0))
-	ok = ok and P.rope_constrain(Vector3(10, 0, 0), Vector3(3, 0, 0), Vector3.ZERO, 4.0) == Vector3(10, 0, 0)
+	# Rope: closing speed is raised to the reel speed, sideways speed kept; closing faster than that is untouched.
+	var reeled: Vector3 = P.rope_reel(Vector3(5, -10, 0), Vector3.ZERO, Vector3(0, 10, 0), 6.0)
+	ok = ok and reeled.is_equal_approx(Vector3(5, 6, 0))
+	ok = ok and P.rope_reel(Vector3(0, 9, 0), Vector3.ZERO, Vector3(0, 10, 0), 6.0) == Vector3(0, 9, 0)
+
+	# Clipping: falling onto a 60 deg face turns into sliding down it, and motion along the face is untouched.
+	var face := Vector3(sin(deg_to_rad(60.0)), cos(deg_to_rad(60.0)), 0)
+	var one: Array[Vector3] = [face]
+	var clipped: Vector3 = P.clip_planes(Vector3(0, -10, -20), one)
+	ok = ok and absf(clipped.dot(face)) < 0.001 and is_equal_approx(clipped.z, -20.0) and clipped.x > 0.0
+
+	# Score: base value standing still, double at 10 m/s.
+	ok = ok and Score.value(100, 0.0, 1.0) == 100 and Score.value(100, 10.0, 1.0) == 200
 
 	print("movement_test:%s" % ("PASS" if ok else "FAIL"))
 	quit(0 if ok else 1)

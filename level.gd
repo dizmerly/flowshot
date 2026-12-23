@@ -4,9 +4,11 @@ extends Node3D
 const STREET_LENGTH := 200.0
 const HOUSES_PER_SIDE := 12
 const HOUSE_SPACING := 16.0
+const SURF_TOP := 33.0
 
 var player: CharacterBody3D
 var hud: Label
+var score := Score.new()
 var lap_start := -1.0
 var last_lap := 0.0
 var best_lap := INF
@@ -21,6 +23,9 @@ func _ready() -> void:
 	for side in [-1, 1]:
 		for i in HOUSES_PER_SIDE:
 			var z := -12.0 - i * HOUSE_SPACING
+			if side == 1 and i == 0:
+				_breakable_house(Vector3(14, 0, z))
+				continue
 			var h: float = heights[(i + (side + 1) / 2) % heights.size()]
 			_box(Vector3(side * 14, h / 2, z), Vector3(8, h, 10), Color(0.9, 0.82, 0.7))  # house, flat roof to run on
 			_box(Vector3(side * 14, h + 0.15, z), Vector3(8.6, 0.3, 10.6), Color(0.7, 0.35, 0.3))  # roof trim
@@ -34,7 +39,15 @@ func _ready() -> void:
 	for z in [-40.0, -100.0, -160.0]:
 		_ramp(Vector3(0, 0, z), 12.0)  # hump: slide down the far side
 	for z in [-25.0, -70.0, -130.0, -185.0]:
-		_box(Vector3(-2.5 if int(z) % 2 == 0 else 2.5, 0.75, z), Vector3(2, 1.5, 4.5), Color(0.3, 0.5, 0.85))  # parked car
+		_car(Vector3(-2.5 if int(z) % 2 == 0 else 2.5, 0, z))
+
+	for i in 14:
+		var side := -1.0 if i % 2 == 0 else 1.0
+		var z := -5.0 - i * 14.0
+		_trash_can(Vector3(side * 5.6, 0, z))
+		if i % 3 == 0:
+			_trash_can(Vector3(side * 5.6, 0, z - 1.0))
+		_mailbox(Vector3(-side * 5.6, 0, z - 3.0))
 
 	_gate(0.0, Color(0.2, 1, 0.4))
 	_gate(-STREET_LENGTH, Color(1, 0.3, 0.3))
@@ -44,6 +57,8 @@ func _ready() -> void:
 	player = preload("res://player.gd").new()
 	player.position = Vector3(0, 0.1, 6)
 	add_child(player)
+	add_child(score)
+	player.run_reset.connect(_on_run_reset)
 
 	var ui := CanvasLayer.new()
 	add_child(ui)
@@ -71,7 +86,23 @@ func _process(_delta: float) -> void:
 		lap = "Lap: %.2f s" % (_now() - lap_start)
 	elif last_lap > 0.0:
 		lap = "Last: %.2f s   Best: %.2f s" % [last_lap, best_lap]
-	hud.text = "%.1f m/s\n%s\nF1 tuning   R respawn   Esc mouse" % [speed, lap]
+	hud.text = "%.1f m/s\n%s\nF1 tuning   R reset   T surf course   Esc mouse" % [speed, lap]
+
+
+func _on_broken(prop: Breakable) -> void:
+	var speed := Vector2(player.velocity.x, player.velocity.z).length()  # same number the speedometer shows
+	score.add(Score.value(prop.points, speed, player.speed_bonus))
+
+
+func _on_run_reset() -> void:
+	score.reset()
+	lap_start = -1.0
+	get_tree().call_group("breakable", "restore")
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.pressed and not event.echo and event.physical_keycode == KEY_T:
+		player.teleport(Vector3(63, SURF_TOP + 0.1, -4))
 
 
 func _now() -> float:
@@ -98,12 +129,100 @@ func _ramp(pos: Vector3, angle_deg: float) -> void:
 		r.rotation_degrees.x = angle_deg * dir
 
 
+func _prop(pos: Vector3) -> Breakable:
+	var b := Breakable.new()
+	b.position = pos
+	b.broken.connect(_on_broken)
+	add_child(b)
+	return b
+
+
+func _box_mesh(size: Vector3) -> BoxMesh:
+	var m := BoxMesh.new()
+	m.size = size
+	return m
+
+
+func _car(pos: Vector3) -> void:
+	var b := _prop(pos)
+	b.add_part(LowPoly.taper(Vector2(1.9, 4.4), Vector2(1.7, 4.1), 0.7), Vector3(0, 0.65, 0))
+	b.add_part(LowPoly.taper(Vector2(1.6, 2.6), Vector2(1.2, 1.4), 0.6, 0.15), Vector3(0, 1.3, 0.3))
+	for x in [-0.85, 0.85]:
+		for z in [-1.4, 1.4]:
+			b.add_part(LowPoly.prism(0.36, 0.36, 0.25, 8), Vector3(x, 0.36, z), Color(0.2, 0.2, 0.2), false, Vector3(0, 0, PI / 2))
+
+
+func _trash_can(pos: Vector3) -> void:
+	var b := _prop(pos)
+	b.add_part(LowPoly.prism(0.26, 0.34, 0.9), Vector3(0, 0.45, 0))
+	b.add_part(LowPoly.prism(0.38, 0.2, 0.14), Vector3(0, 0.97, 0), Color(0.4, 0.4, 0.4), false)
+
+
+func _mailbox(pos: Vector3) -> void:
+	var b := _prop(pos)
+	b.add_part(LowPoly.prism(0.07, 0.05, 1.0, 4), Vector3(0, 0.5, 0), Color(0.4, 0.4, 0.4), false)
+	b.add_part(LowPoly.taper(Vector2(0.5, 0.32), Vector2(0.5, 0.14), 0.36), Vector3(0, 1.16, 0))
+
+
+func _breakable_house(pos: Vector3) -> void:
+	# Hollow two-storey house. Grey shell stays; the orange door and windows break and leave openings you can go through.
+	var size := Vector3(8, 6, 10)
+	var wall := 0.3
+	var shell := CSGCombiner3D.new()
+	shell.position = pos
+	shell.use_collision = true
+	add_child(shell)
+	var grey := Breakable.material(Color(0.5, 0.5, 0.5))
+	_csg(shell, Vector3(0, size.y / 2, 0), size, grey)
+	_csg(shell, Vector3(0, size.y / 2 - wall, 0), size - Vector3(wall * 2, 0, wall * 2), grey, true)  # open to the ground, so no door sill
+	_csg(shell, Vector3(0, 3, 0), Vector3(size.x - 0.2, 0.2, size.z - 0.2), grey)  # upper floor
+	_csg(shell, Vector3(2.8, 3, 0), Vector3(1.6, 0.4, 5), grey, true)  # stairwell
+
+	var window := Vector3(1.4, 2.0, wall)  # tall enough to fly through
+	var openings := []  # [position, size, turned to face along x]
+	for y in [1.6, 4.6]:
+		for z in [-3.2, 3.2]:
+			openings.append([Vector3(-1, y, z), window, true])
+			openings.append([Vector3(1, y, z), window, true])
+		for x in [-1.8, 1.0]:
+			openings.append([Vector3(x, y, -1), window, false])
+			openings.append([Vector3(x, y, 1), window, false])
+	openings.append([Vector3(-1, 4.6, 0), window, true])
+	openings.append([Vector3(-1, 1.15, 0), Vector3(1.4, 2.3, wall), true])  # front door, faces the road
+	for o in openings:
+		var c: Vector3 = o[0]
+		var s: Vector3 = o[1]
+		if o[2]:
+			c.x *= (size.x - wall) / 2
+			s = Vector3(s.z, s.y, s.x)
+		else:
+			c.z *= (size.z - wall) / 2
+		var thick := Vector3(0.2, 0, 0) if o[2] else Vector3(0, 0, 0.2)
+		_csg(shell, c, s + thick, grey, true)
+		_prop(pos + c).add_part(_box_mesh(s - thick), Vector3.ZERO)
+
+	var ramp := _box(pos + Vector3(2.8, 1.62, 0), Vector3(1.5, 0.15, 5.6), Color(0.8, 0.8, 0.8))  # up the stairwell
+	ramp.rotation_degrees.x = 31.0
+	_box(pos + Vector3(0, size.y + 0.15, 0), Vector3(8.6, 0.3, 10.6), Color(0.7, 0.35, 0.3))  # roof trim
+
+
+func _csg(parent: Node, pos: Vector3, size: Vector3, mat: Material, cut := false) -> void:
+	var b := CSGBox3D.new()
+	b.position = pos
+	b.size = size
+	b.material = mat
+	if cut:
+		b.operation = CSGShape3D.OPERATION_SUBTRACTION
+	parent.add_child(b)
+
+
 func _surf_course() -> void:
-	# Beside the street at x=60: stairs up to a 25 m platform, then four descending ridge-shaped surf ramps (60 deg faces).
+	# Beside the street at x=60: stairs up to a platform, then four descending ridge-shaped surf ramps (60 deg faces).
+	# Gaps are short enough to clear at the speed the previous ramp gives you.
 	var x := 60.0
-	for k in range(1, 21):
-		_box(Vector3(x, 0.6 * k, 2.0 * (20 - k) + 1.0), Vector3(6, 1.2 * k, 2), Color(0.5, 0.5, 0.5))
-	_box(Vector3(x, 24.5, -10), Vector3(16, 1, 20), Color(0.5, 0.5, 0.5))  # start platform, top at y=25
+	for k in range(1, 28):
+		_box(Vector3(x, 0.6 * k, 2.0 * (27 - k) + 1.0), Vector3(6, 1.2 * k, 2), Color(0.5, 0.5, 0.5))
+	_box(Vector3(x, SURF_TOP - 0.5, -10), Vector3(16, 1, 20), Color(0.5, 0.5, 0.5))  # start platform
 	var length := 48.0
 	var pitch := 7.0
 	var half_w := 8.0
@@ -114,12 +233,25 @@ func _surf_course() -> void:
 		var r := CSGPolygon3D.new()
 		r.polygon = PackedVector2Array([Vector2(-half_w, -h), Vector2(0, 0), Vector2(half_w, -h)])
 		r.depth = length
-		r.use_collision = true
 		r.material = m
-		r.position = Vector3(x, 25.0 - 8.0 * i, -20.0 - 62.0 * i)  # apex line starts here, extrudes toward -Z
+		r.position = Vector3(x, SURF_TOP - 8.0 * i, -20.0 - 54.0 * i)  # apex line starts here, extrudes toward -Z
 		r.rotation_degrees.x = -pitch
 		add_child(r)
+		# One convex solid instead of CSG's triangle mesh, so there are no inner edges to catch on at speed.
+		var hull := ConvexPolygonShape3D.new()
+		var pts := PackedVector3Array()
+		for v in r.polygon:
+			pts.append(Vector3(v.x, v.y, 0))
+			pts.append(Vector3(v.x, v.y, -length))
+		hull.points = pts
+		var shape := CollisionShape3D.new()
+		shape.shape = hull
+		var body := StaticBody3D.new()
+		body.add_child(shape)
+		r.add_child(body)
 	_box(Vector3(x, -0.5, -260), Vector3(40, 1, 100), Color(0.5, 0.5, 0.5))  # landing area
+	_box(Vector3(85, -0.5, -130), Vector3(30, 1, 380), Color(0.5, 0.5, 0.5))  # ground beside the ramps
+	_box(Vector3(x, -0.5, 45), Vector3(20, 1, 30), Color(0.5, 0.5, 0.5))  # ground at the foot of the stairs
 
 
 func _gate(z: float, color: Color) -> void:
