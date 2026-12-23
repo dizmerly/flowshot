@@ -2,6 +2,8 @@
 
 A fast single-player FPS for people who already have good aim: Quake-style movement, surfing, grappling and rocket jumping through a low-poly neighborhood you smash for points. Godot 4.8, GDScript. Current state: grey-box prototype.
 
+**New here? See the [picture guide](documentation.md).**
+
 Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays whichever map is open.
 
 **Controls:** WASD move, Shift sprint, Space jump (hold to bunny hop, press in air to double jump or wall jump), Ctrl or C slide, left mouse fire, E or right mouse grapple (hold), R reset run, T jump to the surf course (movement gym only), F1 tuning panel, Esc free mouse. Change them in Project Settings > Input Map.
@@ -13,7 +15,7 @@ Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays 
 | `maps/` | Playable maps. `sample_street`, `movement_gym` (surf course and obstacles), `map_template` (copy this to start a new map) |
 | `buildings/houses/` | Premade houses: cottage, two-storey, townhouse, ranch |
 | `buildings/lots/` | A house with its driveway, car, mailbox, trash can and fence, 20 m wide |
-| `buildings/parts/` | Windows and doors that cut their own hole in a wall |
+| `buildings/parts/` | Windows, doors and stairs that cut their own hole |
 | `props/breakable/`, `props/solid/` | Cars, trash cans, mailboxes / street lamps, fences, sheds |
 | `map_pieces/` | Road segments, driveway, road hump, surf ramp, lap gate, lighting |
 | `player/`, `weapons/`, `ui/`, `game/` | Player and movement, rocket launcher, HUD and tuning panel, scoring and lap rules |
@@ -38,5 +40,5 @@ Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays 
 ## Tests
 
 ```
-for t in movement surf weapon map; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
+for t in movement surf weapon map clip destruction fuzz; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
 ```

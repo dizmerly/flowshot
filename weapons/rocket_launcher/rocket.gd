@@ -1,6 +1,12 @@
+# ROCKET
+# One rocket in flight. Flies straight, explodes on the first thing it touches, breaks props in range and pushes the player.
+# Attached to rocket.tscn. The launcher creates these and sets their speed and blast size.
+#
+# Each tick it checks the whole path it is about to cover, so even a very fast rocket can't skip through a thin wall.
+# To change how it looks: edit the parts under Model in rocket.tscn.
+
 class_name Rocket
 extends Node3D
-## Straight-flying projectile. Swept by raycast each tick, so it can't tunnel through thin walls at any speed.
 
 const LIFE := 5.0
 
@@ -16,6 +22,7 @@ var age := 0.0
 
 
 func launch(from: Vector3, dir: Vector3, muzzle: Vector3, speed: float) -> void:
+	add_to_group("rocket")  # so a run reset can clear rockets still in flight
 	global_position = from
 	velocity = dir * speed
 	look_at(from + dir, Vector3.UP if absf(dir.y) < 0.99 else Vector3.RIGHT)

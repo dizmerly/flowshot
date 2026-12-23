@@ -1,7 +1,10 @@
+# LOW POLY SHEET
+# A thin one-sided surface made from a grid of points. Used for the rocket's teeth.
+# Points run left to right, top row first, and Columns says how many are in each row.
+
 @tool
 class_name LowPolySheet
 extends LowPolyMesh
-## Thin one-sided decal made of a grid of points, such as a painted mouth. Points run left to right, top row first.
 
 @export var points: PackedVector3Array:
 	set(v):

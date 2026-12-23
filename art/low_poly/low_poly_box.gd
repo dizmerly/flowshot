@@ -1,7 +1,10 @@
+# LOW POLY BOX
+# A box whose top can be a different size, or slid forwards or back. Used for car bodies, the grip, the vents.
+# Edit its numbers in the Inspector and the shape updates live.
+
 @tool
 class_name LowPolyBox
 extends LowPolyMesh
-## Box whose top can be a different size and slid forwards or back: car cabins, grips, vents.
 
 @export var bottom := Vector2(1, 1):
 	set(v):

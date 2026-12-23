@@ -1,8 +1,13 @@
+# SURF RAMP
+# A ridge-shaped ramp to surf on. Attached to surf_ramp.tscn.
+#
+# To place one: drag it into a map. The node sits at the start of the ridge and the ramp runs along -Z.
+# Rotate it on X to tilt it downhill. Length, width and steepness are in the Inspector.
+# Faces must be steeper than 45 degrees, otherwise the player stands on them.
+
 @tool
 class_name SurfRamp
 extends StaticBody3D
-## Ridge-shaped surf ramp. The node sits at the start of the ridge and the ramp runs along -Z. Duplicate it, drag it,
-## rotate X to tilt it downhill, and change the shape in the Inspector. Faces must be steeper than 45 degrees to surf.
 
 @export_range(5, 200, 1) var length := 48.0:
 	set(v):

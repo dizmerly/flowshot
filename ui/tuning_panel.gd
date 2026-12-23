@@ -1,8 +1,12 @@
-extends CanvasLayer
-## F1 tuning panel. It lists every ranged or on/off @export value on the nodes game.gd hands it, so a new @export_range var on the
-## player, launcher or HUD shows up here by itself. Save writes user://tuning.cfg, which loads on start.
+# F1 TUNING PANEL
+# The in-game sliders. Save writes them to user://tuning.cfg, which loads next time you play.
+#
+# You never edit this to add a slider. Write "@export_range(min, max, step) var name := value" in player.gd, launcher.gd
+# or hud.gd, and it appears here.
 
-const PATH := "user://tuning.cfg"
+extends CanvasLayer
+
+var path := "user://tuning.cfg"
 
 var defaults := {}
 var controls := {}  # property name -> slider or check box
@@ -83,12 +87,12 @@ func save_preset() -> void:
 	var cfg := ConfigFile.new()
 	for prop in controls:
 		cfg.set_value("tuning", prop, _read(prop))
-	cfg.save(PATH)
+	cfg.save(path)
 
 
 func load_preset() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load(PATH) != OK:
+	if cfg.load(path) != OK:
 		return
 	for prop in controls:
 		_write(prop, cfg.get_value("tuning", prop, _read(prop)))

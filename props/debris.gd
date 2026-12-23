@@ -1,6 +1,9 @@
+# DEBRIS
+# The little orange chunks that fly out when a prop breaks. Visual only, so they never get in the player's way.
+# Created by breakable.gd. COUNT is how many chunks, LIFE is how many seconds they last.
+
 class_name Debris
 extends Node3D
-## Short-lived chunks from a broken prop. Visual only, so they never snag the player.
 
 const MATERIAL := preload("res://art/materials/breakable.tres")
 const COUNT := 14

@@ -1,7 +1,10 @@
+# LOW POLY PRISM
+# A cylinder with few sides. Different top and bottom radii taper it, and a top radius of 0 makes a cone.
+# Used for trash cans, wheels, legs. Edit its numbers in the Inspector and the shape updates live.
+
 @tool
 class_name LowPolyPrism
 extends LowPolyMesh
-## Upright cylinder with few sides. Different radii taper it, and a zero top radius makes a cone.
 
 @export var bottom_radius := 0.5:
 	set(v):

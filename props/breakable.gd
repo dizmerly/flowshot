@@ -1,7 +1,12 @@
+# BREAKABLE PROP
+# Makes any object destructible. Used by cars, trash cans, mailboxes, and every window and door.
+#
+# To make a new one: duplicate a scene in props/breakable, swap its meshes and collision shape, and set Points.
+# Color it with art/materials/breakable.tres, because orange is how players know it breaks.
+# It scores by itself: game.gd finds everything in the "breakable" group.
+
 class_name Breakable
 extends StaticBody3D
-## A prop that shatters when a blast or direct hit reaches it. To make a new one, duplicate a prop scene, swap its
-## meshes and collision shape, and set the points. Color it with art/materials/breakable.tres so players can read it.
 
 signal broken(prop: Breakable)
 

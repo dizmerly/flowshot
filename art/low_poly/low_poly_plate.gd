@@ -1,7 +1,10 @@
+# LOW POLY PLATE
+# A flat shape with some thickness. Used for the rocket's fins.
+# Outline is the shape seen from above, and has to be convex (no dents).
+
 @tool
 class_name LowPolyPlate
 extends LowPolyMesh
-## Flat plate with a convex outline in the XZ plane and thickness along Y: fins, signs.
 
 @export var outline: PackedVector2Array:
 	set(v):

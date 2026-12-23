@@ -1,5 +1,8 @@
+# EXPLOSION FLASH
+# The white ball you see when a rocket goes off. Visual only: it grows to the blast radius, fades and deletes itself.
+# Attached to blast.tscn. The damage and push happen in rocket.gd.
+
 extends MeshInstance3D
-## Explosion flash: grows to the blast radius and fades out.
 
 const LIFE := 0.25
 

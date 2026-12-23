@@ -1,8 +1,14 @@
+# HUD
+# What's on screen: speed, lap time, total score, and the "+points" popups by the crosshair. Attached to hud.tscn.
+#
+# To move or restyle text: edit hud.tscn. To change popup style: Popup Settings in the Inspector.
+# The points formula is the value() function. Speed Bonus in the Inspector sets how much going fast pays.
+
 class_name Hud
 extends CanvasLayer
-## Speed, lap and score readouts, plus the "+points" popups by the crosshair. Move or restyle the labels in hud.tscn.
 
 const ROW := 38.0
+const COLUMN := 110.0  # wide enough for a four-digit popup at its pop-in scale
 
 @export_range(0, 5, 0.1) var speed_bonus := 1.0  ## Extra score multiplier per 10 m/s.
 @export var popup_settings: LabelSettings
@@ -42,7 +48,9 @@ func add(points: int) -> void:
 	l.label_settings = popup_settings
 	add_child(l)
 	rows[row] = l
-	l.position = get_viewport().get_visible_rect().size / 2 + Vector2(50, -20 - row * ROW)
+	var center := get_viewport().get_visible_rect().size / 2
+	var per_column := maxi(1, int((center.y - 20) / ROW))  # leaves the top one room to float up as it fades
+	l.position = center + Vector2(50 + row / per_column * COLUMN, -20 - row % per_column * ROW)
 	l.pivot_offset = l.size / 2
 	l.scale = Vector2.ONE * 1.5
 	var t := l.create_tween()

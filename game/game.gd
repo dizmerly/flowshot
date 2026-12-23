@@ -1,7 +1,12 @@
+# GAME RULES
+# What ties a map together: adding up score, timing laps, resetting with R. Attached to game.tscn.
+# Every map needs one game.tscn and one player.tscn.
+#
+# You don't wire anything up. It finds props, lap gates and the surf start by their groups when the map loads.
+# To change how points are worked out: see Hud.value in ui/hud.gd.
+
 class_name Game
 extends Node
-## Rules shared by every map: lap timer, scoring, resets and UI. Drop game.tscn into a map along with player.tscn.
-## Breakable props, lap gates and a "surf_start" marker are found by group, so placing them in the map is enough.
 
 var player: Player
 var surf_start: Node3D
@@ -58,6 +63,7 @@ func _on_run_reset() -> void:
 	hud.reset()
 	lap_start = -1.0
 	get_tree().call_group("breakable", "restore")
+	get_tree().call_group("rocket", "queue_free")
 
 
 func _on_gate(body: Node3D, is_finish: bool) -> void:

@@ -1,6 +1,12 @@
+# ROCKET LAUNCHER
+# The gun in the player's hands. Waits for left mouse, spawns a rocket, and plays the recoil kick.
+# Attached to rocket_launcher.tscn, which sits under the player's Camera.
+#
+# To change fire rate, rocket speed, blast size or rocket jump strength: select the launcher and use the Inspector, or F1.
+# To change how it looks: edit the parts under Model in rocket_launcher.tscn. The barrel points along -Z.
+
 class_name Launcher
 extends Node3D
-## Rocket launcher held in view. Hold left mouse to keep firing. The barrel points along -Z.
 
 @export var rocket_scene: PackedScene
 @export_range(10, 150, 1) var rocket_speed := 45.0

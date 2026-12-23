@@ -1,7 +1,10 @@
+# LAP GATE
+# The line across the road that starts or stops the lap timer. A timed map needs two: one normal, and one with
+# Is Finish ticked. Attached to lap_gate.tscn. The timer itself is in game.gd.
+
 @tool
 class_name LapGate
 extends Area3D
-## Line across the road that starts or stops the lap timer. A timed map needs one of each.
 
 @export var is_finish := false:
 	set(v):

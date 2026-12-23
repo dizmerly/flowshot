@@ -1,9 +1,11 @@
+# LOW POLY MESH (base for all the shapes)
+# Shared code behind the other files in this folder. It gives every triangle its own flat shading, which is the game's look.
+# You won't use this one directly. Pick LowPolyBox, LowPolyPrism and so on as a MeshInstance3D's mesh.
+
 @tool
 @abstract
 class_name LowPolyMesh
 extends PrimitiveMesh
-## Base for the faceted shapes every model is made of. Pick one as a MeshInstance3D's mesh and edit its numbers in the
-## Inspector; the shape updates live. Each triangle gets its own normal, which gives the hard low-poly look.
 
 var _verts := PackedVector3Array()
 var _normals := PackedVector3Array()

@@ -1,7 +1,10 @@
+# LOW POLY PIPE
+# A pipe or wire that follows a list of points. Used for the launcher's wires and tube, and the rocket's eyes.
+# Edit Path in the Inspector to bend it.
+
 @tool
 class_name LowPolyPipe
 extends LowPolyMesh
-## Pipe or wire that follows a list of points.
 
 @export var path: PackedVector3Array:
 	set(v):

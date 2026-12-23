@@ -1,8 +1,13 @@
+# WALL OPENING (windows and doors)
+# Cuts a hole in a wall and fills it with a breakable pane. window, window_small, door and garage_door are all this one
+# scene with a different size.
+#
+# To add one to a house: drag it onto the house's Shell node and slide it into a wall.
+# To change its size: set Opening in the Inspector.
+
 @tool
 class_name WallOpening
 extends CSGBox3D
-## A hole in a wall with a breakable pane in it. Put one under a house's Shell node and it cuts through the wall by
-## itself. window.tscn, door.tscn and the others are this same scene with a different size.
 
 @export var opening := Vector2(1.4, 2.0):
 	set(v):

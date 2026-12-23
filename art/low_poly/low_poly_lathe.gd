@@ -1,8 +1,11 @@
+# LOW POLY LATHE
+# An outline spun around an axis, like a pot on a wheel. Used for the launcher barrel, its collar, and the rocket body.
+# Each Profile point is (distance from the center, height), listed from the bottom up. Turning back down inside makes a
+# hollow bore.
+
 @tool
 class_name LowPolyLathe
 extends LowPolyMesh
-## Outline spun around the Y axis: barrels, collars, nose cones. Each profile point is (radius, y). List them from the
-## bottom up. A profile that turns back down inside makes a hollow bore.
 
 @export var profile: PackedVector2Array:
 	set(v):

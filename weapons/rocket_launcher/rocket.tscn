@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://weapons/rocket_launcher/rocket.gd" id="1_ufw7v"]
 [ext_resource type="PackedScene" path="res://weapons/rocket_launcher/blast.tscn" id="2_ms2g1"]
-[ext_resource type="Material" path="res://art/materials/pale.tres" id="3_idayb"]
+[ext_resource type="Material" path="res://art/materials/light.tres" id="3_idayb"]
 [ext_resource type="Script" path="res://art/low_poly/low_poly_lathe.gd" id="4_uxeyd"]
 [ext_resource type="Material" path="res://art/materials/mid.tres" id="5_ijm8k"]
 [ext_resource type="Material" path="res://art/materials/black.tres" id="6_02yel"]

@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/pale.tres" id="1"]
+
+[sub_resource type="BoxMesh" id="mesh"]
+material = ExtResource("1")
+size = Vector3(5.166667, 0.15, 1.5)
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(5.166667, 0.15, 1.5)
+
+[node name="Stairs" type="CSGBox3D"]
+editor_description = "Cuts a stairwell in an upper floor and adds the flight below it. Put it under a house's Shell node at the height of the floor it should reach (3 m per storey). Climbs towards +X."
+operation = 2
+size = Vector3(3.75, 0.4, 1.6)
+
+[node name="Flight" type="StaticBody3D" parent="."]
+transform = Transform3D(0.8, -0.6, 0, 0.6, 0.8, 0, 0, 0, 1, -0.146667, -1.51, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Flight"]
+mesh = SubResource("mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="Flight"]
+shape = SubResource("shape")

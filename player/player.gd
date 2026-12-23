@@ -1,6 +1,18 @@
+# PLAYER MOVEMENT
+# Everything the player's body does: running, bunny hopping, sliding, wall jumps, mantling, surfing, grappling, and
+# being thrown by rockets. Attached to the root of player/player.tscn.
+#
+# To change the feel: select the Player node and edit the values in the Inspector, or press F1 in game. No code needed.
+#
+# How to read it, top to bottom:
+#   1. Tuning values, grouped as Look, Ground, Air and Grapple
+#   2. Small maths helpers (accelerate, friction, rope, clipping). These hold the Quake and Source physics.
+#   3. _physics_process: what happens each tick, in order. Start here.
+#   4. _ground_move and _air_move: moving without going through things. _air_move is what makes surfing work.
+#   5. Rocket jump (blast), mantle, grapple, camera
+
 class_name Player
 extends CharacterBody3D
-## Quake-style first-person movement. Every value below shows in the Inspector and in the in-game F1 panel.
 
 signal run_reset  # R pressed
 
