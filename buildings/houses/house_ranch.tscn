@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/pale.tres" id="1_kgcer"]
+[ext_resource type="PackedScene" path="res://buildings/parts/garage_door.tscn" id="2_6ixyx"]
+[ext_resource type="PackedScene" path="res://buildings/parts/door.tscn" id="3_v2k70"]
+[ext_resource type="PackedScene" path="res://buildings/parts/window.tscn" id="4_ymqi5"]
+[ext_resource type="PackedScene" path="res://buildings/parts/window_small.tscn" id="5_p5c0l"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="6_61nd0"]
+
+[node name="HouseRanch" type="Node3D" unique_id=1097204134]
+
+[node name="Shell" type="CSGCombiner3D" parent="." unique_id=863139325]
+use_collision = true
+
+[node name="Walls" type="CSGBox3D" parent="Shell" unique_id=444342103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+size = Vector3(13, 3.6, 8)
+material = ExtResource("1_kgcer")
+
+[node name="Hollow" type="CSGBox3D" parent="Shell" unique_id=1943306541]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+operation = 2
+size = Vector3(12.4, 3.6, 7.4)
+material = ExtResource("1_kgcer")
+
+[node name="GarageWall" type="CSGBox3D" parent="Shell" unique_id=1959502568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.7, 0)
+size = Vector3(0.3, 3.4, 7.6)
+material = ExtResource("1_kgcer")
+
+[node name="FrontGarage" parent="Shell" unique_id=984993639 instance=ExtResource("2_6ixyx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 1.2, 3.85)
+
+[node name="FrontDoor" parent="Shell" unique_id=2092173390 instance=ExtResource("3_v2k70")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 1.15, 3.85)
+
+[node name="FrontWindowL" parent="Shell" unique_id=596138571 instance=ExtResource("4_ymqi5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 1.7, 3.85)
+
+[node name="FrontWindowR" parent="Shell" unique_id=1909113019 instance=ExtResource("4_ymqi5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.7, 3.85)
+
+[node name="BackWindowL" parent="Shell" unique_id=1296964288 instance=ExtResource("4_ymqi5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4, 1.7, -3.85)
+
+[node name="BackWindowM" parent="Shell" unique_id=722182673 instance=ExtResource("4_ymqi5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.7, -3.85)
+
+[node name="BackWindowR" parent="Shell" unique_id=1411763389 instance=ExtResource("4_ymqi5")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.3, 1.7, -3.85)
+
+[node name="LeftWindow" parent="Shell" unique_id=1741353066 instance=ExtResource("4_ymqi5")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6.35, 1.7, 0)
+
+[node name="RightWindow" parent="Shell" unique_id=486141947 instance=ExtResource("5_p5c0l")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.35, 1.9, 0)
+
+[node name="Roof" type="CSGBox3D" parent="." unique_id=744142584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, 0)
+use_collision = true
+size = Vector3(13.8, 0.3, 8.8)
+material = ExtResource("6_61nd0")

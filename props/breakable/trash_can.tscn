@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://props/breakable.gd" id="1_jmyta"]
+[ext_resource type="Material" path="res://art/materials/breakable.tres" id="2_wsstu"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_prism.gd" id="3_l3wkt"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="4_ctybn"]
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_qlvd0"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("2_wsstu")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_l3wkt")
+bottom_radius = 0.26
+top_radius = 0.34
+height = 0.9
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_ri20r"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("4_ctybn")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_l3wkt")
+bottom_radius = 0.38
+top_radius = 0.2
+height = 0.14
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0cat5"]
+size = Vector3(0.6, 1, 0.6)
+
+[node name="TrashCan" type="StaticBody3D" unique_id=1265469901]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_jmyta")
+
+[node name="Bin" type="MeshInstance3D" parent="." unique_id=843854370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("PrimitiveMesh_qlvd0")
+
+[node name="Lid" type="MeshInstance3D" parent="." unique_id=943848833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97, 0)
+mesh = SubResource("PrimitiveMesh_ri20r")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=909569978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_0cat5")

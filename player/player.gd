@@ -1,44 +1,46 @@
+class_name Player
 extends CharacterBody3D
-## Quake-style first-person movement. Every tuning value is a plain var so the F1 panel can edit it live.
+## Quake-style first-person movement. Every value below shows in the Inspector and in the in-game F1 panel.
 
 signal run_reset  # R pressed
 
 const FLOOR_NORMAL_Y := 0.7  # steeper than this (about 45 deg) can't be stood on, same as Source
 const CS_YAW := 0.022  # degrees per mouse count at sens 1, same as CS m_yaw
 
-var sensitivity := 1.0
-var fov := 100.0  # horizontal
-var fov_stretch := 15.0  # extra FOV at high speed
-var run_speed := 8.0
-var sprint_speed := 11.0
-var ground_accel := 10.0
-var ground_friction := 6.0
-var stop_speed := 3.0
-var air_accel := 12.0
-var air_cap := 1.0
-var jump_height := 1.3
-var double_jump_height := 1.0
-var gravity := 20.0
-var slide_boost := 3.0
-var slide_friction := 1.0
-var wall_jump_push := 6.0
-var mantle_max_height := 1.5
-var grapple_range := 30.0
-var grapple_reel := 6.0  # m/s the rope always shortens by, whatever gravity does
-var grapple_pull := 25.0  # extra acceleration on top of the reel
-var grapple_break_dist := 3.0
-var rocket_speed := 45.0
-var fire_interval := 0.7
-var blast_radius := 4.5
-var rocket_knockback := 14.0
-var speed_bonus := 1.0  # extra score multiplier per 10 m/s
-var bob_amount := 0.05
-var bob_freq := 1.6  # stride cycles per second at 10 m/s
-var land_shake := 1.0
-var auto_hop := true
+@export_group("Look")
+@export_range(0.05, 5.0, 0.01) var sensitivity := 1.0
+@export_range(70, 130, 1) var fov := 100.0  ## Horizontal.
+@export_range(0, 40, 1) var fov_stretch := 15.0  ## Extra FOV at high speed.
+@export_range(0, 0.2, 0.005) var bob_amount := 0.05
+@export_range(0, 5, 0.05) var bob_freq := 1.6  ## Stride cycles per second at 10 m/s.
+@export_range(0, 3, 0.05) var land_shake := 1.0
+
+@export_group("Ground")
+@export_range(2, 20, 0.1) var run_speed := 8.0
+@export_range(2, 30, 0.1) var sprint_speed := 11.0
+@export_range(1, 30, 0.5) var ground_accel := 10.0
+@export_range(0, 15, 0.1) var ground_friction := 6.0
+@export_range(0, 10, 0.1) var stop_speed := 3.0
+@export_range(0, 10, 0.1) var slide_boost := 3.0
+@export_range(0, 10, 0.1) var slide_friction := 1.0
+
+@export_group("Air")
+@export_range(0, 50, 0.5) var air_accel := 12.0
+@export_range(0.1, 5, 0.05) var air_cap := 1.0  ## Most speed one strafe direction can add. Low values reward turning.
+@export_range(5, 50, 0.5) var gravity := 20.0
+@export_range(0.2, 4, 0.05) var jump_height := 1.3
+@export_range(0, 4, 0.05) var double_jump_height := 1.0
+@export_range(0, 20, 0.1) var wall_jump_push := 6.0
+@export_range(0, 3, 0.05) var mantle_max_height := 1.5
+@export var auto_hop := true  ## Hold Space to bunny hop.
+
+@export_group("Grapple")
+@export_range(5, 80, 1) var grapple_range := 30.0
+@export_range(0, 30, 0.5) var grapple_reel := 6.0  ## Speed (m/s) the rope always shortens by, whatever gravity does.
+@export_range(0, 150, 0.5) var grapple_pull := 25.0  ## Extra acceleration on top of the reel.
+@export_range(0.5, 10, 0.1) var grapple_break_dist := 3.0  ## Lets go this close to the hook.
 
 var spawn := Vector3.ZERO
-var camera: Camera3D
 var air_jumps := 1
 var sliding := false
 var wall_normal := Vector3.ZERO
@@ -53,8 +55,10 @@ var trauma := 0.0
 var grounded := false
 var surfing := false  # touching a slope too steep to stand on
 var touching_wall := false
-var launcher := Launcher.new()
-var legs: Array[Node3D] = []
+
+@onready var camera: Camera3D = $Camera
+@onready var launcher: Launcher = $Camera/Launcher
+@onready var legs: Array[Node3D] = [$LegLeft, $LegRight]
 
 
 static func accelerate(vel: Vector3, wishdir: Vector3, wishspeed: float, accel: float, delta: float, cap := INF) -> Vector3:
@@ -102,77 +106,12 @@ func jump_velocity(height: float) -> float:
 
 
 func _ready() -> void:
-	_bind_inputs()
-	var shape := CollisionShape3D.new()
-	var capsule := CapsuleShape3D.new()
-	capsule.radius = 0.4
-	capsule.height = 1.8
-	shape.shape = capsule
-	shape.position.y = 0.9
-	add_child(shape)
-
-	camera = Camera3D.new()
-	camera.position.y = 1.6
-	camera.keep_aspect = Camera3D.KEEP_WIDTH
-	camera.fov = fov
-	camera.near = 0.05
-	add_child(camera)
 	launcher.player = self
-	camera.add_child(launcher)
-
-	var leg_mat := StandardMaterial3D.new()
-	leg_mat.albedo_color = Color(0.5, 0.5, 0.5)
-	for side in [-1, 1]:
-		var hip := Node3D.new()
-		hip.position = Vector3(side * 0.15, 0.9, -0.12)
-		var leg := MeshInstance3D.new()
-		leg.mesh = LowPoly.prism(0.07, 0.11, 0.8)
-		leg.material_override = leg_mat
-		leg.position.y = -0.4
-		leg.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-		hip.add_child(leg)
-		add_child(hip)
-		legs.append(hip)
-
-	var rope := MeshInstance3D.new()
-	rope.mesh = rope_mesh
-	rope.top_level = true
-	var rope_mat := StandardMaterial3D.new()
-	rope_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	rope_mat.albedo_color = Color(1, 0.3, 0.6)
-	rope.material_override = rope_mat
-	add_child(rope)
-
-	collision_mask = 1 | Breakable.LAYER
+	$Rope.mesh = rope_mesh
 	floor_max_angle = acos(FLOOR_NORMAL_Y)
-	floor_snap_length = 0.3
 	spawn = global_position
 	Input.use_accumulated_input = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-
-func _bind_inputs() -> void:
-	var keys := {
-		"forward": [KEY_W], "back": [KEY_S], "left": [KEY_A], "right": [KEY_D],
-		"jump": [KEY_SPACE], "sprint": [KEY_SHIFT], "slide": [KEY_CTRL, KEY_C],
-		"grapple": [KEY_E], "respawn": [KEY_R],
-	}
-	for action in keys:
-		if InputMap.has_action(action):
-			continue
-		InputMap.add_action(action)
-		for k in keys[action]:
-			var ev := InputEventKey.new()
-			ev.physical_keycode = k
-			InputMap.action_add_event(action, ev)
-	var rmb := InputEventMouseButton.new()
-	rmb.button_index = MOUSE_BUTTON_RIGHT
-	InputMap.action_add_event("grapple", rmb)
-	if not InputMap.has_action("fire"):
-		InputMap.add_action("fire")
-		var lmb := InputEventMouseButton.new()
-		lmb.button_index = MOUSE_BUTTON_LEFT
-		InputMap.action_add_event("fire", lmb)
 
 
 func _unhandled_input(event: InputEvent) -> void:

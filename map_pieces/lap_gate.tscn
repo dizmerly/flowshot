@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_pieces/lap_gate.gd" id="1_yc0vo"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_l0hkj"]
+size = Vector3(10, 0.02, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_nu637"]
+size = Vector3(40, 30, 1)
+
+[node name="LapGate" type="Area3D" unique_id=1883247386]
+script = ExtResource("1_yc0vo")
+
+[node name="Line" type="MeshInstance3D" parent="." unique_id=2079971520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+mesh = SubResource("BoxMesh_l0hkj")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=900555007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, 0)
+shape = SubResource("BoxShape3D_nu637")

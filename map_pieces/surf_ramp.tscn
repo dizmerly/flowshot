@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_pieces/surf_ramp.gd" id="1_quckb"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="2_r28q2"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_mke6m"]
+size = Vector3(16, 13.856406, 48)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_fffgf"]
+points = PackedVector3Array(0, 6.9282, 24, 8, -6.9282, 24, -8, -6.9282, 24, 0, 6.9282, -24, -8, -6.9282, -24, 8, -6.9282, -24, 0, 6.9282, 24, 0, 6.9282, -24, 8, -6.9282, 24, 0, 6.9282, -24, 8, -6.9282, -24, 8, -6.9282, 24, 0, 6.9282, -24, 0, 6.9282, 24, -8, -6.9282, -24, 0, 6.9282, 24, -8, -6.9282, 24, -8, -6.9282, -24, -8, -6.9282, 24, 8, -6.9282, 24, -8, -6.9282, -24, 8, -6.9282, 24, 8, -6.9282, -24, -8, -6.9282, -24)
+
+[node name="SurfRamp" type="StaticBody3D" unique_id=1161644785]
+script = ExtResource("1_quckb")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=358926426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.928203, -24)
+material_override = ExtResource("2_r28q2")
+mesh = SubResource("PrismMesh_mke6m")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1658612378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.928203, -24)
+shape = SubResource("ConvexPolygonShape3D_fffgf")

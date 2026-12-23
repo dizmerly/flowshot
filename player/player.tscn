@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_qjkh3"]
+[ext_resource type="PackedScene" path="res://weapons/rocket_launcher/rocket_launcher.tscn" id="2_g6k8r"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="3_boad6"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_prism.gd" id="4_rgyib"]
+[ext_resource type="Material" path="res://art/materials/rope.tres" id="5_hg6s5"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8t03j"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_2ieo8"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("3_boad6")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_rgyib")
+bottom_radius = 0.07
+top_radius = 0.11
+height = 0.8
+
+[node name="Player" type="CharacterBody3D" unique_id=431474523 groups=["player"]]
+collision_mask = 3
+floor_snap_length = 0.3
+script = ExtResource("1_qjkh3")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=1054873347]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_8t03j")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1743040306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+keep_aspect = 0
+fov = 100.0
+
+[node name="Launcher" parent="Camera" unique_id=1966737678 instance=ExtResource("2_g6k8r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, -0.24, -0.45)
+
+[node name="LegLeft" type="Node3D" parent="." unique_id=2136643091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.9, -0.12)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegLeft" unique_id=391357621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("PrimitiveMesh_2ieo8")
+
+[node name="LegRight" type="Node3D" parent="." unique_id=500327676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.9, -0.12)
+
+[node name="Mesh" type="MeshInstance3D" parent="LegRight" unique_id=1644816433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+mesh = SubResource("PrimitiveMesh_2ieo8")
+
+[node name="Rope" type="MeshInstance3D" parent="." unique_id=1014074388]
+top_level = true
+material_override = ExtResource("5_hg6s5")

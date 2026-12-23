@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://game/game.gd" id="1_h7iqs"]
+[ext_resource type="PackedScene" path="res://ui/hud.tscn" id="2_4fuuu"]
+[ext_resource type="Script" path="res://ui/tuning_panel.gd" id="3_dxrkv"]
+
+[node name="Game" type="Node" unique_id=1005279672]
+script = ExtResource("1_h7iqs")
+
+[node name="HUD" parent="." unique_id=1334733098 instance=ExtResource("2_4fuuu")]
+
+[node name="TuningPanel" type="CanvasLayer" parent="." unique_id=1496865116]
+script = ExtResource("3_dxrkv")

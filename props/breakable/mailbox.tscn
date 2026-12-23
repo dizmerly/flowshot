@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://props/breakable.gd" id="1_5kkcn"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="2_3f86k"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_prism.gd" id="3_ps3kd"]
+[ext_resource type="Material" path="res://art/materials/breakable.tres" id="4_2egpc"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_box.gd" id="5_s6gcm"]
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_5nnjk"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("2_3f86k")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("3_ps3kd")
+bottom_radius = 0.07
+top_radius = 0.05
+sides = 4
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_fbvbk"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("4_2egpc")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("5_s6gcm")
+bottom = Vector2(0.32, 0.5)
+top = Vector2(0.14, 0.5)
+height = 0.36
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d055m"]
+size = Vector3(0.32, 1.34, 0.5)
+
+[node name="Mailbox" type="StaticBody3D" unique_id=991851586]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_5kkcn")
+
+[node name="Post" type="MeshInstance3D" parent="." unique_id=151849733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("PrimitiveMesh_5nnjk")
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=1071375798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0)
+mesh = SubResource("PrimitiveMesh_fbvbk")
+
+[node name="Shape" type="CollisionShape3D" parent="." unique_id=913814235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, 0)
+shape = SubResource("BoxShape3D_d055m")

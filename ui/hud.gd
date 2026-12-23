@@ -1,12 +1,18 @@
-class_name Score
+class_name Hud
 extends CanvasLayer
-## Running total plus the "+points" popups by the crosshair.
+## Speed, lap and score readouts, plus the "+points" popups by the crosshair. Move or restyle the labels in hud.tscn.
 
 const ROW := 38.0
 
+@export_range(0, 5, 0.1) var speed_bonus := 1.0  ## Extra score multiplier per 10 m/s.
+@export var popup_settings: LabelSettings
+
+var hint := "F1 tuning   R reset   Esc mouse"
 var total := 0
-var total_label := Label.new()
 var rows: Array[Label] = []  # popups on screen, by row, so several breaks at once stack instead of overlapping
+
+@onready var info: Label = $Info
+@onready var total_label: Label = $Score
 
 
 static func value(base: int, speed: float, bonus: float) -> int:
@@ -14,14 +20,8 @@ static func value(base: int, speed: float, bonus: float) -> int:
 	return roundi(base * (1.0 + bonus * speed / 10.0))
 
 
-func _ready() -> void:
-	total_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	total_label.offset_top = 8
-	total_label.offset_right = -16
-	total_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	total_label.add_theme_font_size_override("font_size", 36)
-	add_child(total_label)
-	reset()
+func show_run(speed: float, lap: String) -> void:
+	info.text = "%.1f m/s\n%s\n%s" % [speed, lap, hint]
 
 
 func reset() -> void:
@@ -39,10 +39,7 @@ func add(points: int) -> void:
 		rows.append(null)
 	var l := Label.new()
 	l.text = "+%d" % points
-	l.add_theme_font_size_override("font_size", 32)
-	l.add_theme_color_override("font_color", Breakable.ORANGE)
-	l.add_theme_color_override("font_outline_color", Color.BLACK)
-	l.add_theme_constant_override("outline_size", 6)
+	l.label_settings = popup_settings
 	add_child(l)
 	rows[row] = l
 	l.position = get_viewport().get_visible_rect().size / 2 + Vector2(50, -20 - row * ROW)

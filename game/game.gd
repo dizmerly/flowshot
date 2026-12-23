@@ -1,0 +1,71 @@
+class_name Game
+extends Node
+## Rules shared by every map: lap timer, scoring, resets and UI. Drop game.tscn into a map along with player.tscn.
+## Breakable props, lap gates and a "surf_start" marker are found by group, so placing them in the map is enough.
+
+var player: Player
+var surf_start: Node3D
+var lap_start := -1.0
+var last_lap := 0.0
+var best_lap := INF
+
+@onready var hud: Hud = $HUD
+
+
+func _ready() -> void:
+	player = get_tree().get_first_node_in_group("player")
+	surf_start = get_tree().get_first_node_in_group("surf_start")
+	if surf_start:
+		hud.hint += "   T surf course"
+	if not player.is_node_ready():
+		await player.ready
+	player.run_reset.connect(_on_run_reset)
+	for gate: LapGate in get_tree().get_nodes_in_group("lap_gate"):
+		gate.body_entered.connect(_on_gate.bind(gate.is_finish))
+	for prop: Breakable in get_tree().get_nodes_in_group("breakable"):
+		prop.broken.connect(_on_broken)
+	var tunable: Array[Node] = [player, player.launcher, hud]
+	$TuningPanel.setup(tunable)
+
+
+func _process(_delta: float) -> void:
+	var lap := "Lap: --"
+	if lap_start >= 0.0:
+		lap = "Lap: %.2f s" % (_now() - lap_start)
+	elif last_lap > 0.0:
+		lap = "Last: %.2f s   Best: %.2f s" % [last_lap, best_lap]
+	hud.show_run(_speed(), lap)
+
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("surf_course") and surf_start:
+		player.teleport(surf_start.global_position)
+
+
+func _speed() -> float:
+	return Vector2(player.velocity.x, player.velocity.z).length()
+
+
+func _now() -> float:
+	return Time.get_ticks_msec() / 1000.0
+
+
+func _on_broken(prop: Breakable) -> void:
+	hud.add(Hud.value(prop.points, _speed(), hud.speed_bonus))
+
+
+func _on_run_reset() -> void:
+	hud.reset()
+	lap_start = -1.0
+	get_tree().call_group("breakable", "restore")
+
+
+func _on_gate(body: Node3D, is_finish: bool) -> void:
+	if body != player:
+		return
+	if not is_finish:
+		lap_start = _now()
+	elif lap_start >= 0.0:
+		last_lap = _now() - lap_start
+		best_lap = minf(best_lap, last_lap)
+		lap_start = -1.0

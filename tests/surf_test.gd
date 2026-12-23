@@ -7,14 +7,15 @@ func _init() -> void:
 
 
 func _run() -> void:
-	var main: Node = load("res://main.tscn").instantiate()
+	var main: Node = load("res://maps/movement_gym.tscn").instantiate()
 	root.add_child(main)
 	await physics_frame
-	var p: CharacterBody3D = main.player
+	var p: CharacterBody3D = main.get_node("Player")
+	var top_y: float = main.get_node("Game").surf_start.global_position.y - 0.1  # ridge height at the start of the first ramp
 	var ok := true
 	for side in [1.0, -1.0]:
 		var key := "left" if side > 0.0 else "right"  # towards the ridge
-		p.global_position = Vector3(60.0 + side * 3.0, main.SURF_TOP - 3.5, -24.0)
+		p.global_position = Vector3(60.0 + side * 3.0, top_y - 3.5, -24.0)
 		p.velocity = Vector3(0, 0, -14.0)
 		p.rotation = Vector3.ZERO
 		Input.action_press(key)
@@ -33,12 +34,12 @@ func _run() -> void:
 			if ticks % 40 == 0:
 				print("  t=%.2f pos=%s vel=%s speed=%.1f" % [ticks / 120.0, p.global_position.snappedf(0.1), p.velocity.snappedf(0.1), p.velocity.length()])
 		Input.action_release(key)
-		var ridge_y: float = main.SURF_TOP - (absf(p.global_position.z) - 20.0) * tan(deg_to_rad(7.0))
+		var ridge_y: float = top_y - (absf(p.global_position.z) - 20.0) * tan(deg_to_rad(7.0))
 		var below: float = ridge_y - p.global_position.y
 		print("side %+d: %.2f s, contact %d%%, exit speed %.1f, %.1f m below ridge, worst tick loss %.2f" % [side, ticks / 120.0, 100 * touching / ticks, p.velocity.length(), below, worst_drop])
 		ok = ok and p.global_position.z <= -64.0 and below < 10.0 and p.velocity.length() > 15.0 and worst_drop < 0.5 and absf(p.velocity.y) < 12.0
 	# Whole course from the platform: sprint off the front, then only hold strafe towards the ridge when on the outside of it.
-	p.global_position = Vector3(63.0, main.SURF_TOP + 0.05, -4.0)
+	p.global_position = main.get_node("Game").surf_start.global_position
 	p.velocity = Vector3.ZERO
 	Input.action_press("forward")
 	Input.action_press("sprint")

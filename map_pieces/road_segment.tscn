@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/road.tres" id="1_ghxo8"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="2_1h4n3"]
+[ext_resource type="Material" path="res://art/materials/pale.tres" id="3_n8wm2"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_p8dvk"]
+material = ExtResource("1_ghxo8")
+size = Vector3(10, 0.02, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_knq82"]
+material = ExtResource("2_1h4n3")
+size = Vector3(2, 0.02, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pt0yu"]
+material = ExtResource("2_1h4n3")
+size = Vector3(2, 0.02, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nvjeb"]
+material = ExtResource("3_n8wm2")
+size = Vector3(0.2, 0.02, 2.5)
+
+[node name="RoadSegment" type="Node3D" unique_id=738680621]
+
+[node name="Asphalt" type="MeshInstance3D" parent="." unique_id=287576621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, -10)
+mesh = SubResource("BoxMesh_p8dvk")
+
+[node name="SidewalkLeft" type="MeshInstance3D" parent="." unique_id=1317384489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.01, -10)
+mesh = SubResource("BoxMesh_knq82")
+
+[node name="SidewalkRight" type="MeshInstance3D" parent="." unique_id=408766743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0.01, -10)
+mesh = SubResource("BoxMesh_pt0yu")
+
+[node name="Dash1" type="MeshInstance3D" parent="." unique_id=1572438534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -2.5)
+mesh = SubResource("BoxMesh_nvjeb")
+
+[node name="Dash2" type="MeshInstance3D" parent="." unique_id=642980547]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -7.5)
+mesh = SubResource("BoxMesh_nvjeb")
+
+[node name="Dash3" type="MeshInstance3D" parent="." unique_id=271063556]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -12.5)
+mesh = SubResource("BoxMesh_nvjeb")
+
+[node name="Dash4" type="MeshInstance3D" parent="." unique_id=729124463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -17.5)
+mesh = SubResource("BoxMesh_nvjeb")

@@ -38,10 +38,10 @@ func broken_near(at: Vector3, r: float) -> int:
 
 
 func _run() -> void:
-	main = load("res://main.tscn").instantiate()
+	main = load("res://maps/movement_gym.tscn").instantiate()
 	root.add_child(main)
 	await ticks(60)
-	p = main.player
+	p = main.get_node("Player")
 	check("player stands on the street", p.grounded and absf(p.global_position.y) < 0.05)
 
 	# Front door, standing still: breaks, and pays base value per object broken.
@@ -51,7 +51,7 @@ func _run() -> void:
 	p.launcher.fire()
 	await ticks(60)
 	var n := broken_near(door, 6.0)
-	check("rocket breaks the front door (%d objects), score %d" % [n, main.score.total], n >= 1 and main.score.total == n * 100)
+	check("rocket breaks the front door (%d objects), score %d" % [n, main.get_node("Game").hud.total], n >= 1 and main.get_node("Game").hud.total == n * 100)
 	# Blast must not leak through the shell to the far wall.
 	check("back windows survive", broken_near(Vector3(17.85, 1.6, -12), 3.5) == 0)
 
@@ -62,13 +62,13 @@ func _run() -> void:
 	check("door leaves an opening you can walk through, x=%.1f" % p.global_position.x, p.global_position.x > 11.0)
 
 	# Same shot at speed pays more.
-	var before: int = main.score.total
+	var before: int = main.get_node("Game").hud.total
 	place(Vector3(0, 0.02, -8), Vector3(5.6, 0.5, -19.0))
 	p.velocity = Vector3(0, 3, -20)
 	await ticks(1)
 	p.launcher.fire()
 	await ticks(50)
-	var gained: int = main.score.total - before
+	var gained: int = main.get_node("Game").hud.total - before
 	check("moving shot pays more than base: +%d" % gained, gained > 200)
 
 	# Rocket jump.
@@ -113,7 +113,7 @@ func _run() -> void:
 	# R resets props and score.
 	p.run_reset.emit()
 	await ticks(2)
-	check("reset restores everything", broken_near(Vector3.ZERO, 1000.0) == 0 and main.score.total == 0)
+	check("reset restores everything", broken_near(Vector3.ZERO, 1000.0) == 0 and main.get_node("Game").hud.total == 0)
 
 	print("weapon_test:%s" % ("PASS" if ok else "FAIL"))
 	quit(0 if ok else 1)

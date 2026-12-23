@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/light.tres" id="1_eqf25"]
+[ext_resource type="PackedScene" path="res://buildings/parts/door.tscn" id="2_be73f"]
+[ext_resource type="PackedScene" path="res://buildings/parts/window.tscn" id="3_tnv5f"]
+[ext_resource type="PackedScene" path="res://buildings/parts/window_small.tscn" id="4_o5n16"]
+[ext_resource type="Material" path="res://art/materials/mid_dark.tres" id="5_necqt"]
+
+[node name="HouseCottage" type="Node3D" unique_id=310507528]
+
+[node name="Shell" type="CSGCombiner3D" parent="." unique_id=764263669]
+use_collision = true
+
+[node name="Walls" type="CSGBox3D" parent="Shell" unique_id=284918296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+size = Vector3(9, 3.2, 7)
+material = ExtResource("1_eqf25")
+
+[node name="Hollow" type="CSGBox3D" parent="Shell" unique_id=623428100]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3000001, 0)
+operation = 2
+size = Vector3(8.4, 3.2, 6.4)
+material = ExtResource("1_eqf25")
+
+[node name="FrontDoor" parent="Shell" unique_id=810718266 instance=ExtResource("2_be73f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.15, 3.35)
+
+[node name="FrontWindow" parent="Shell" unique_id=2141722646 instance=ExtResource("3_tnv5f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 1.6, 3.35)
+
+[node name="FrontWindowSmall" parent="Shell" unique_id=1990733142 instance=ExtResource("4_o5n16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.8, 3.35)
+
+[node name="BackWindowL" parent="Shell" unique_id=2030966703 instance=ExtResource("3_tnv5f")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.4, 1.6, -3.35)
+
+[node name="BackWindowR" parent="Shell" unique_id=185008173 instance=ExtResource("3_tnv5f")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 2.4, 1.6, -3.35)
+
+[node name="LeftWindow" parent="Shell" unique_id=822970871 instance=ExtResource("3_tnv5f")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.35, 1.6, 0)
+
+[node name="RightWindow" parent="Shell" unique_id=663761794 instance=ExtResource("3_tnv5f")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.35, 1.6, 0)
+
+[node name="Roof" type="CSGPolygon3D" parent="." unique_id=1786711164]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.9, 3.2, 0)
+use_collision = true
+polygon = PackedVector2Array(-4, 0, 0, 1.8, 4, 0)
+depth = 9.8
+material = ExtResource("5_necqt")

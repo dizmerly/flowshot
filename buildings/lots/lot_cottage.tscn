@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://buildings/houses/house_cottage.tscn" id="1_f58is"]
+[ext_resource type="PackedScene" path="res://map_pieces/driveway.tscn" id="2_h75ld"]
+[ext_resource type="PackedScene" path="res://props/breakable/car.tscn" id="3_d0ifp"]
+[ext_resource type="PackedScene" path="res://props/breakable/mailbox.tscn" id="4_shjcs"]
+[ext_resource type="PackedScene" path="res://props/breakable/trash_can.tscn" id="5_alyup"]
+[ext_resource type="PackedScene" path="res://props/solid/fence.tscn" id="6_3h786"]
+
+[node name="LotCottage" type="Node3D" unique_id=651899383]
+
+[node name="House" parent="." unique_id=310507528 instance=ExtResource("1_f58is")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -12)
+
+[node name="Driveway" parent="." unique_id=1030501526 instance=ExtResource("2_h75ld")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Car" parent="." unique_id=298896627 instance=ExtResource("3_d0ifp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -5)
+
+[node name="Mailbox" parent="." unique_id=991851586 instance=ExtResource("4_shjcs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -0.6)
+
+[node name="TrashCan" parent="." unique_id=1265469901 instance=ExtResource("5_alyup")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -1.2)
+
+[node name="Fence" parent="." unique_id=711916662 instance=ExtResource("6_3h786")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.9, 0, -9)

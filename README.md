@@ -1,17 +1,42 @@
 # Flowshot
 
-Built for former players of fast paced first person shooters. The goal is to make a game that is fast paced enough and difficult enough for people with good aim that it makes it fun enough to play even though that it is a single player game. 4.8 (GDScript). Current state: grey-box movement prototype.
+A fast single-player FPS for people who already have good aim: Quake-style movement, surfing, grappling and rocket jumping through a low-poly neighborhood you smash for points. Godot 4.8, GDScript. Current state: grey-box prototype.
 
-Run: open `project.godot` in Godot 4.8 and press F5.
+Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays whichever map is open.
 
-Controls: WASD move, Shift sprint, Space jump (hold to bunny hop, press in air to double jump or wall jump), Ctrl or C slide, E or right mouse grapple (hold), left mouse fire rocket (hold), R reset run, T jump to the surf course, F1 tuning panel, Esc free mouse.
+**Controls:** WASD move, Shift sprint, Space jump (hold to bunny hop, press in air to double jump or wall jump), Ctrl or C slide, left mouse fire, E or right mouse grapple (hold), R reset run, T jump to the surf course (movement gym only), F1 tuning panel, Esc free mouse. Change them in Project Settings > Input Map.
 
-Style: every object is low poly with flat-shaded facets (build them with `low_poly.gd`). Orange means breakable. The launcher and rocket are built from the director's sketches, in `Launcher.build_model()` and `Rocket.build_model()`.
+## Where things are
 
-Self-tests:
+| Folder | What's in it |
+| --- | --- |
+| `maps/` | Playable maps. `sample_street`, `movement_gym` (surf course and obstacles), `map_template` (copy this to start a new map) |
+| `buildings/houses/` | Premade houses: cottage, two-storey, townhouse, ranch |
+| `buildings/lots/` | A house with its driveway, car, mailbox, trash can and fence, 20 m wide |
+| `buildings/parts/` | Windows and doors that cut their own hole in a wall |
+| `props/breakable/`, `props/solid/` | Cars, trash cans, mailboxes / street lamps, fences, sheds |
+| `map_pieces/` | Road segments, driveway, road hump, surf ramp, lap gate, lighting |
+| `player/`, `weapons/`, `ui/`, `game/` | Player and movement, rocket launcher, HUD and tuning panel, scoring and lap rules |
+| `art/materials/`, `art/low_poly/` | Shared colors, and the mesh shapes all models are made of |
+| `tests/` | Automated checks |
+
+## Building a map
+
+1. Duplicate `maps/map_template.tscn` and open the copy.
+2. Drag lots, houses, props and road segments from the FileSystem dock into the 3D view. Turn on grid snap (Y). Road segments and lots are 20 m long, and fronts face +Z (the blue arrow).
+3. Press F6. Anything breakable scores by itself, with no wiring.
+
+## Common edits
+
+- **Change every window (or car, or trash can):** edit its scene once and all copies update.
+- **Add a window to a house:** open the house, drag `window.tscn` onto its `Shell` node and slide it into a wall.
+- **New house or prop:** duplicate the closest scene and change it. Give breakable props the `breakable.gd` script and set `points`.
+- **Colors:** edit a file in `art/materials/`. Orange (`breakable.tres`) always means breakable.
+- **Movement and weapon feel:** select the root of `player.tscn` or `rocket_launcher.tscn` and use the Inspector, or press F1 in game. Any `@export_range` value on them shows up in F1 by itself.
+- **Models:** click a part and edit its mesh numbers. Every object stays low poly, so use the `LowPoly...` meshes.
+
+## Tests
 
 ```
-godot --headless --path . -s res://tests/movement_test.gd
-godot --headless --path . --fixed-fps 120 -s res://tests/surf_test.gd
-godot --headless --path . --fixed-fps 120 -s res://tests/weapon_test.gd
+for t in movement surf weapon map; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
 ```

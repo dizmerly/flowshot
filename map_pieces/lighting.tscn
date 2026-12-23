@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8svlv"]
+
+[sub_resource type="Sky" id="Sky_ghbn6"]
+sky_material = SubResource("ProceduralSkyMaterial_8svlv")
+
+[sub_resource type="Environment" id="Environment_vktpg"]
+background_mode = 2
+sky = SubResource("Sky_ghbn6")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[node name="Lighting" type="Node3D" unique_id=1689749627]
+
+[node name="Sky" type="WorldEnvironment" parent="." unique_id=348971211]
+environment = SubResource("Environment_vktpg")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1866739151]
+transform = Transform3D(0.8660254, 0.38302222, -0.32139382, 0, 0.64278764, 0.76604444, 0.5, -0.66341394, 0.5566704, 0, 0, 0)
+shadow_enabled = true

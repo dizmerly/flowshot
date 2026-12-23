@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/blast.tres" id="1_ksjxg"]
+[ext_resource type="Script" path="res://weapons/rocket_launcher/blast.gd" id="2_ftjje"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_7fch4"]
+material = ExtResource("1_ksjxg")
+radial_segments = 8
+rings = 3
+
+[node name="Blast" type="MeshInstance3D" unique_id=916160941]
+cast_shadow = 0
+mesh = SubResource("SphereMesh_7fch4")
+script = ExtResource("2_ftjje")

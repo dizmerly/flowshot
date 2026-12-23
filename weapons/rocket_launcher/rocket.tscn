@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://weapons/rocket_launcher/rocket.gd" id="1_ufw7v"]
+[ext_resource type="PackedScene" path="res://weapons/rocket_launcher/blast.tscn" id="2_ms2g1"]
+[ext_resource type="Material" path="res://art/materials/pale.tres" id="3_idayb"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_lathe.gd" id="4_uxeyd"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="5_ijm8k"]
+[ext_resource type="Material" path="res://art/materials/black.tres" id="6_02yel"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_plate.gd" id="7_aw88x"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_pipe.gd" id="8_ssk8d"]
+[ext_resource type="Material" path="res://art/materials/white.tres" id="9_usgam"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_sheet.gd" id="10_nr3ci"]
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_iannj"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("3_idayb")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_uxeyd")
+profile = PackedVector2Array(0, -0.145, 0.07, -0.145, 0.07, 0.1)
+sides = 8
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_mutw5"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("5_ijm8k")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_uxeyd")
+profile = PackedVector2Array(0.07, 0.1, 0.012, 0.215)
+sides = 8
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_uyj6u"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("6_02yel")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_uxeyd")
+profile = PackedVector2Array(0.015, 0.208, 0.01, 0.24, 0, 0.25)
+sides = 8
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_fget0"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("6_02yel")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("4_uxeyd")
+profile = PackedVector2Array(0, -0.17, 0.036, -0.17, 0.042, -0.24, 0.05, -0.24, 0.04, -0.14)
+sides = 8
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_jchu7"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("5_ijm8k")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("7_aw88x")
+outline = PackedVector2Array(0.05, 0.08, 0.15, 0.2, 0.045, 0.21)
+thickness = 0.012
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_pa180"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("6_02yel")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("8_ssk8d")
+path = PackedVector3Array(-0.041459408, 0.051, -0.081, -0.050459407, 0.042, -0.066, -0.052459408, 0.04, -0.048)
+radius = 0.007
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_xd1y2"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("6_02yel")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("8_ssk8d")
+path = PackedVector3Array(-0.064459406, 0.028, -0.06, -0.06565941, 0.0268, -0.0597, -0.06567157, -0.004, -0.048)
+radius = 0.008
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_8s5oj"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("6_02yel")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("8_ssk8d")
+path = PackedVector3Array(-0.057459407, 0.035, -0.026, -0.06565941, 0.0268, -0.0222, -0.06567157, 0.006, -0.013)
+radius = 0.007
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_h3tq3"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("9_usgam")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("10_nr3ci")
+points = PackedVector3Array(-0.064459406, -0.03, -0.066, -0.06767157, -0.021, -0.041, -0.06767157, -0.011, -0.018, -0.06767157, -0.004, 0, -0.06767157, 0.006, 0.017, -0.06767157, 0.018, 0.036, -0.06379274, -0.030666666, -0.06566667, -0.06712607, -0.027333334, -0.044, -0.06767157, -0.019000001, -0.018, -0.06767157, -0.012666667, 0.001, -0.06767157, -0.0046666674, 0.017, -0.06767157, 0.004333332, 0.033, -0.06312607, -0.031333335, -0.06533333, -0.06079274, -0.033666667, -0.047000002, -0.067459404, -0.027, -0.018, -0.06767157, -0.021333333, 0.002, -0.06767157, -0.015333335, 0.017, -0.06767157, -0.009333335, 0.03, -0.062459406, -0.032, -0.065, -0.054459408, -0.04, -0.05, -0.059459407, -0.035, -0.018, -0.064459406, -0.03, 0.003, -0.06767157, -0.026, 0.017, -0.06767157, -0.023000002, 0.027)
+columns = 6
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_xom8b"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("6_02yel")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("10_nr3ci")
+points = PackedVector3Array(-0.06917157, -0.011, -0.018, -0.06917157, -0.004, 0, -0.06917157, -0.019000001, -0.018, -0.06917157, -0.012666667, 0.001, -0.06895941, -0.027, -0.018, -0.06917157, -0.021333333, 0.002, -0.060959406, -0.035, -0.018, -0.06595941, -0.03, 0.003)
+
+[sub_resource type="PrimitiveMesh" id="PrimitiveMesh_gqys8"]
+resource_local_to_scene = false
+resource_name = ""
+lightmap_size_hint = Vector2i(0, 0)
+material = ExtResource("6_02yel")
+custom_aabb = AABB(0, 0, 0, 0, 0, 0)
+flip_faces = false
+add_uv2 = false
+uv2_padding = 2.0
+script = ExtResource("8_ssk8d")
+path = PackedVector3Array(-0.064459406, -0.03, -0.066, -0.06767157, -0.021, -0.041, -0.06767157, -0.011, -0.018, -0.06767157, -0.004, 0, -0.06767157, 0.006, 0.017, -0.06767157, 0.018, 0.036, -0.06767157, -0.023, 0.027, -0.06767157, -0.026, 0.017, -0.064459406, -0.03, 0.003, -0.059459407, -0.035, -0.018, -0.054459408, -0.04, -0.05, -0.062459406, -0.032, -0.065)
+radius = 0.0025
+sides = 4
+
+[node name="Rocket" type="Node3D" unique_id=406120629]
+script = ExtResource("1_ufw7v")
+blast_scene = ExtResource("2_ms2g1")
+
+[node name="Model" type="Node3D" parent="." unique_id=1973614085]
+transform = Transform3D(0.76604444, 0.6427876, 0, -0.6427876, 0.76604444, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Body" type="MeshInstance3D" parent="Model" unique_id=1111489927]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PrimitiveMesh_iannj")
+
+[node name="Nose" type="MeshInstance3D" parent="Model" unique_id=729565875]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PrimitiveMesh_mutw5")
+
+[node name="Tip" type="MeshInstance3D" parent="Model" unique_id=87326408]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PrimitiveMesh_uyj6u")
+
+[node name="Nozzle" type="MeshInstance3D" parent="Model" unique_id=1795684454]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("PrimitiveMesh_fget0")
+
+[node name="Fin1" type="MeshInstance3D" parent="Model" unique_id=831024461]
+mesh = SubResource("PrimitiveMesh_jchu7")
+
+[node name="Fin2" type="MeshInstance3D" parent="Model" unique_id=483415480]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PrimitiveMesh_jchu7")
+
+[node name="Fin3" type="MeshInstance3D" parent="Model" unique_id=1023576454]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PrimitiveMesh_jchu7")
+
+[node name="Fin4" type="MeshInstance3D" parent="Model" unique_id=911532190]
+transform = Transform3D(1.1924881e-08, 1, 0, -1, 1.1924881e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PrimitiveMesh_jchu7")
+
+[node name="Face" type="Node3D" parent="Model" unique_id=126032881]
+
+[node name="Brow" type="MeshInstance3D" parent="Model/Face" unique_id=555197929]
+mesh = SubResource("PrimitiveMesh_pa180")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Model/Face" unique_id=1082518953]
+mesh = SubResource("PrimitiveMesh_xd1y2")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Model/Face" unique_id=1402265826]
+mesh = SubResource("PrimitiveMesh_8s5oj")
+
+[node name="Teeth" type="MeshInstance3D" parent="Model/Face" unique_id=1176027290]
+mesh = SubResource("PrimitiveMesh_h3tq3")
+
+[node name="ToothGap" type="MeshInstance3D" parent="Model/Face" unique_id=1716005358]
+mesh = SubResource("PrimitiveMesh_xom8b")
+
+[node name="Lips" type="MeshInstance3D" parent="Model/Face" unique_id=1229495073]
+mesh = SubResource("PrimitiveMesh_gqys8")

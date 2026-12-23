@@ -3,7 +3,7 @@ extends SceneTree
 ## godot --headless --path . -s res://tests/movement_test.gd
 
 func _init() -> void:
-	var P = load("res://player.gd")
+	var P = load("res://player/player.gd")
 	var dt := 1.0 / 120.0
 	var ok := true
 
@@ -36,7 +36,7 @@ func _init() -> void:
 	ok = ok and absf(clipped.dot(face)) < 0.001 and is_equal_approx(clipped.z, -20.0) and clipped.x > 0.0
 
 	# Score: base value standing still, double at 10 m/s.
-	ok = ok and Score.value(100, 0.0, 1.0) == 100 and Score.value(100, 10.0, 1.0) == 200
+	ok = ok and Hud.value(100, 0.0, 1.0) == 100 and Hud.value(100, 10.0, 1.0) == 200
 
 	print("movement_test:%s" % ("PASS" if ok else "FAIL"))
 	quit(0 if ok else 1)

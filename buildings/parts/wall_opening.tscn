@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="1_jhuws"]
+[ext_resource type="Script" path="res://buildings/parts/wall_opening.gd" id="2_so2lx"]
+[ext_resource type="Script" path="res://props/breakable.gd" id="3_2bq6p"]
+[ext_resource type="Material" path="res://art/materials/breakable.tres" id="4_65cep"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_47fki"]
+size = Vector3(1.4, 2, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_goipp"]
+size = Vector3(1.4, 2, 0.1)
+
+[node name="WallOpening" type="CSGBox3D" unique_id=2003140688]
+operation = 2
+size = Vector3(1.4, 2, 0.6)
+material = ExtResource("1_jhuws")
+script = ExtResource("2_so2lx")
+
+[node name="Pane" type="StaticBody3D" parent="." unique_id=953765739]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_2bq6p")
+
+[node name="Mesh" type="MeshInstance3D" parent="Pane" unique_id=1822928479]
+material_override = ExtResource("4_65cep")
+mesh = SubResource("BoxMesh_47fki")
+
+[node name="Shape" type="CollisionShape3D" parent="Pane" unique_id=550466256]
+shape = SubResource("BoxShape3D_goipp")

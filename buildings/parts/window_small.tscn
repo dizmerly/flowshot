@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://buildings/parts/wall_opening.tscn" id="1"]
+
+[node name="WindowSmall" instance=ExtResource("1")]
+opening = Vector2(1, 1)

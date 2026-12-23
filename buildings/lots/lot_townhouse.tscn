@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://buildings/houses/house_townhouse.tscn" id="1_6arf0"]
+[ext_resource type="PackedScene" path="res://map_pieces/driveway.tscn" id="2_p5u3r"]
+[ext_resource type="PackedScene" path="res://props/breakable/car.tscn" id="3_nleat"]
+[ext_resource type="PackedScene" path="res://props/breakable/mailbox.tscn" id="4_2hbae"]
+[ext_resource type="PackedScene" path="res://props/breakable/trash_can.tscn" id="5_5nrae"]
+[ext_resource type="PackedScene" path="res://props/solid/fence.tscn" id="6_0p3q1"]
+
+[node name="LotTownhouse" type="Node3D" unique_id=1786594274]
+
+[node name="House" parent="." unique_id=1527424990 instance=ExtResource("1_6arf0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -12.5)
+
+[node name="Driveway" parent="." unique_id=1030501526 instance=ExtResource("2_p5u3r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0)
+
+[node name="Car" parent="." unique_id=298896627 instance=ExtResource("3_nleat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -5)
+
+[node name="Mailbox" parent="." unique_id=991851586 instance=ExtResource("4_2hbae")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, -0.6)
+
+[node name="TrashCan" parent="." unique_id=1265469901 instance=ExtResource("5_5nrae")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 0, -1.2)
+
+[node name="Fence" parent="." unique_id=711916662 instance=ExtResource("6_0p3q1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9.9, 0, -9)

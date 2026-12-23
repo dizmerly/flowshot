@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="1_dv6dk"]
+
+[node name="Shed" type="Node3D" unique_id=774768979]
+
+[node name="Box" type="CSGBox3D" parent="." unique_id=1483796899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+use_collision = true
+size = Vector3(3, 2.2, 3)
+material = ExtResource("1_dv6dk")

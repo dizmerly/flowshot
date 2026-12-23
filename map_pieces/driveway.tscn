@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="1_q4k6l"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_imxr0"]
+material = ExtResource("1_q4k6l")
+size = Vector3(3.4, 0.02, 9)
+
+[node name="Driveway" type="Node3D" unique_id=1030501526]
+
+[node name="Slab" type="MeshInstance3D" parent="." unique_id=1557846979]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012, -4.5)
+mesh = SubResource("BoxMesh_imxr0")

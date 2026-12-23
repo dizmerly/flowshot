@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/mid_dark.tres" id="1_bq2uy"]
+[ext_resource type="PackedScene" path="res://buildings/parts/door.tscn" id="2_vxqoq"]
+[ext_resource type="PackedScene" path="res://buildings/parts/window.tscn" id="3_ud3ib"]
+[ext_resource type="PackedScene" path="res://buildings/parts/window_small.tscn" id="4_32nm2"]
+[ext_resource type="Material" path="res://art/materials/pale.tres" id="5_icckq"]
+[ext_resource type="Material" path="res://art/materials/dark.tres" id="6_715yw"]
+
+[node name="HouseTownhouse" type="Node3D" unique_id=1527424990]
+
+[node name="Shell" type="CSGCombiner3D" parent="." unique_id=580936605]
+use_collision = true
+
+[node name="Walls" type="CSGBox3D" parent="Shell" unique_id=514460682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+size = Vector3(7.5, 9, 8)
+material = ExtResource("1_bq2uy")
+
+[node name="Hollow" type="CSGBox3D" parent="Shell" unique_id=2067025233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0)
+operation = 2
+size = Vector3(6.9, 9, 7.4)
+material = ExtResource("1_bq2uy")
+
+[node name="Floor2" type="CSGBox3D" parent="Shell" unique_id=1657537304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+size = Vector3(7.3, 0.2, 7.8)
+material = ExtResource("1_bq2uy")
+
+[node name="Stairwell2" type="CSGBox3D" parent="Shell" unique_id=2143331487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -2.8)
+operation = 2
+size = Vector3(5, 0.4, 1.6)
+material = ExtResource("1_bq2uy")
+
+[node name="Floor3" type="CSGBox3D" parent="Shell" unique_id=1281172685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+size = Vector3(7.3, 0.2, 7.8)
+material = ExtResource("1_bq2uy")
+
+[node name="Stairwell3" type="CSGBox3D" parent="Shell" unique_id=474794121]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -2.8)
+operation = 2
+size = Vector3(5, 0.4, 1.6)
+material = ExtResource("1_bq2uy")
+
+[node name="FrontDoor" parent="Shell" unique_id=994448687 instance=ExtResource("2_vxqoq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.15, 3.85)
+
+[node name="FrontDownR" parent="Shell" unique_id=1188840272 instance=ExtResource("3_ud3ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.6, 3.85)
+
+[node name="FrontMidL" parent="Shell" unique_id=3775424 instance=ExtResource("3_ud3ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 4.6, 3.85)
+
+[node name="FrontMidR" parent="Shell" unique_id=216498982 instance=ExtResource("3_ud3ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 4.6, 3.85)
+
+[node name="FrontTopL" parent="Shell" unique_id=1493056305 instance=ExtResource("3_ud3ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 7.6, 3.85)
+
+[node name="FrontTopR" parent="Shell" unique_id=613699219 instance=ExtResource("3_ud3ib")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 7.6, 3.85)
+
+[node name="BackDown" parent="Shell" unique_id=1859480251 instance=ExtResource("3_ud3ib")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.6, -3.85)
+
+[node name="LeftDown" parent="Shell" unique_id=2047458980 instance=ExtResource("4_32nm2")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6, 1.6, 1.4)
+
+[node name="RightDown" parent="Shell" unique_id=2107367591 instance=ExtResource("4_32nm2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6, 1.6, 1.4)
+
+[node name="BackMid" parent="Shell" unique_id=641488719 instance=ExtResource("3_ud3ib")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 4.6, -3.85)
+
+[node name="LeftMid" parent="Shell" unique_id=2143260710 instance=ExtResource("4_32nm2")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6, 4.6, 1.4)
+
+[node name="RightMid" parent="Shell" unique_id=896114652 instance=ExtResource("4_32nm2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6, 4.6, 1.4)
+
+[node name="BackTop" parent="Shell" unique_id=1008953038 instance=ExtResource("3_ud3ib")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 7.6, -3.85)
+
+[node name="LeftTop" parent="Shell" unique_id=586960364 instance=ExtResource("4_32nm2")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.6, 7.6, 1.4)
+
+[node name="RightTop" parent="Shell" unique_id=475266324 instance=ExtResource("4_32nm2")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6, 7.6, 1.4)
+
+[node name="Stairs2" type="CSGBox3D" parent="." unique_id=925012934]
+transform = Transform3D(0.8571673, -0.5150381, 0, 0.5150381, 0.8571673, 0, 0, 0, 1, 0, 1.62, -2.8)
+use_collision = true
+size = Vector3(5.6, 0.15, 1.5)
+material = ExtResource("5_icckq")
+
+[node name="Stairs3" type="CSGBox3D" parent="." unique_id=1278227486]
+transform = Transform3D(0.8571673, -0.5150381, 0, 0.5150381, 0.8571673, 0, 0, 0, 1, 0, 4.62, -2.8)
+use_collision = true
+size = Vector3(5.6, 0.15, 1.5)
+material = ExtResource("5_icckq")
+
+[node name="Roof" type="CSGBox3D" parent="." unique_id=83125738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.15, 0)
+use_collision = true
+size = Vector3(8.1, 0.3, 8.6)
+material = ExtResource("6_715yw")
