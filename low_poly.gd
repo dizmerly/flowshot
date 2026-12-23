@@ -55,6 +55,40 @@ static func pipe(path: PackedVector3Array, radius: float, sides := 5) -> ArrayMe
 	return _skin(rings, true)
 
 
+## Adds a mesh to a hand-built model.
+static func part(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color, rot := Vector3.ZERO) -> void:
+	var m := MeshInstance3D.new()
+	m.mesh = mesh
+	m.position = pos
+	m.rotation = rot
+	m.material_override = Breakable.material(color)
+	m.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(m)
+
+
+## Flat plate: a convex outline in the XZ plane, given thickness along Y. For fins.
+static func plate(outline: PackedVector2Array, thickness: float) -> ArrayMesh:
+	if Geometry2D.is_polygon_clockwise(outline):
+		outline.reverse()
+	var lo := PackedVector3Array()
+	var hi := PackedVector3Array()
+	for p in outline:
+		lo.append(Vector3(p.x, -thickness / 2, p.y))
+		hi.append(Vector3(p.x, thickness / 2, p.y))
+	return _loft(lo, hi)
+
+
+## Thin decal from rows of points, first row on top, each row running left to right as seen from the front.
+static func sheet(rows: Array[PackedVector3Array]) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for r in rows.size() - 1:
+		for i in rows[r].size() - 1:
+			_tri(st, rows[r][i], rows[r + 1][i], rows[r + 1][i + 1])
+			_tri(st, rows[r][i], rows[r + 1][i + 1], rows[r][i + 1])
+	return st.commit()
+
+
 static func _skin(rings: Array[PackedVector3Array], caps: bool) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
