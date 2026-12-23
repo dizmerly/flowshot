@@ -49,7 +49,7 @@ func _physics_process(delta: float) -> void:
 
 func explode(at: Vector3, normal: Vector3, direct: Breakable) -> void:
 	var eye := at + normal * 0.5  # look from just off the surface, so panes recessed in the same wall are still in view
-	if direct:
+	if direct and not direct.plain:
 		direct.shatter(at)
 	# Ask physics for what's close: the demo map has thousands of props, too many to check one by one.
 	var ball := SphereShape3D.new()
@@ -61,7 +61,7 @@ func explode(at: Vector3, normal: Vector3, direct: Breakable) -> void:
 	for found: Dictionary in get_world_3d().direct_space_state.intersect_shape(near, QUERY_MAX):
 		var prop := found.collider as Breakable
 		# A prop with several shapes is listed more than once; intact stops it scoring twice.
-		if prop and prop.intact and prop.closest_point(at).distance_to(at) <= radius and _reaches(eye, prop):
+		if prop and prop.intact and not prop.plain and prop.closest_point(at).distance_to(at) <= radius and _reaches(eye, prop):
 			prop.shatter(at)
 	player.blast(at, radius, knockback)
 	var fx: Node3D = blast_scene.instantiate()

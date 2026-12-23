@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://map_pieces/target.gd" id="1"]
+[ext_resource type="Script" path="res://art/low_poly/low_poly_prism.gd" id="2"]
+[ext_resource type="Material" path="res://art/materials/rope.tres" id="3"]
+
+[sub_resource type="PrimitiveMesh" id="ball"]
+material = ExtResource("3")
+script = ExtResource("2")
+bottom_radius = 0.9
+top_radius = 0.9
+height = 1.8
+
+[node name="Target" type="Marker3D" groups=["target"]]
+script = ExtResource("1")
+
+[node name="Ball" type="MeshInstance3D" parent="."]
+mesh = SubResource("ball")

@@ -2,13 +2,28 @@
 
 What's in the project, how it fits together, and where to click to change it. Controls and the folder table are in the [README](README.md).
 
-![Rocket hitting a building in the demo city](docs/images/play.jpg)
+![Rocket hitting a target in the demo city](docs/images/play.jpg)
 
 **Orange means breakable.** Every orange thing pays 100 points, multiplied by your speed: x1 standing still, x2 at 10 m/s, x4 at 30 m/s.
 
-## The demo
+## The demo: hit 20 targets in a lap
 
-Press F5. It's a 900 m loop, so you can keep running laps while you record. **F2 hides all the text** and **R** starts over.
+Press F5. It's a 900 m loop with 20 orange windows. Hit all of them before the finish line. **F2 hides all the text** and **R** starts over.
+
+![A target down the street](docs/images/demo_target.jpg)
+
+- Only a lap with all 20 counts as your best. Miss some and it tells you how many.
+- Crossing the start line puts every target back and sets the score to 0.
+- Grey things shrug off rockets and pay nothing. You can still run through grey windows.
+
+| To change | Do this |
+| --- | --- |
+| Which windows are targets | Open `maps/demo.tscn` and drag the pink markers (Target01 to Target20) onto other windows. The nearest one becomes the target when you play |
+| How many | Duplicate or delete markers |
+| Something other than a window | Put the marker on a car, trash can or lamp light |
+| Everything orange again | Click **TargetRun** and untick **Enabled** |
+
+To do the same in your own map, add `game/target_run.tscn` and drop in some `map_pieces/target.tscn`.
 
 ![The demo from above](docs/images/demo_map.jpg)
 
@@ -17,7 +32,6 @@ Press F5. It's a 900 m loop, so you can keep running laps while you record. **F2
 | Run straight through a shop, in the front window and out the back | Any big ground-floor window. The backs open onto courtyards |
 | Grapple up, then swing | Fire escapes, skybridges, lamp arms |
 | Fly in one side of an office and out the other | Upper windows. Skybridges line up with some of them |
-| Score on the rooftops | Air conditioners are orange. Water towers are solid |
 | Surf | The long street at the end of the loop: run up the wedge and drop onto the ramps, or press T to start at the top |
 
 ![The surf street](docs/images/demo_surf.jpg)
@@ -195,6 +209,7 @@ F1 changes the first three while you play. **Save** there keeps your values for 
 | `destruction_test` | Rockets, splash, 30 breaks at once, resets, laps, saved settings |
 | `window_test` | Going through windows at angles, off-center, falling, from inside, at 200 m/s, and what must not break |
 | `street_test` | Every road joint in both streets, curves from 5 to 180 degrees, overlapping buildings, full laps, and the surf line |
+| `target_test` | A bot that runs whole laps and has to hit all 20 targets, plus missed laps, resets and grey windows |
 | `city_test` | Editing floors, every window fitting its hole, running and flying through buildings, walls at 200 m/s, roofs, and the cost of an explosion |
 | `fuzz_test` | A bot mashing random buttons for nine minutes of game time |
 | `movement_test` | The physics maths, including 20,000 random collisions |

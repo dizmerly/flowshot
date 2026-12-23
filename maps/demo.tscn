@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://map_pieces/lap_gate.tscn" id="14_nshcl"]
 [ext_resource type="Material" path="res://art/materials/pale.tres" id="15_1jea7"]
 [ext_resource type="PackedScene" path="res://buildings/city/office.tscn" id="16_s7dqe"]
+[ext_resource type="PackedScene" path="res://map_pieces/target.tscn" id="16_v8w7r"]
 [ext_resource type="PackedScene" path="res://buildings/city/loft.tscn" id="17_ajfto"]
 [ext_resource type="PackedScene" path="res://map_pieces/skybridge.tscn" id="18_7ol8f"]
 [ext_resource type="PackedScene" path="res://map_pieces/road_curve.tscn" id="19_yehdf"]
@@ -24,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://map_pieces/surf_ramp.tscn" id="22_2http"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="23_vjxvu"]
 [ext_resource type="PackedScene" path="res://game/game.tscn" id="24_s7j0x"]
+[ext_resource type="PackedScene" path="res://game/target_run.tscn" id="26_luei8"]
 
 [node name="Demo" type="Node3D" unique_id=304804517]
 
@@ -106,6 +108,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
 [node name="CarLeft" parent="Street/Straight02" unique_id=1104374257 instance=ExtResource("13_g38wj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -6)
 
+[node name="Target01" parent="Street/Straight02" unique_id=2036579009 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1499996, 1.75, -15)
+
 [node name="Straight03" parent="Street" unique_id=752852294 instance=ExtResource("4_luei8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
 
@@ -170,6 +175,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -10)
 
 [node name="CarLeft" parent="Street/Straight04" unique_id=1440201469 instance=ExtResource("13_g38wj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -10)
+
+[node name="Target02" parent="Street/Straight04" unique_id=1381708132 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1499996, 5.25, -18)
 
 [node name="Straight05" parent="Street" unique_id=1915460676 instance=ExtResource("4_luei8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -80)
@@ -270,6 +278,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -12)
 [node name="CarLeft" parent="Street/Straight07" unique_id=863768172 instance=ExtResource("13_g38wj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -11)
 
+[node name="Target03" parent="Street/Straight07" unique_id=281085370 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1499996, 8.75, -2)
+
 [node name="Straight08" parent="Street" unique_id=1350939141 instance=ExtResource("4_luei8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -140)
 
@@ -369,6 +380,12 @@ transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.3583
 [node name="Hydrant3" parent="Street/Curve1_Right" unique_id=2092507313 instance=ExtResource("12_x2n5u")]
 transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 27.42858, 0, -43.91138)
 
+[node name="Target04" parent="Street/Curve1_Right" unique_id=250662586 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 1.75, -15.569992)
+
+[node name="Target05" parent="Street/Curve1_Right" unique_id=1715093544 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.74, 12.25, -46.51999)
+
 [node name="Straight09" parent="Street" unique_id=6685573 instance=ExtResource("4_luei8")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 40, 0, -200)
 
@@ -458,6 +475,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
 [node name="CarLeft" parent="Street/Straight11" unique_id=1760331025 instance=ExtResource("13_g38wj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -9)
 
+[node name="Target06" parent="Street/Straight11" unique_id=825203243 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.149994, 5.25, -2)
+
 [node name="Curve2_Right" parent="Street" unique_id=1945574738 instance=ExtResource("19_yehdf")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 100, 0, -200)
 radius = 40.0
@@ -526,6 +546,12 @@ transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.3583
 
 [node name="Hydrant3" parent="Street/Curve2_Right" unique_id=539166477 instance=ExtResource("12_x2n5u")]
 transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 27.42858, 0, -43.91138)
+
+[node name="Target07" parent="Street/Curve2_Right" unique_id=811043374 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4900055, 15.75, -5.5999985)
+
+[node name="Target08" parent="Street/Curve2_Right" unique_id=1751537615 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.72, 8.75, -46.85)
 
 [node name="Straight12" parent="Street" unique_id=1610237982 instance=ExtResource("4_luei8")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 140, 0, -160)
@@ -648,6 +674,12 @@ transform = Transform3D(0.35836798, 0, 0.9335804, 0, 1, 0, -0.9335804, 0, 0.3583
 [node name="Hydrant3" parent="Street/Curve3_Left" unique_id=344331152 instance=ExtResource("12_x2n5u")]
 transform = Transform3D(0.35836798, 0, 0.9335804, 0, 1, 0, -0.9335804, 0, 0.35836798, -27.42858, 0, -43.91138)
 
+[node name="Target09" parent="Street/Curve3_Left" unique_id=1005117435 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 1.5, -15.57)
+
+[node name="Target10" parent="Street/Curve3_Left" unique_id=578097864 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.660019, 5.25, -33.340004)
+
 [node name="Straight14" parent="Street" unique_id=155647529 instance=ExtResource("4_luei8")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 180, 0, -80)
 
@@ -702,6 +734,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -8)
 
 [node name="CarLeft" parent="Street/Straight15" unique_id=1795594114 instance=ExtResource("13_g38wj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -8)
+
+[node name="Target11" parent="Street/Straight15" unique_id=82581279 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1500015, 12.25, -12.399994)
 
 [node name="Curve4_Right" parent="Street" unique_id=994679635 instance=ExtResource("19_yehdf")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 220, 0, -80)
@@ -772,6 +807,9 @@ transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.3583
 [node name="Hydrant3" parent="Street/Curve4_Right" unique_id=163747759 instance=ExtResource("12_x2n5u")]
 transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 27.42858, 0, -43.91138)
 
+[node name="Target12" parent="Street/Curve4_Right" unique_id=851645273 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.370003, 8.75, -38.329987)
+
 [node name="Straight16" parent="Street" unique_id=1582549289 instance=ExtResource("4_luei8")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 260, 0, -40)
 
@@ -824,6 +862,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
 
 [node name="CarLeft" parent="Street/Straight17" unique_id=879150167 instance=ExtResource("13_g38wj")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -8)
+
+[node name="Target13" parent="Street/Straight17" unique_id=2080881534 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.150009, 5.25, -2)
 
 [node name="Curve5_Right" parent="Street" unique_id=1332521775 instance=ExtResource("19_yehdf")]
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 260, 0, 0)
@@ -894,6 +935,12 @@ transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.3583
 [node name="Hydrant3" parent="Street/Curve5_Right" unique_id=1240532425 instance=ExtResource("12_x2n5u")]
 transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 31.370626, 0, -33.641994)
 
+[node name="Target14" parent="Street/Curve5_Right" unique_id=96293241 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5099792, 15.75, -18.4)
+
+[node name="Target15" parent="Street/Curve5_Right" unique_id=1908514681 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 1.5, -31.730003)
+
 [node name="Straight18" parent="Street" unique_id=321655788 instance=ExtResource("4_luei8")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 220, 0, 39.999996)
 
@@ -950,6 +997,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
 wall = ExtResource("8_aw2a2")
 
+[node name="Target16" parent="Street/Straight19" unique_id=804990928 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.150009, 8.75, -15)
+
 [node name="Straight20" parent="Street" unique_id=198016126 instance=ExtResource("4_luei8")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 180, 0, 39.99999)
 
@@ -981,6 +1031,9 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0
 
 [node name="Right2_Loft" parent="Street/Straight21" unique_id=623831272 instance=ExtResource("17_ajfto")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+
+[node name="Target17" parent="Street/Straight21" unique_id=1077572753 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1499825, 1.75, -5)
 
 [node name="Straight22" parent="Street" unique_id=1008767006 instance=ExtResource("4_luei8")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 140, 0, 39.99998)
@@ -1025,6 +1078,9 @@ wall = ExtResource("8_aw2a2")
 
 [node name="Right2_Shop" parent="Street/Straight24" unique_id=582224018 instance=ExtResource("7_grb5t")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+
+[node name="Target18" parent="Street/Straight24" unique_id=945432075 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1500244, 8.75, -8)
 
 [node name="Straight25" parent="Street" unique_id=1726243552 instance=ExtResource("4_luei8")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 80, 0, 39.99997)
@@ -1073,6 +1129,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
 
 [node name="CarRight" parent="Street/Straight26" unique_id=547353886 instance=ExtResource("13_g38wj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -12)
+
+[node name="Target19" parent="Street/Straight26" unique_id=753339081 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.149967, 5.25, -8)
 
 [node name="Curve6_Right" parent="Street" unique_id=504582511 instance=ExtResource("19_yehdf")]
 transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 40, 0, 39.99996)
@@ -1143,6 +1202,9 @@ transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.3583
 
 [node name="Hydrant3" parent="Street/Curve6_Right" unique_id=761873462 instance=ExtResource("12_x2n5u")]
 transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 27.42858, 0, -43.91138)
+
+[node name="Target20" parent="Street/Curve6_Right" unique_id=1120485307 instance=ExtResource("16_v8w7r")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.909958, 1.5, -39.920002)
 
 [node name="Skyline" type="Node3D" parent="." unique_id=2106333746]
 
@@ -1855,7 +1917,10 @@ size = Vector3(18, 63, 22)
 material = ExtResource("15_1jea7")
 
 [node name="Player" parent="." unique_id=431474523 instance=ExtResource("23_vjxvu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.070833325, -4)
+velocity = Vector3(0, -1, 0)
 floor_max_angle = 0.79539883
 
 [node name="Game" parent="." unique_id=1005279672 instance=ExtResource("24_s7j0x")]
+
+[node name="TargetRun" parent="." unique_id=694615703 instance=ExtResource("26_luei8")]

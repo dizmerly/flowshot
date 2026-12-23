@@ -18,8 +18,8 @@ Open `project.godot` in Godot 4.8. **F5** plays the demo city, **F6** plays whic
 | `buildings/lots/` | A house with its driveway, car, mailbox, trash can and fence, 20 m wide |
 | `buildings/parts/` | Windows, doors and stairs that cut their own hole, and glass panes for city floors |
 | `props/breakable/`, `props/solid/` | Cars, trash cans, mailboxes, hydrants, air conditioners, lamp lights / street lamps, fences, sheds, water tower, fire escape |
-| `map_pieces/` | Road segments, road curves, driveway, road hump, skybridge, launch ramp, surf ramp, lap gate, lighting |
-| `player/`, `weapons/`, `ui/`, `game/` | Player and movement, rocket launcher, HUD and tuning panel, scoring and lap rules |
+| `map_pieces/` | Road segments, road curves, driveway, road hump, skybridge, launch ramp, surf ramp, lap gate, target marker, lighting |
+| `player/`, `weapons/`, `ui/`, `game/` | Player and movement, rocket launcher, HUD and tuning panel, scoring, lap and target rules |
 | `art/materials/`, `art/low_poly/` | Shared colors, and the mesh shapes all models are made of |
 | `tests/` | Automated checks |
 
@@ -41,5 +41,5 @@ Open `project.godot` in Godot 4.8. **F5** plays the demo city, **F6** plays whic
 ## Tests
 
 ```
-for t in movement surf weapon map clip destruction window street city fuzz; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
+for t in movement surf weapon map clip destruction window street city target fuzz; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
 ```

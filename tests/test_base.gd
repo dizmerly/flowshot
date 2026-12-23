@@ -129,3 +129,14 @@ func hold(action: String, n: int) -> void:
 func broken_near(at: Vector3, r: float) -> int:
 	return get_nodes_in_group("breakable").filter(func(b: Breakable) -> bool:
 		return not b.intact and b.center().distance_to(at) < r).size()
+
+
+## Points down the middle of a street, 20 per piece.
+func center_line(street: Chain) -> PackedVector3Array:
+	var line := PackedVector3Array()
+	for piece: Node3D in street.get_children():
+		for i in 20:
+			var t := i / 20.0
+			line.append(piece.global_transform * (piece.along(t).origin if piece is RoadCurve else Vector3(0, 0, -20 * t)))
+	line.append(street.get_child(-1).get_node("End").global_position)
+	return line

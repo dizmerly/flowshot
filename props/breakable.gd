@@ -10,12 +10,15 @@ extends StaticBody3D
 
 signal broken(prop: Breakable)
 
+const ORANGE := preload("res://art/materials/breakable.tres")
 const LAYER := 2  # own physics layer, so blast line-of-sight checks can look past other props
 
 @export var points := 100
 @export var smashable := false  ## The player can break it by running into it, and gets helped through the hole.
 
 var intact := true
+var plain := false  # set by a target run on everything that isn't a target
+var _paint: Material = ORANGE
 var bounds: AABB:  # local box around all meshes, measured on first use
 	get:
 		if bounds.size == Vector3.ZERO:
@@ -42,13 +45,29 @@ func shatter(from: Vector3) -> void:
 		return
 	_set_intact(false)
 	var debris := Debris.new()
-	debris.setup(global_transform, bounds, from)
+	debris.setup(global_transform, bounds, from, _paint)
 	get_tree().root.add_child(debris)
 	broken.emit(self)
 
 
 func restore() -> void:
-	_set_intact(true)
+	if not intact:
+		_set_intact(true)
+
+
+## Stops it being something to shoot: no longer orange, no points, and rockets don't break it. Windows can still be run through.
+func make_plain(material: Material) -> void:
+	plain = true
+	remove_from_group("breakable")
+	paint(material)
+
+
+## Swaps the orange for another material, on the prop and on the chunks it breaks into.
+func paint(material: Material) -> void:
+	_paint = material
+	for m: MeshInstance3D in find_children("*", "MeshInstance3D"):
+		if m.get_active_material(0) == ORANGE:
+			m.material_override = material
 
 
 func _set_intact(on: bool) -> void:

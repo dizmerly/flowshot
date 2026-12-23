@@ -97,16 +97,6 @@ func joined(street: Chain) -> bool:
 	return pieces.size() > 1
 
 
-func center_line(street: Chain) -> PackedVector3Array:
-	var line := PackedVector3Array()
-	for piece: Node3D in street.get_children():
-		for i in 20:
-			var t := i / 20.0
-			line.append(piece.global_transform * (piece.along(t).origin if piece is RoadCurve else Vector3(0, 0, -20 * t)))
-	line.append(street.get_child(-1).get_node("End").global_position)
-	return line
-
-
 func layout(map: String, street: Chain, line: PackedVector3Array) -> void:
 	check("%s: %d pieces joined up, %.0f m long" % [map, street.get_child_count(), distance(line, 0, line.size() - 1)], joined(street))
 
