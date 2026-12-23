@@ -2,13 +2,29 @@
 
 What's in the project, how it fits together, and where to click to change it. Controls and the folder table are in the [README](README.md).
 
-![Rocket hitting a house on the sample street](docs/images/play.jpg)
+![Rocket hitting a building in the demo city](docs/images/play.jpg)
 
 **Orange means breakable.** Every orange thing pays 100 points, multiplied by your speed: x1 standing still, x2 at 10 m/s, x4 at 30 m/s.
 
+## The demo
+
+Press F5. It's a 900 m loop, so you can keep running laps while you record. **F2 hides all the text** and **R** starts over.
+
+![The demo from above](docs/images/demo_map.jpg)
+
+| Try this | Where |
+| --- | --- |
+| Run straight through a shop, in the front window and out the back | Any big ground-floor window. The backs open onto courtyards |
+| Grapple up, then swing | Fire escapes, skybridges, lamp arms |
+| Fly in one side of an office and out the other | Upper windows. Skybridges line up with some of them |
+| Score on the rooftops | Air conditioners are orange. Water towers are solid |
+| Surf | The long street at the end of the loop: run up the wedge and drop onto the ramps, or press T to start at the top |
+
+![The surf street](docs/images/demo_surf.jpg)
+
 ## Maps
 
-| `maps/sample_street.tscn` (F5) | `maps/movement_gym.tscn` |
+| `maps/sample_street.tscn` | `maps/movement_gym.tscn` |
 | --- | --- |
 | ![Sample street from above](docs/images/sample_street.jpg) | ![Surf course from above](docs/images/surf_course.jpg) |
 | 740 m of winding street with 60 houses of three types, street lamps, cars at the curb and in driveways | Fences, humps and the surf course. Press T to jump to the ramps |
@@ -35,6 +51,9 @@ flowchart LR
   R[road segment] --> ST[Street]
   RC[road curve] --> ST
   L --> ST
+  FL[floor] --> CB[city building]
+  P[pane] --> FL
+  CB --> ST
   ST --> MAP
   LA[street lamp] --> ST
   C --> ST
@@ -45,11 +64,24 @@ flowchart LR
 
 ![The four houses](docs/images/houses.jpg)
 
+**City buildings** (`buildings/city/`): shop, brownstone, walk-up, loft, office, tower, from 10 to 53 m tall. They are hollow on every floor.
+
+![The six city buildings](docs/images/city.jpg)
+
+Each one is a stack of floors from `buildings/floors/`, and they snap together the same way road does.
+
+| To do this | Do this |
+| --- | --- |
+| Make a building taller | Open it, click a floor, duplicate it. Everything above moves up |
+| Change a floor | Drag another scene from `buildings/floors/` in, then move it up or down the list. The top of the list is the ground floor |
+| Move or add a window | Open a floor, slide a pane or drag one in from `buildings/parts/`. The wall opens up around it |
+| Change the color | Click the building, set **Wall** |
+
 **Lots** (`buildings/lots/`): a house plus its driveway, car, mailbox, trash can and fence. Each is 20 m wide, so they line up side by side. There is a townhouse lot too.
 
 ![Three lots](docs/images/lots.jpg)
 
-**Props** (`props/`): car, trash can and mailbox break. The fence and shed are solid. A street lamp's pole is solid, so you can always grapple it, but its light breaks.
+**Props** (`props/`): car, trash can and mailbox break. So do the hydrant and air conditioner. The fence, shed, water tower and fire escape are solid. A street lamp's pole is solid, so you can always grapple it, but its light breaks.
 
 ![Props](docs/images/props.jpg)
 
@@ -76,7 +108,7 @@ Open `maps/sample_street.tscn` and look under **Street** in the Scene dock. Each
 
 Everything after the piece you changed moves along with it. Two things you still check yourself: houses can end up overlapping after you re-bend a curve, and **Ground/Grass** may need to be bigger. `street_test` finds both.
 
-To use this in your own map, add a Node3D, attach `map_pieces/street.gd`, and drop road pieces under it.
+To use this in your own map, add a Node3D, attach `map_pieces/chain.gd`, and drop road pieces under it.
 
 ## Running through windows
 
@@ -162,9 +194,10 @@ F1 changes the first three while you play. **Save** there keeps your values for 
 | `clip_test` | Getting through or stuck in walls, corners, floors, ceilings, ramps, houses and stairs at up to 200 m/s |
 | `destruction_test` | Rockets, splash, 30 breaks at once, resets, laps, saved settings |
 | `window_test` | Going through windows at angles, off-center, falling, from inside, at 200 m/s, and what must not break |
-| `street_test` | Curves from 5 to 180 degrees, editing the street, overlapping houses, and full runs from start to finish |
-| `fuzz_test` | A bot mashing random buttons for six minutes of game time |
+| `street_test` | Every road joint in both streets, curves from 5 to 180 degrees, overlapping buildings, full laps, and the surf line |
+| `city_test` | Editing floors, every window fitting its hole, running and flying through buildings, walls at 200 m/s, roofs, and the cost of an explosion |
+| `fuzz_test` | A bot mashing random buttons for nine minutes of game time |
 | `movement_test` | The physics maths, including 20,000 random collisions |
 | `surf_test`, `weapon_test`, `map_test` | The surf course, weapon and grapple in real situations, and every map loading properly |
 
-Bugs these tests found, now fixed: a lip that blocked the stairs, score popups running off the top of the screen, rockets still flying after a reset, and a lap timer that a frame hitch could throw off.
+Bugs these tests found, now fixed: a lip that blocked the stairs, score popups running off the top of the screen, rockets still flying after a reset, a lap timer that a frame hitch could throw off, an explosion that froze the game for 20 ms in a big map, and window frames that caught you while sliding along a wall.

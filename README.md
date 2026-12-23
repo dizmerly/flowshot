@@ -4,20 +4,21 @@ A fast single-player FPS for people who already have good aim: Quake-style movem
 
 **New here? See the [picture guide](documentation.md).**
 
-Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays whichever map is open.
+Open `project.godot` in Godot 4.8. **F5** plays the demo city, **F6** plays whichever map is open.
 
-**Controls:** WASD move, Shift sprint, Space jump (hold to bunny hop, press in air to double jump or wall jump), Ctrl or C slide, left mouse fire, E or right mouse grapple (hold), R reset run, T jump to the surf course (movement gym only), F1 tuning panel, Esc free mouse. Change them in Project Settings > Input Map.
+**Controls:** WASD move, Shift sprint, Space jump (hold to bunny hop, press in air to double jump or wall jump), Ctrl or C slide, left mouse fire, E or right mouse grapple (hold), R reset run, T jump to the surf ramps (demo and movement gym), F1 tuning panel, F2 hide the text, Esc free mouse. Change them in Project Settings > Input Map.
 
 ## Where things are
 
 | Folder | What's in it |
 | --- | --- |
-| `maps/` | Playable maps. `sample_street`, `movement_gym` (surf course and obstacles), `map_template` (copy this to start a new map) |
+| `maps/` | Playable maps. `demo` (city loop), `sample_street` (suburb), `movement_gym` (surf course and obstacles), `map_template` (copy this to start a new map) |
 | `buildings/houses/` | Premade houses: cottage, two-storey, townhouse, ranch |
+| `buildings/city/`, `buildings/floors/` | City buildings, and the floors they are stacked from |
 | `buildings/lots/` | A house with its driveway, car, mailbox, trash can and fence, 20 m wide |
-| `buildings/parts/` | Windows, doors and stairs that cut their own hole |
-| `props/breakable/`, `props/solid/` | Cars, trash cans, mailboxes, lamp lights / street lamps, fences, sheds |
-| `map_pieces/` | Road segments, road curves, driveway, road hump, surf ramp, lap gate, lighting |
+| `buildings/parts/` | Windows, doors and stairs that cut their own hole, and glass panes for city floors |
+| `props/breakable/`, `props/solid/` | Cars, trash cans, mailboxes, hydrants, air conditioners, lamp lights / street lamps, fences, sheds, water tower, fire escape |
+| `map_pieces/` | Road segments, road curves, driveway, road hump, skybridge, launch ramp, surf ramp, lap gate, lighting |
 | `player/`, `weapons/`, `ui/`, `game/` | Player and movement, rocket launcher, HUD and tuning panel, scoring and lap rules |
 | `art/materials/`, `art/low_poly/` | Shared colors, and the mesh shapes all models are made of |
 | `tests/` | Automated checks |
@@ -40,5 +41,5 @@ Open `project.godot` in Godot 4.8. **F5** plays the sample street, **F6** plays 
 ## Tests
 
 ```
-for t in movement surf weapon map clip destruction window street fuzz; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
+for t in movement surf weapon map clip destruction window street city fuzz; do godot --headless --path . --fixed-fps 120 -s res://tests/${t}_test.gd; done
 ```

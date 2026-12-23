@@ -13,7 +13,7 @@ const COLUMN := 110.0  # wide enough for a four-digit popup at its pop-in scale
 @export_range(0, 5, 0.1) var speed_bonus := 1.0  ## Extra score multiplier per 10 m/s.
 @export var popup_settings: LabelSettings
 
-var hint := "F1 tuning   R reset   Esc mouse"
+var hint := "F1 tuning   F2 hide text   R reset   Esc mouse"
 var total := 0
 var rows: Array[Label] = []  # popups on screen, by row, so several breaks at once stack instead of overlapping
 

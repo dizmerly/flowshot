@@ -9,6 +9,8 @@ class_name Rocket
 extends Node3D
 
 const LIFE := 5.0
+const QUERY_PAD := 0.5  # a prop's meshes can stick out past its collision shape, so look a bit wider than the blast
+const QUERY_MAX := 1024  # shapes, not props; the default of 32 would leave windows standing on a busy facade
 
 @export var blast_scene: PackedScene
 
@@ -49,8 +51,17 @@ func explode(at: Vector3, normal: Vector3, direct: Breakable) -> void:
 	var eye := at + normal * 0.5  # look from just off the surface, so panes recessed in the same wall are still in view
 	if direct:
 		direct.shatter(at)
-	for prop: Breakable in get_tree().get_nodes_in_group("breakable"):
-		if prop.intact and prop.closest_point(at).distance_to(at) <= radius and _reaches(eye, prop):
+	# Ask physics for what's close: the demo map has thousands of props, too many to check one by one.
+	var ball := SphereShape3D.new()
+	ball.radius = radius + QUERY_PAD
+	var near := PhysicsShapeQueryParameters3D.new()
+	near.shape = ball
+	near.transform.origin = at
+	near.collision_mask = Breakable.LAYER
+	for found: Dictionary in get_world_3d().direct_space_state.intersect_shape(near, QUERY_MAX):
+		var prop := found.collider as Breakable
+		# A prop with several shapes is listed more than once; intact stops it scoring twice.
+		if prop and prop.intact and prop.closest_point(at).distance_to(at) <= radius and _reaches(eye, prop):
 			prop.shatter(at)
 	player.blast(at, radius, knockback)
 	var fx: Node3D = blast_scene.instantiate()

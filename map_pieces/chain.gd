@@ -1,5 +1,6 @@
-# STREET
-# Joins road pieces end to end. Put it on a Node3D and add road pieces as its children.
+# CHAIN
+# Joins pieces end to end. Put it on a Node3D and add pieces as its children. Streets are chains of road, and city buildings
+# are chains of floors.
 #
 # Each piece starts where the one above it in the Scene dock ends. Add, delete, reorder or bend a piece and everything after
 # it follows, along with whatever is inside those pieces. So put houses, lamps and cars inside the piece they stand next to.
@@ -7,7 +8,7 @@
 # Any scene with a Marker3D called End works as a piece.
 
 @tool
-class_name Street
+class_name Chain
 extends Node3D
 
 

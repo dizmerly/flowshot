@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://art/materials/light.tres" id="1"]
+
+[node name="LaunchRamp" type="Node3D"]
+
+[node name="Wedge" type="CSGPolygon3D" parent="."]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 2, 0, 0)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 28, 14, 31, 14, 31, 0)
+depth = 4.0
+material = ExtResource("1")

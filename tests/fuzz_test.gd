@@ -1,5 +1,5 @@
 # TEST: RANDOM INPUT BOT
-# Mashes every button on two maps for six minutes of game time and fails if the player ever goes through something, falls out
+# Mashes every button on three maps for nine minutes of game time and fails if the player ever goes through something, falls out
 # of the world or gets stuck. The random seeds are fixed, so a failure happens the same way every time.
 #
 # Run: godot --headless --path . --fixed-fps 120 -s res://tests/fuzz_test.gd
@@ -11,7 +11,7 @@ const SECONDS := 60
 
 
 func run() -> void:
-	for file: String in ["sample_street.tscn", "movement_gym.tscn"]:
+	for file: String in ["demo.tscn", "sample_street.tscn", "movement_gym.tscn"]:
 		for run_seed in [1, 2, 3]:
 			seed(run_seed)
 			await load_map(file)

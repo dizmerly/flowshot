@@ -1,0 +1,1861 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://map_pieces/lighting.tscn" id="1_3jc34"]
+[ext_resource type="Material" path="res://art/materials/light.tres" id="2_a5pkr"]
+[ext_resource type="Script" path="res://map_pieces/chain.gd" id="3_v8w7r"]
+[ext_resource type="PackedScene" path="res://map_pieces/road_segment.tscn" id="4_luei8"]
+[ext_resource type="PackedScene" path="res://buildings/city/walkup.tscn" id="5_ii7cx"]
+[ext_resource type="PackedScene" path="res://buildings/city/brownstone.tscn" id="6_tba5q"]
+[ext_resource type="PackedScene" path="res://buildings/city/shop.tscn" id="7_grb5t"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="8_aw2a2"]
+[ext_resource type="Material" path="res://art/materials/mid_dark.tres" id="9_etv2o"]
+[ext_resource type="PackedScene" path="res://props/solid/street_lamp.tscn" id="10_acb60"]
+[ext_resource type="PackedScene" path="res://props/breakable/trash_can.tscn" id="11_8aa1u"]
+[ext_resource type="PackedScene" path="res://props/breakable/hydrant.tscn" id="12_x2n5u"]
+[ext_resource type="PackedScene" path="res://props/breakable/car.tscn" id="13_g38wj"]
+[ext_resource type="PackedScene" path="res://map_pieces/lap_gate.tscn" id="14_nshcl"]
+[ext_resource type="Material" path="res://art/materials/pale.tres" id="15_1jea7"]
+[ext_resource type="PackedScene" path="res://buildings/city/office.tscn" id="16_s7dqe"]
+[ext_resource type="PackedScene" path="res://buildings/city/loft.tscn" id="17_ajfto"]
+[ext_resource type="PackedScene" path="res://map_pieces/skybridge.tscn" id="18_7ol8f"]
+[ext_resource type="PackedScene" path="res://map_pieces/road_curve.tscn" id="19_yehdf"]
+[ext_resource type="PackedScene" path="res://buildings/city/tower.tscn" id="20_ns5l4"]
+[ext_resource type="PackedScene" path="res://map_pieces/launch_ramp.tscn" id="21_r5kmx"]
+[ext_resource type="PackedScene" path="res://map_pieces/surf_ramp.tscn" id="22_2http"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="23_vjxvu"]
+[ext_resource type="PackedScene" path="res://game/game.tscn" id="24_s7j0x"]
+
+[node name="Demo" type="Node3D" unique_id=304804517]
+
+[node name="Lighting" parent="." unique_id=1689749627 instance=ExtResource("1_3jc34")]
+
+[node name="Ground" type="Node3D" parent="." unique_id=470616650]
+
+[node name="Pavement" type="CSGBox3D" parent="Ground" unique_id=1639983496]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 130, -0.5, -80)
+use_collision = true
+size = Vector3(480, 1, 460)
+material = ExtResource("2_a5pkr")
+
+[node name="Street" type="Node3D" parent="." unique_id=277305594]
+script = ExtResource("3_v8w7r")
+
+[node name="Straight01" parent="Street" unique_id=738680621 instance=ExtResource("4_luei8")]
+
+[node name="Left1_Walkup" parent="Street/Straight01" unique_id=633427081 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("2_a5pkr")
+
+[node name="Left2_Brownstone" parent="Street/Straight01" unique_id=1446206164 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+
+[node name="Right1_Shop" parent="Street/Straight01" unique_id=1124913490 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right2_Walkup" parent="Street/Straight01" unique_id=1850056235 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("9_etv2o")
+
+[node name="Lamp1" parent="Street/Straight01" unique_id=1415881823 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight01" unique_id=1265469901 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight01" unique_id=1113804643 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight01" unique_id=298896627 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -12)
+
+[node name="GateStart" parent="Street/Straight01" unique_id=1883247386 instance=ExtResource("14_nshcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+
+[node name="GateFinish" parent="Street/Straight01" unique_id=616444260 instance=ExtResource("14_nshcl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+is_finish = true
+
+[node name="Straight02" parent="Street" unique_id=572642647 instance=ExtResource("4_luei8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+
+[node name="Left1_Walkup" parent="Street/Straight02" unique_id=1796010655 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("15_1jea7")
+
+[node name="Left2_Brownstone" parent="Street/Straight02" unique_id=1244158695 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+
+[node name="Right1_Brownstone" parent="Street/Straight02" unique_id=2113205144 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("15_1jea7")
+
+[node name="Right2_Brownstone" parent="Street/Straight02" unique_id=1982132766 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("2_a5pkr")
+
+[node name="Lamp1" parent="Street/Straight02" unique_id=1004452125 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight02" unique_id=134503985 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight02" unique_id=1899626021 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarLeft" parent="Street/Straight02" unique_id=1104374257 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -6)
+
+[node name="Straight03" parent="Street" unique_id=752852294 instance=ExtResource("4_luei8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+
+[node name="Left_Office" parent="Street/Straight03" unique_id=120580778 instance=ExtResource("16_s7dqe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right1_Walkup" parent="Street/Straight03" unique_id=505898426 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("2_a5pkr")
+
+[node name="Right2_Loft" parent="Street/Straight03" unique_id=376506849 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("9_etv2o")
+
+[node name="Lamp1" parent="Street/Straight03" unique_id=160118807 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight03" unique_id=1157763052 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight03" unique_id=1390269140 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight03" unique_id=420749837 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -13)
+
+[node name="CarLeft" parent="Street/Straight03" unique_id=391502638 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -5)
+
+[node name="Skybridge" parent="Street/Straight03" unique_id=327542001 instance=ExtResource("18_7ol8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, -5)
+
+[node name="Straight04" parent="Street" unique_id=204447167 instance=ExtResource("4_luei8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+
+[node name="Left1_Loft" parent="Street/Straight04" unique_id=2018711269 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Left2_Walkup" parent="Street/Straight04" unique_id=1280919616 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("15_1jea7")
+
+[node name="Right1_Shop" parent="Street/Straight04" unique_id=280499123 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+
+[node name="Right2_Brownstone" parent="Street/Straight04" unique_id=796150651 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+
+[node name="Lamp1" parent="Street/Straight04" unique_id=756756745 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight04" unique_id=1240493515 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight04" unique_id=20050880 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight04" unique_id=1013723869 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -10)
+
+[node name="CarLeft" parent="Street/Straight04" unique_id=1440201469 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -10)
+
+[node name="Straight05" parent="Street" unique_id=1915460676 instance=ExtResource("4_luei8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -80)
+
+[node name="Left1_Loft" parent="Street/Straight05" unique_id=2107928296 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Left2_Brownstone" parent="Street/Straight05" unique_id=639043153 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("15_1jea7")
+
+[node name="Right1_Brownstone" parent="Street/Straight05" unique_id=528055954 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right2_Loft" parent="Street/Straight05" unique_id=224282439 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("2_a5pkr")
+
+[node name="Lamp1" parent="Street/Straight05" unique_id=941480320 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight05" unique_id=437071013 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight05" unique_id=64599996 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight05" unique_id=1506914504 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -13)
+
+[node name="CarLeft" parent="Street/Straight05" unique_id=1142345943 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -9)
+
+[node name="Straight06" parent="Street" unique_id=1457850515 instance=ExtResource("4_luei8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+
+[node name="Left1_Walkup" parent="Street/Straight06" unique_id=1433765117 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+
+[node name="Left2_Walkup" parent="Street/Straight06" unique_id=2107908904 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("9_etv2o")
+
+[node name="Right1_Loft" parent="Street/Straight06" unique_id=1962877696 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right2_Loft" parent="Street/Straight06" unique_id=1574689295 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+
+[node name="Lamp1" parent="Street/Straight06" unique_id=2055966700 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight06" unique_id=1720875648 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight06" unique_id=264979095 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight06" unique_id=425615057 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -12)
+
+[node name="CarLeft" parent="Street/Straight06" unique_id=485189382 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -6)
+
+[node name="Skybridge" parent="Street/Straight06" unique_id=1202616972 instance=ExtResource("18_7ol8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, -5)
+
+[node name="Straight07" parent="Street" unique_id=1863485279 instance=ExtResource("4_luei8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -120)
+
+[node name="Left_Office" parent="Street/Straight07" unique_id=886407843 instance=ExtResource("16_s7dqe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right1_Walkup" parent="Street/Straight07" unique_id=300963215 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("9_etv2o")
+
+[node name="Right2_Walkup" parent="Street/Straight07" unique_id=897308224 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("2_a5pkr")
+
+[node name="Lamp1" parent="Street/Straight07" unique_id=932428863 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight07" unique_id=954341821 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight07" unique_id=1910195134 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight07" unique_id=702164348 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -12)
+
+[node name="CarLeft" parent="Street/Straight07" unique_id=863768172 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -11)
+
+[node name="Straight08" parent="Street" unique_id=1350939141 instance=ExtResource("4_luei8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -140)
+
+[node name="Left_Office" parent="Street/Straight08" unique_id=1591930302 instance=ExtResource("16_s7dqe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right1_Walkup" parent="Street/Straight08" unique_id=750897985 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("2_a5pkr")
+
+[node name="Right2_Walkup" parent="Street/Straight08" unique_id=875643864 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("15_1jea7")
+
+[node name="Lamp1" parent="Street/Straight08" unique_id=88672338 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight08" unique_id=543697714 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight08" unique_id=830580941 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight08" unique_id=703572679 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -15)
+
+[node name="CarLeft" parent="Street/Straight08" unique_id=1944543737 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -10)
+
+[node name="Curve1_Right" parent="Street" unique_id=1283443750 instance=ExtResource("19_yehdf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -160)
+radius = 40.0
+angle = 90.0
+
+[node name="Outside1_Loft" parent="Street/Curve1_Right" unique_id=803407259 instance=ExtResource("17_ajfto")]
+transform = Transform3D(0.111964434, 0, 0.9937122, 0, 1, 0, -0.9937122, 0, 0.111964434, -6.7044735, 0, -5.2623305)
+wall = ExtResource("8_aw2a2")
+
+[node name="Outside2_Brownstone" parent="Street/Curve1_Right" unique_id=954119226 instance=ExtResource("6_tba5q")]
+transform = Transform3D(0.33027902, 0, 0.94388336, 0, 1, 0, -0.94388336, 0, 0.33027902, -4.3625164, 0, -15.523116)
+
+[node name="Outside3_Shop" parent="Street/Curve1_Right" unique_id=233812970 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.532032, 0, 0.8467242, 0, 1, 0, -0.8467242, 0, 0.532032, 0.20396233, 0, -25.005507)
+
+[node name="Outside4_Walkup" parent="Street/Curve1_Right" unique_id=126019914 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 6.765981, 0, -33.23402)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside5_Walkup" parent="Street/Curve1_Right" unique_id=1919200393 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.8467242, 0, 0.5320321, 0, 1, 0, -0.5320321, 0, 0.8467242, 14.9944935, 0, -39.79604)
+wall = ExtResource("9_etv2o")
+
+[node name="Outside6_Walkup" parent="Street/Curve1_Right" unique_id=1647670280 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.94388336, 0, 0.33027908, 0, 1, 0, -0.33027908, 0, 0.94388336, 24.476885, 0, -44.36252)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside7_Walkup" parent="Street/Curve1_Right" unique_id=1662063920 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.9937122, 0, 0.111964524, 0, 1, 0, -0.111964524, 0, 0.9937122, 34.737667, 0, -46.704475)
+wall = ExtResource("2_a5pkr")
+
+[node name="Inside1_Walkup" parent="Street/Curve1_Right" unique_id=1948624055 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881907, 8.124448, 0, -8.541029)
+
+[node name="Inside2_Loft" parent="Street/Curve1_Right" unique_id=1697331020 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, 16.665476, 0, -23.334524)
+wall = ExtResource("2_a5pkr")
+
+[node name="Inside3_Walkup" parent="Street/Curve1_Right" unique_id=31227781 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, -0.9659258, 31.458971, 0, -31.875551)
+wall = ExtResource("15_1jea7")
+
+[node name="Lamp1" parent="Street/Curve1_Right" unique_id=1670583121 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.15643443, 0, 0.98768836, 0, 1, 0, -0.98768836, 0, 0.15643443, -5.828739, 0, -7.258559)
+
+[node name="TrashCan1" parent="Street/Curve1_Right" unique_id=1386964518 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 6.148669, 0, -6.1714964)
+
+[node name="Hydrant1" parent="Street/Curve1_Right" unique_id=1319915543 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, -4.3140817, 0, -11.0685215)
+
+[node name="Lamp2" parent="Street/Curve1_Right" unique_id=1871609781 instance=ExtResource("10_acb60")]
+transform = Transform3D(-0.62932044, 0, -0.7771459, 0, 1, 0, 0.7771459, 0, -0.62932044, 13.887896, 0, -21.145164)
+
+[node name="TrashCan2" parent="Street/Curve1_Right" unique_id=136346111 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 5.0656013, 0, -29.318726)
+
+[node name="Hydrant2" parent="Street/Curve1_Right" unique_id=2064604839 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 15.705746, 0, -24.820137)
+
+[node name="Lamp3" parent="Street/Curve1_Right" unique_id=1487135807 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.9335804, 0, 0.358368, 0, 1, 0, -0.358368, 0, 0.9335804, 23.371727, 0, -43.31813)
+
+[node name="TrashCan3" parent="Street/Curve1_Right" unique_id=1292339675 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 28.419006, 0, -32.40186)
+
+[node name="Hydrant3" parent="Street/Curve1_Right" unique_id=2092507313 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 27.42858, 0, -43.91138)
+
+[node name="Straight09" parent="Street" unique_id=6685573 instance=ExtResource("4_luei8")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 40, 0, -200)
+
+[node name="Left1_Shop" parent="Street/Straight09" unique_id=1902351949 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("9_etv2o")
+
+[node name="Left2_Shop" parent="Street/Straight09" unique_id=722807323 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right1_Shop" parent="Street/Straight09" unique_id=459506141 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("15_1jea7")
+
+[node name="Right2_Walkup" parent="Street/Straight09" unique_id=2034658230 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+
+[node name="Lamp1" parent="Street/Straight09" unique_id=2053520273 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight09" unique_id=1634879780 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight09" unique_id=312751421 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight09" unique_id=465462714 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -9)
+
+[node name="Straight10" parent="Street" unique_id=1659651002 instance=ExtResource("4_luei8")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 60, 0, -200)
+
+[node name="Left_Office" parent="Street/Straight10" unique_id=2044119537 instance=ExtResource("16_s7dqe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("9_etv2o")
+
+[node name="Right_Tower" parent="Street/Straight10" unique_id=1238002611 instance=ExtResource("20_ns5l4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -10)
+wall = ExtResource("8_aw2a2")
+
+[node name="Lamp1" parent="Street/Straight10" unique_id=631794074 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight10" unique_id=269260206 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight10" unique_id=2027389184 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight10" unique_id=1322720560 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -14)
+
+[node name="CarLeft" parent="Street/Straight10" unique_id=691983857 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -11)
+
+[node name="Skybridge" parent="Street/Straight10" unique_id=984616826 instance=ExtResource("18_7ol8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, -5)
+
+[node name="Straight11" parent="Street" unique_id=57219435 instance=ExtResource("4_luei8")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 80, 0, -200)
+
+[node name="Left1_Walkup" parent="Street/Straight11" unique_id=704380457 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("9_etv2o")
+
+[node name="Left2_Walkup" parent="Street/Straight11" unique_id=1738881659 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+
+[node name="Right1_Walkup" parent="Street/Straight11" unique_id=2138585732 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("15_1jea7")
+
+[node name="Right2_Loft" parent="Street/Straight11" unique_id=1643241269 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("9_etv2o")
+
+[node name="Lamp1" parent="Street/Straight11" unique_id=629270998 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight11" unique_id=253451170 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight11" unique_id=875837387 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarLeft" parent="Street/Straight11" unique_id=1760331025 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -9)
+
+[node name="Curve2_Right" parent="Street" unique_id=1945574738 instance=ExtResource("19_yehdf")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 100, 0, -200)
+radius = 40.0
+angle = 90.0
+
+[node name="Outside1_Walkup" parent="Street/Curve2_Right" unique_id=1708617838 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.111964434, 0, 0.9937122, 0, 1, 0, -0.9937122, 0, 0.111964434, -6.7044735, 0, -5.2623305)
+
+[node name="Outside2_Walkup" parent="Street/Curve2_Right" unique_id=1185137880 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.33027902, 0, 0.94388336, 0, 1, 0, -0.94388336, 0, 0.33027902, -4.3625164, 0, -15.523116)
+wall = ExtResource("9_etv2o")
+
+[node name="Outside3_Brownstone" parent="Street/Curve2_Right" unique_id=762545519 instance=ExtResource("6_tba5q")]
+transform = Transform3D(0.532032, 0, 0.8467242, 0, 1, 0, -0.8467242, 0, 0.532032, 0.20396233, 0, -25.005507)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside4_Brownstone" parent="Street/Curve2_Right" unique_id=2032656749 instance=ExtResource("6_tba5q")]
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 6.765981, 0, -33.23402)
+wall = ExtResource("8_aw2a2")
+
+[node name="Outside5_Brownstone" parent="Street/Curve2_Right" unique_id=17059903 instance=ExtResource("6_tba5q")]
+transform = Transform3D(0.8467242, 0, 0.5320321, 0, 1, 0, -0.5320321, 0, 0.8467242, 14.9944935, 0, -39.79604)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside6_Walkup" parent="Street/Curve2_Right" unique_id=1572645242 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.94388336, 0, 0.33027908, 0, 1, 0, -0.33027908, 0, 0.94388336, 24.476885, 0, -44.36252)
+wall = ExtResource("2_a5pkr")
+
+[node name="Outside7_Shop" parent="Street/Curve2_Right" unique_id=1766145741 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.9937122, 0, 0.111964524, 0, 1, 0, -0.111964524, 0, 0.9937122, 34.737667, 0, -46.704475)
+wall = ExtResource("9_etv2o")
+
+[node name="Inside1_Walkup" parent="Street/Curve2_Right" unique_id=2078892929 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881907, 8.124448, 0, -8.541029)
+
+[node name="Inside2_Loft" parent="Street/Curve2_Right" unique_id=1264656686 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, 16.665476, 0, -23.334524)
+wall = ExtResource("2_a5pkr")
+
+[node name="Inside3_Loft" parent="Street/Curve2_Right" unique_id=869645520 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, -0.9659258, 31.458971, 0, -31.875551)
+
+[node name="Lamp1" parent="Street/Curve2_Right" unique_id=1026877373 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.15643443, 0, 0.98768836, 0, 1, 0, -0.98768836, 0, 0.15643443, -5.828739, 0, -7.258559)
+
+[node name="TrashCan1" parent="Street/Curve2_Right" unique_id=235620682 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 6.148669, 0, -6.1714964)
+
+[node name="Hydrant1" parent="Street/Curve2_Right" unique_id=45835328 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, -4.3140817, 0, -11.0685215)
+
+[node name="Lamp2" parent="Street/Curve2_Right" unique_id=1185268058 instance=ExtResource("10_acb60")]
+transform = Transform3D(-0.62932044, 0, -0.7771459, 0, 1, 0, 0.7771459, 0, -0.62932044, 13.887896, 0, -21.145164)
+
+[node name="TrashCan2" parent="Street/Curve2_Right" unique_id=961171319 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 5.0656013, 0, -29.318726)
+
+[node name="Hydrant2" parent="Street/Curve2_Right" unique_id=1226407735 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 15.705746, 0, -24.820137)
+
+[node name="Lamp3" parent="Street/Curve2_Right" unique_id=284003553 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.9335804, 0, 0.358368, 0, 1, 0, -0.358368, 0, 0.9335804, 23.371727, 0, -43.31813)
+
+[node name="TrashCan3" parent="Street/Curve2_Right" unique_id=302294847 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 28.419006, 0, -32.40186)
+
+[node name="Hydrant3" parent="Street/Curve2_Right" unique_id=539166477 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 27.42858, 0, -43.91138)
+
+[node name="Straight12" parent="Street" unique_id=1610237982 instance=ExtResource("4_luei8")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 140, 0, -160)
+
+[node name="Left_Tower" parent="Street/Straight12" unique_id=1358698045 instance=ExtResource("20_ns5l4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+
+[node name="Right1_Brownstone" parent="Street/Straight12" unique_id=1444032224 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("15_1jea7")
+
+[node name="Right2_Shop" parent="Street/Straight12" unique_id=704870499 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+
+[node name="Lamp1" parent="Street/Straight12" unique_id=94879203 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight12" unique_id=1353568444 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight12" unique_id=484284399 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight12" unique_id=78281135 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -9)
+
+[node name="CarLeft" parent="Street/Straight12" unique_id=1649386381 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -7)
+
+[node name="Straight13" parent="Street" unique_id=358731900 instance=ExtResource("4_luei8")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 140, 0, -140)
+
+[node name="Left_Tower" parent="Street/Straight13" unique_id=1213302088 instance=ExtResource("20_ns5l4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right_Tower" parent="Street/Straight13" unique_id=1788793811 instance=ExtResource("20_ns5l4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -10)
+
+[node name="Lamp1" parent="Street/Straight13" unique_id=652886565 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight13" unique_id=201985200 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight13" unique_id=341982955 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
+
+[node name="Skybridge" parent="Street/Straight13" unique_id=717632747 instance=ExtResource("18_7ol8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, -5)
+
+[node name="Curve3_Left" parent="Street" unique_id=1451496098 instance=ExtResource("19_yehdf")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 140, 0, -120)
+radius = 40.0
+angle = -90.0
+
+[node name="Outside1_Walkup" parent="Street/Curve3_Left" unique_id=1037933305 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.111964434, 0, -0.9937122, 0, 1, 0, 0.9937122, 0, 0.111964434, 6.7044735, 0, -5.2623305)
+wall = ExtResource("2_a5pkr")
+
+[node name="Outside2_Loft" parent="Street/Curve3_Left" unique_id=642121290 instance=ExtResource("17_ajfto")]
+transform = Transform3D(0.33027902, 0, -0.94388336, 0, 1, 0, 0.94388336, 0, 0.33027902, 4.3625164, 0, -15.523116)
+wall = ExtResource("8_aw2a2")
+
+[node name="Outside3_Shop" parent="Street/Curve3_Left" unique_id=288587862 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.532032, 0, -0.8467242, 0, 1, 0, 0.8467242, 0, 0.532032, -0.20396233, 0, -25.005507)
+wall = ExtResource("9_etv2o")
+
+[node name="Outside4_Shop" parent="Street/Curve3_Left" unique_id=2077845085 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.7071067, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, 0.7071067, -6.765981, 0, -33.23402)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside5_Shop" parent="Street/Curve3_Left" unique_id=1615732450 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.8467242, 0, -0.5320321, 0, 1, 0, 0.5320321, 0, 0.8467242, -14.9944935, 0, -39.79604)
+wall = ExtResource("9_etv2o")
+
+[node name="Outside6_Loft" parent="Street/Curve3_Left" unique_id=1872441746 instance=ExtResource("17_ajfto")]
+transform = Transform3D(0.94388336, 0, -0.33027908, 0, 1, 0, 0.33027908, 0, 0.94388336, -24.476885, 0, -44.36252)
+wall = ExtResource("8_aw2a2")
+
+[node name="Outside7_Brownstone" parent="Street/Curve3_Left" unique_id=922012805 instance=ExtResource("6_tba5q")]
+transform = Transform3D(0.9937122, 0, -0.111964524, 0, 1, 0, 0.111964524, 0, 0.9937122, -34.737667, 0, -46.704475)
+wall = ExtResource("15_1jea7")
+
+[node name="Inside1_Walkup" parent="Street/Curve3_Left" unique_id=1229724880 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-0.25881907, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881907, -8.124448, 0, -8.541029)
+
+[node name="Inside2_Walkup" parent="Street/Curve3_Left" unique_id=129593502 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-0.7071068, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, -0.7071068, -16.665476, 0, -23.334524)
+wall = ExtResource("2_a5pkr")
+
+[node name="Inside3_Loft" parent="Street/Curve3_Left" unique_id=1429192389 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, -0.9659258, -31.458971, 0, -31.875551)
+wall = ExtResource("8_aw2a2")
+
+[node name="Lamp1" parent="Street/Curve3_Left" unique_id=502265602 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.15643443, 0, -0.98768836, 0, 1, 0, 0.98768836, 0, 0.15643443, 5.828739, 0, -7.258559)
+
+[node name="TrashCan1" parent="Street/Curve3_Left" unique_id=525213544 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.98768836, 0, 0.15643448, 0, 1, 0, -0.15643448, 0, 0.98768836, -6.148669, 0, -6.1714964)
+
+[node name="Hydrant1" parent="Street/Curve3_Left" unique_id=415983556 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.98768836, 0, 0.15643448, 0, 1, 0, -0.15643448, 0, 0.98768836, 4.3140817, 0, -11.0685215)
+
+[node name="Lamp2" parent="Street/Curve3_Left" unique_id=1318591142 instance=ExtResource("10_acb60")]
+transform = Transform3D(-0.62932044, 0, 0.7771459, 0, 1, 0, -0.7771459, 0, -0.62932044, -13.887896, 0, -21.145164)
+
+[node name="TrashCan2" parent="Street/Curve3_Left" unique_id=186342837 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.7771459, 0, 0.6293204, 0, 1, 0, -0.6293204, 0, 0.7771459, -5.0656013, 0, -29.318726)
+
+[node name="Hydrant2" parent="Street/Curve3_Left" unique_id=1934721451 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.7771459, 0, 0.6293204, 0, 1, 0, -0.6293204, 0, 0.7771459, -15.705746, 0, -24.820137)
+
+[node name="Lamp3" parent="Street/Curve3_Left" unique_id=449571808 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.9335804, 0, -0.358368, 0, 1, 0, 0.358368, 0, 0.9335804, -23.371727, 0, -43.31813)
+
+[node name="TrashCan3" parent="Street/Curve3_Left" unique_id=454097082 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.35836798, 0, 0.9335804, 0, 1, 0, -0.9335804, 0, 0.35836798, -28.419006, 0, -32.40186)
+
+[node name="Hydrant3" parent="Street/Curve3_Left" unique_id=344331152 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.35836798, 0, 0.9335804, 0, 1, 0, -0.9335804, 0, 0.35836798, -27.42858, 0, -43.91138)
+
+[node name="Straight14" parent="Street" unique_id=155647529 instance=ExtResource("4_luei8")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 180, 0, -80)
+
+[node name="Left1_Loft" parent="Street/Straight14" unique_id=824382146 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("2_a5pkr")
+
+[node name="Left2_Shop" parent="Street/Straight14" unique_id=600057913 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("9_etv2o")
+
+[node name="Right_Tower" parent="Street/Straight14" unique_id=1331498335 instance=ExtResource("20_ns5l4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -10)
+wall = ExtResource("15_1jea7")
+
+[node name="Lamp1" parent="Street/Straight14" unique_id=979357307 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight14" unique_id=1107197767 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight14" unique_id=543461489 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight14" unique_id=129325593 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -10)
+
+[node name="CarLeft" parent="Street/Straight14" unique_id=612504416 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -9)
+
+[node name="Straight15" parent="Street" unique_id=1752922136 instance=ExtResource("4_luei8")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 200, 0, -80)
+
+[node name="Left_Tower" parent="Street/Straight15" unique_id=1107496935 instance=ExtResource("20_ns5l4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right_Office" parent="Street/Straight15" unique_id=1143615698 instance=ExtResource("16_s7dqe")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -10)
+
+[node name="Lamp1" parent="Street/Straight15" unique_id=1912745256 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight15" unique_id=353389845 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight15" unique_id=15615763 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight15" unique_id=957634671 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -8)
+
+[node name="CarLeft" parent="Street/Straight15" unique_id=1795594114 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -8)
+
+[node name="Curve4_Right" parent="Street" unique_id=994679635 instance=ExtResource("19_yehdf")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 220, 0, -80)
+radius = 40.0
+angle = 90.0
+
+[node name="Outside1_Brownstone" parent="Street/Curve4_Right" unique_id=164467633 instance=ExtResource("6_tba5q")]
+transform = Transform3D(0.111964434, 0, 0.9937122, 0, 1, 0, -0.9937122, 0, 0.111964434, -6.7044735, 0, -5.2623305)
+wall = ExtResource("8_aw2a2")
+
+[node name="Outside2_Brownstone" parent="Street/Curve4_Right" unique_id=566160705 instance=ExtResource("6_tba5q")]
+transform = Transform3D(0.33027902, 0, 0.94388336, 0, 1, 0, -0.94388336, 0, 0.33027902, -4.3625164, 0, -15.523116)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside3_Loft" parent="Street/Curve4_Right" unique_id=1777797237 instance=ExtResource("17_ajfto")]
+transform = Transform3D(0.532032, 0, 0.8467242, 0, 1, 0, -0.8467242, 0, 0.532032, 0.20396233, 0, -25.005507)
+wall = ExtResource("2_a5pkr")
+
+[node name="Outside4_Brownstone" parent="Street/Curve4_Right" unique_id=698456885 instance=ExtResource("6_tba5q")]
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 6.765981, 0, -33.23402)
+wall = ExtResource("8_aw2a2")
+
+[node name="Outside5_Walkup" parent="Street/Curve4_Right" unique_id=256512459 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.8467242, 0, 0.5320321, 0, 1, 0, -0.5320321, 0, 0.8467242, 14.9944935, 0, -39.79604)
+wall = ExtResource("2_a5pkr")
+
+[node name="Outside6_Walkup" parent="Street/Curve4_Right" unique_id=1244456935 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.94388336, 0, 0.33027908, 0, 1, 0, -0.33027908, 0, 0.94388336, 24.476885, 0, -44.36252)
+
+[node name="Outside7_Walkup" parent="Street/Curve4_Right" unique_id=210177268 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.9937122, 0, 0.111964524, 0, 1, 0, -0.111964524, 0, 0.9937122, 34.737667, 0, -46.704475)
+wall = ExtResource("15_1jea7")
+
+[node name="Inside1_Walkup" parent="Street/Curve4_Right" unique_id=397344079 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881907, 8.124448, 0, -8.541029)
+
+[node name="Inside2_Walkup" parent="Street/Curve4_Right" unique_id=34083670 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, 16.665476, 0, -23.334524)
+wall = ExtResource("9_etv2o")
+
+[node name="Inside3_Loft" parent="Street/Curve4_Right" unique_id=1886417800 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, -0.9659258, 31.458971, 0, -31.875551)
+
+[node name="Lamp1" parent="Street/Curve4_Right" unique_id=1449485683 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.15643443, 0, 0.98768836, 0, 1, 0, -0.98768836, 0, 0.15643443, -5.828739, 0, -7.258559)
+
+[node name="TrashCan1" parent="Street/Curve4_Right" unique_id=1241709468 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 6.148669, 0, -6.1714964)
+
+[node name="Hydrant1" parent="Street/Curve4_Right" unique_id=889131711 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, -4.3140817, 0, -11.0685215)
+
+[node name="Lamp2" parent="Street/Curve4_Right" unique_id=997558758 instance=ExtResource("10_acb60")]
+transform = Transform3D(-0.62932044, 0, -0.7771459, 0, 1, 0, 0.7771459, 0, -0.62932044, 13.887896, 0, -21.145164)
+
+[node name="TrashCan2" parent="Street/Curve4_Right" unique_id=261680043 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 5.0656013, 0, -29.318726)
+
+[node name="Hydrant2" parent="Street/Curve4_Right" unique_id=390495365 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 15.705746, 0, -24.820137)
+
+[node name="Lamp3" parent="Street/Curve4_Right" unique_id=1774712761 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.9335804, 0, 0.358368, 0, 1, 0, -0.358368, 0, 0.9335804, 23.371727, 0, -43.31813)
+
+[node name="TrashCan3" parent="Street/Curve4_Right" unique_id=1588580007 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 28.419006, 0, -32.40186)
+
+[node name="Hydrant3" parent="Street/Curve4_Right" unique_id=163747759 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 27.42858, 0, -43.91138)
+
+[node name="Straight16" parent="Street" unique_id=1582549289 instance=ExtResource("4_luei8")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 260, 0, -40)
+
+[node name="Left_Tower" parent="Street/Straight16" unique_id=637649594 instance=ExtResource("20_ns5l4")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("2_a5pkr")
+
+[node name="Right_Tower" parent="Street/Straight16" unique_id=16075075 instance=ExtResource("20_ns5l4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -10)
+wall = ExtResource("8_aw2a2")
+
+[node name="Lamp1" parent="Street/Straight16" unique_id=1778505731 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight16" unique_id=1977193422 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight16" unique_id=1180227228 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight16" unique_id=1767138409 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -11)
+
+[node name="Straight17" parent="Street" unique_id=1556955363 instance=ExtResource("4_luei8")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 260, 0, -20)
+
+[node name="Left1_Loft" parent="Street/Straight17" unique_id=555522986 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+
+[node name="Left2_Walkup" parent="Street/Straight17" unique_id=579540160 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("9_etv2o")
+
+[node name="Right1_Shop" parent="Street/Straight17" unique_id=1157262373 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right2_Loft" parent="Street/Straight17" unique_id=38502272 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("2_a5pkr")
+
+[node name="Lamp1" parent="Street/Straight17" unique_id=714933505 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight17" unique_id=228638677 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight17" unique_id=1184333220 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
+
+[node name="CarLeft" parent="Street/Straight17" unique_id=879150167 instance=ExtResource("13_g38wj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.8, 0, -8)
+
+[node name="Curve5_Right" parent="Street" unique_id=1332521775 instance=ExtResource("19_yehdf")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 260, 0, 0)
+radius = 40.0
+angle = 90.0
+
+[node name="Outside1_Walkup" parent="Street/Curve5_Right" unique_id=1878759614 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.111964434, 0, 0.9937122, 0, 1, 0, -0.9937122, 0, 0.111964434, -6.7044735, 0, -5.2623305)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside2_Loft" parent="Street/Curve5_Right" unique_id=1627951967 instance=ExtResource("17_ajfto")]
+transform = Transform3D(0.33027902, 0, 0.94388336, 0, 1, 0, -0.94388336, 0, 0.33027902, -4.3625164, 0, -15.523116)
+wall = ExtResource("2_a5pkr")
+
+[node name="Outside3_Shop" parent="Street/Curve5_Right" unique_id=432321408 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.532032, 0, 0.8467242, 0, 1, 0, -0.8467242, 0, 0.532032, 0.20396233, 0, -25.005507)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside4_Shop" parent="Street/Curve5_Right" unique_id=1537095446 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 6.765981, 0, -33.23402)
+
+[node name="Outside5_Shop" parent="Street/Curve5_Right" unique_id=1792465652 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.8467242, 0, 0.5320321, 0, 1, 0, -0.5320321, 0, 0.8467242, 14.9944935, 0, -39.79604)
+wall = ExtResource("8_aw2a2")
+
+[node name="Outside6_Walkup" parent="Street/Curve5_Right" unique_id=1023078548 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.94388336, 0, 0.33027908, 0, 1, 0, -0.33027908, 0, 0.94388336, 24.476885, 0, -44.36252)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside7_Shop" parent="Street/Curve5_Right" unique_id=2046638390 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.9937122, 0, 0.111964524, 0, 1, 0, -0.111964524, 0, 0.9937122, 34.737667, 0, -46.704475)
+
+[node name="Inside1_Loft" parent="Street/Curve5_Right" unique_id=944707831 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881907, 8.124448, 0, -8.541029)
+wall = ExtResource("9_etv2o")
+
+[node name="Inside2_Walkup" parent="Street/Curve5_Right" unique_id=195941407 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, 16.665476, 0, -23.334524)
+
+[node name="Inside3_Loft" parent="Street/Curve5_Right" unique_id=1356635019 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, -0.9659258, 31.458971, 0, -31.875551)
+wall = ExtResource("9_etv2o")
+
+[node name="Lamp1" parent="Street/Curve5_Right" unique_id=632718014 instance=ExtResource("10_acb60")]
+transform = Transform3D(-0.15643452, 0, -0.98768836, 0, 1, 0, 0.98768836, 0, -0.15643452, 6.813672, 0, -5.256198)
+
+[node name="TrashCan1" parent="Street/Curve5_Right" unique_id=595761457 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, -4.913441, 0, -7.923562)
+
+[node name="Hydrant1" parent="Street/Curve5_Right" unique_id=1614221595 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 6.55049, 0, -9.347742)
+
+[node name="Lamp2" parent="Street/Curve5_Right" unique_id=1858713452 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.6293203, 0, 0.7771459, 0, 1, 0, -0.7771459, 0, 0.6293203, 3.9404278, 0, -29.200466)
+
+[node name="TrashCan2" parent="Street/Curve5_Right" unique_id=1530136923 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 13.769634, 0, -22.270338)
+
+[node name="Hydrant2" parent="Street/Curve5_Right" unique_id=2078153803 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 7.1571407, 0, -31.74266)
+
+[node name="Lamp3" parent="Street/Curve5_Right" unique_id=902941943 instance=ExtResource("10_acb60")]
+transform = Transform3D(-0.9335804, 0, -0.35836795, 0, 1, 0, 0.35836795, 0, -0.9335804, 27.958836, 0, -31.368301)
+
+[node name="TrashCan3" parent="Street/Curve5_Right" unique_id=1945091656 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 24.405285, 0, -42.85796)
+
+[node name="Hydrant3" parent="Street/Curve5_Right" unique_id=1240532425 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 31.370626, 0, -33.641994)
+
+[node name="Straight18" parent="Street" unique_id=321655788 instance=ExtResource("4_luei8")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 220, 0, 39.999996)
+
+[node name="Left1_Brownstone" parent="Street/Straight18" unique_id=2032329593 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Left2_Loft" parent="Street/Straight18" unique_id=942175708 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("9_etv2o")
+
+[node name="Right_Tower" parent="Street/Straight18" unique_id=907152757 instance=ExtResource("20_ns5l4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -10)
+wall = ExtResource("8_aw2a2")
+
+[node name="Lamp1" parent="Street/Straight18" unique_id=1619224996 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight18" unique_id=94466774 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight18" unique_id=1022512905 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -6)
+
+[node name="LaunchRamp" parent="Street/Straight18" unique_id=1865800379 instance=ExtResource("21_r5kmx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6)
+
+[node name="SurfStart" type="Marker3D" parent="Street/Straight18" unique_id=573088968 groups=["surf_start"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.1, -35.5)
+
+[node name="SurfRamp1" parent="Street/Straight18" unique_id=1161644785 instance=ExtResource("22_2http")]
+transform = Transform3D(1, 0, 0, 0, 0.99254614, 0.12186935, 0, -0.12186935, 0.99254614, 0, 13.9, -37.5)
+half_width = 5.0
+
+[node name="SurfRamp2" parent="Street/Straight18" unique_id=1796958162 instance=ExtResource("22_2http")]
+transform = Transform3D(1, 0, 0, 0, 0.99254614, 0.12186935, 0, -0.12186935, 0.99254614, 0, 4.8, -88.5)
+half_width = 5.0
+
+[node name="Straight19" parent="Street" unique_id=1475930953 instance=ExtResource("4_luei8")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 200, 0, 39.999992)
+
+[node name="Left1_Loft" parent="Street/Straight19" unique_id=167095687 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("2_a5pkr")
+
+[node name="Left2_Brownstone" parent="Street/Straight19" unique_id=1579976304 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right1_Brownstone" parent="Street/Straight19" unique_id=609024353 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+
+[node name="Right2_Shop" parent="Street/Straight19" unique_id=98521515 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("8_aw2a2")
+
+[node name="Straight20" parent="Street" unique_id=198016126 instance=ExtResource("4_luei8")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 180, 0, 39.99999)
+
+[node name="Left_Office" parent="Street/Straight20" unique_id=374257226 instance=ExtResource("16_s7dqe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("15_1jea7")
+
+[node name="Right1_Brownstone" parent="Street/Straight20" unique_id=1411021942 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right2_Loft" parent="Street/Straight20" unique_id=458631006 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("9_etv2o")
+
+[node name="Straight21" parent="Street" unique_id=1173944514 instance=ExtResource("4_luei8")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 160, 0, 39.999985)
+
+[node name="Left1_Shop" parent="Street/Straight21" unique_id=1912606727 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Left2_Loft" parent="Street/Straight21" unique_id=599388526 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("2_a5pkr")
+
+[node name="Right1_Brownstone" parent="Street/Straight21" unique_id=570136119 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+
+[node name="Right2_Loft" parent="Street/Straight21" unique_id=623831272 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+
+[node name="Straight22" parent="Street" unique_id=1008767006 instance=ExtResource("4_luei8")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 140, 0, 39.99998)
+
+[node name="Left_Office" parent="Street/Straight22" unique_id=272404272 instance=ExtResource("16_s7dqe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("9_etv2o")
+
+[node name="Right1_Shop" parent="Street/Straight22" unique_id=1344094023 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right2_Loft" parent="Street/Straight22" unique_id=1617178290 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+
+[node name="Straight23" parent="Street" unique_id=1840597038 instance=ExtResource("4_luei8")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 120, 0, 39.999977)
+
+[node name="Left_Office" parent="Street/Straight23" unique_id=598444956 instance=ExtResource("16_s7dqe")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -10)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right1_Loft" parent="Street/Straight23" unique_id=2028178862 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+
+[node name="Right2_Shop" parent="Street/Straight23" unique_id=1803104675 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("8_aw2a2")
+
+[node name="Straight24" parent="Street" unique_id=682445480 instance=ExtResource("4_luei8")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 100, 0, 39.999973)
+
+[node name="Left1_Shop" parent="Street/Straight24" unique_id=1668232888 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+
+[node name="Left2_Loft" parent="Street/Straight24" unique_id=1866546561 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+
+[node name="Right1_Brownstone" parent="Street/Straight24" unique_id=2086976267 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Right2_Shop" parent="Street/Straight24" unique_id=582224018 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+
+[node name="Straight25" parent="Street" unique_id=1726243552 instance=ExtResource("4_luei8")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 80, 0, 39.99997)
+
+[node name="Left1_Brownstone" parent="Street/Straight25" unique_id=1528071122 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+
+[node name="Left2_Shop" parent="Street/Straight25" unique_id=1099903181 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+wall = ExtResource("15_1jea7")
+
+[node name="Right1_Brownstone" parent="Street/Straight25" unique_id=729925114 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("2_a5pkr")
+
+[node name="Right2_Shop" parent="Street/Straight25" unique_id=613102076 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("9_etv2o")
+
+[node name="Straight26" parent="Street" unique_id=1810117192 instance=ExtResource("4_luei8")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 60, 0, 39.999966)
+
+[node name="Left1_Loft" parent="Street/Straight26" unique_id=559824151 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -5)
+wall = ExtResource("8_aw2a2")
+
+[node name="Left2_Shop" parent="Street/Straight26" unique_id=1251925615 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 0, -15)
+
+[node name="Right1_Loft" parent="Street/Straight26" unique_id=99481075 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -5)
+wall = ExtResource("9_etv2o")
+
+[node name="Right2_Loft" parent="Street/Straight26" unique_id=785235642 instance=ExtResource("17_ajfto")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7, 0, -15)
+wall = ExtResource("8_aw2a2")
+
+[node name="Lamp1" parent="Street/Straight26" unique_id=1103401709 instance=ExtResource("10_acb60")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.4, 0, -2)
+
+[node name="TrashCan1" parent="Street/Straight26" unique_id=2022316687 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 0, -2.8)
+
+[node name="Hydrant1" parent="Street/Straight26" unique_id=1934395815 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -6)
+
+[node name="CarRight" parent="Street/Straight26" unique_id=547353886 instance=ExtResource("13_g38wj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 0, -12)
+
+[node name="Curve6_Right" parent="Street" unique_id=504582511 instance=ExtResource("19_yehdf")]
+transform = Transform3D(1.3113416e-07, 0, 1, 0, 1, 0, -1, 0, 1.3113416e-07, 40, 0, 39.99996)
+radius = 40.0
+angle = 90.0
+
+[node name="Outside1_Walkup" parent="Street/Curve6_Right" unique_id=990974616 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.111964434, 0, 0.9937122, 0, 1, 0, -0.9937122, 0, 0.111964434, -6.7044735, 0, -5.2623305)
+wall = ExtResource("2_a5pkr")
+
+[node name="Outside2_Shop" parent="Street/Curve6_Right" unique_id=1715989915 instance=ExtResource("7_grb5t")]
+transform = Transform3D(0.33027902, 0, 0.94388336, 0, 1, 0, -0.94388336, 0, 0.33027902, -4.3625164, 0, -15.523116)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside3_Brownstone" parent="Street/Curve6_Right" unique_id=1459189210 instance=ExtResource("6_tba5q")]
+transform = Transform3D(0.532032, 0, 0.8467242, 0, 1, 0, -0.8467242, 0, 0.532032, 0.20396233, 0, -25.005507)
+wall = ExtResource("8_aw2a2")
+
+[node name="Outside4_Walkup" parent="Street/Curve6_Right" unique_id=1683053150 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.7071067, 0, 0.7071068, 0, 1, 0, -0.7071068, 0, 0.7071067, 6.765981, 0, -33.23402)
+wall = ExtResource("15_1jea7")
+
+[node name="Outside5_Walkup" parent="Street/Curve6_Right" unique_id=1978609809 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.8467242, 0, 0.5320321, 0, 1, 0, -0.5320321, 0, 0.8467242, 14.9944935, 0, -39.79604)
+
+[node name="Outside6_Walkup" parent="Street/Curve6_Right" unique_id=952364259 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.94388336, 0, 0.33027908, 0, 1, 0, -0.33027908, 0, 0.94388336, 24.476885, 0, -44.36252)
+wall = ExtResource("2_a5pkr")
+
+[node name="Outside7_Walkup" parent="Street/Curve6_Right" unique_id=2001800422 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(0.9937122, 0, 0.111964524, 0, 1, 0, -0.111964524, 0, 0.9937122, 34.737667, 0, -46.704475)
+wall = ExtResource("15_1jea7")
+
+[node name="Inside1_Brownstone" parent="Street/Curve6_Right" unique_id=1358265658 instance=ExtResource("6_tba5q")]
+transform = Transform3D(-0.25881907, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, -0.25881907, 8.124448, 0, -8.541029)
+
+[node name="Inside2_Shop" parent="Street/Curve6_Right" unique_id=505288431 instance=ExtResource("7_grb5t")]
+transform = Transform3D(-0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, -0.7071068, 16.665476, 0, -23.334524)
+wall = ExtResource("8_aw2a2")
+
+[node name="Inside3_Walkup" parent="Street/Curve6_Right" unique_id=1416547843 instance=ExtResource("5_ii7cx")]
+transform = Transform3D(-0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, -0.9659258, 31.458971, 0, -31.875551)
+wall = ExtResource("2_a5pkr")
+
+[node name="Lamp1" parent="Street/Curve6_Right" unique_id=917559886 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.15643443, 0, 0.98768836, 0, 1, 0, -0.98768836, 0, 0.15643443, -5.828739, 0, -7.258559)
+
+[node name="TrashCan1" parent="Street/Curve6_Right" unique_id=812105857 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, 6.148669, 0, -6.1714964)
+
+[node name="Hydrant1" parent="Street/Curve6_Right" unique_id=2033051956 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.98768836, 0, -0.15643448, 0, 1, 0, 0.15643448, 0, 0.98768836, -4.3140817, 0, -11.0685215)
+
+[node name="Lamp2" parent="Street/Curve6_Right" unique_id=941592445 instance=ExtResource("10_acb60")]
+transform = Transform3D(-0.62932044, 0, -0.7771459, 0, 1, 0, 0.7771459, 0, -0.62932044, 13.887896, 0, -21.145164)
+
+[node name="TrashCan2" parent="Street/Curve6_Right" unique_id=2063063623 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 5.0656013, 0, -29.318726)
+
+[node name="Hydrant2" parent="Street/Curve6_Right" unique_id=889279999 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.7771459, 0, -0.6293204, 0, 1, 0, 0.6293204, 0, 0.7771459, 15.705746, 0, -24.820137)
+
+[node name="Lamp3" parent="Street/Curve6_Right" unique_id=1966071684 instance=ExtResource("10_acb60")]
+transform = Transform3D(0.9335804, 0, 0.358368, 0, 1, 0, -0.358368, 0, 0.9335804, 23.371727, 0, -43.31813)
+
+[node name="TrashCan3" parent="Street/Curve6_Right" unique_id=785182801 instance=ExtResource("11_8aa1u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 28.419006, 0, -32.40186)
+
+[node name="Hydrant3" parent="Street/Curve6_Right" unique_id=761873462 instance=ExtResource("12_x2n5u")]
+transform = Transform3D(0.35836798, 0, -0.9335804, 0, 1, 0, 0.9335804, 0, 0.35836798, 27.42858, 0, -43.91138)
+
+[node name="Skyline" type="Node3D" parent="." unique_id=2106333746]
+
+[node name="Block01" type="CSGBox3D" parent="Skyline" unique_id=405679118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 17.5, -209)
+use_collision = true
+size = Vector3(22, 35, 25)
+material = ExtResource("9_etv2o")
+
+[node name="Block02" type="CSGBox3D" parent="Skyline" unique_id=1832753521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 19, -180)
+use_collision = true
+size = Vector3(19, 38, 19)
+material = ExtResource("9_etv2o")
+
+[node name="Block03" type="CSGBox3D" parent="Skyline" unique_id=1624270506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 15.5, -151)
+use_collision = true
+size = Vector3(19, 31, 19)
+material = ExtResource("9_etv2o")
+
+[node name="Block04" type="CSGBox3D" parent="Skyline" unique_id=879325634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 28.5, -122)
+use_collision = true
+size = Vector3(21, 57, 22)
+material = ExtResource("9_etv2o")
+
+[node name="Block05" type="CSGBox3D" parent="Skyline" unique_id=1702514419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 25.5, -93)
+use_collision = true
+size = Vector3(25, 51, 18)
+material = ExtResource("9_etv2o")
+
+[node name="Block06" type="CSGBox3D" parent="Skyline" unique_id=1475343089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 24, -64)
+use_collision = true
+size = Vector3(25, 48, 22)
+material = ExtResource("15_1jea7")
+
+[node name="Block07" type="CSGBox3D" parent="Skyline" unique_id=622924281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 19, -35)
+use_collision = true
+size = Vector3(25, 38, 22)
+material = ExtResource("9_etv2o")
+
+[node name="Block08" type="CSGBox3D" parent="Skyline" unique_id=550449998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 26.5, -6)
+use_collision = true
+size = Vector3(24, 53, 18)
+material = ExtResource("15_1jea7")
+
+[node name="Block09" type="CSGBox3D" parent="Skyline" unique_id=598582776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 27.5, 23)
+use_collision = true
+size = Vector3(22, 55, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block10" type="CSGBox3D" parent="Skyline" unique_id=775326480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 33, -238)
+use_collision = true
+size = Vector3(21, 66, 23)
+material = ExtResource("2_a5pkr")
+
+[node name="Block11" type="CSGBox3D" parent="Skyline" unique_id=1845248003]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 14.5, -209)
+use_collision = true
+size = Vector3(22, 29, 20)
+material = ExtResource("8_aw2a2")
+
+[node name="Block12" type="CSGBox3D" parent="Skyline" unique_id=524115507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 16, -180)
+use_collision = true
+size = Vector3(21, 32, 19)
+material = ExtResource("8_aw2a2")
+
+[node name="Block13" type="CSGBox3D" parent="Skyline" unique_id=1929439299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 26, -151)
+use_collision = true
+size = Vector3(18, 52, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block14" type="CSGBox3D" parent="Skyline" unique_id=967921104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 28.5, -122)
+use_collision = true
+size = Vector3(24, 57, 25)
+material = ExtResource("15_1jea7")
+
+[node name="Block15" type="CSGBox3D" parent="Skyline" unique_id=93459803]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 16, -93)
+use_collision = true
+size = Vector3(23, 32, 23)
+material = ExtResource("2_a5pkr")
+
+[node name="Block16" type="CSGBox3D" parent="Skyline" unique_id=433026402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 27, -64)
+use_collision = true
+size = Vector3(24, 54, 25)
+material = ExtResource("15_1jea7")
+
+[node name="Block17" type="CSGBox3D" parent="Skyline" unique_id=1557253580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 22.5, -35)
+use_collision = true
+size = Vector3(23, 45, 22)
+material = ExtResource("2_a5pkr")
+
+[node name="Block18" type="CSGBox3D" parent="Skyline" unique_id=1908244863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 26, -6)
+use_collision = true
+size = Vector3(22, 52, 21)
+material = ExtResource("8_aw2a2")
+
+[node name="Block19" type="CSGBox3D" parent="Skyline" unique_id=974394825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 28.5, 23)
+use_collision = true
+size = Vector3(23, 57, 22)
+material = ExtResource("8_aw2a2")
+
+[node name="Block20" type="CSGBox3D" parent="Skyline" unique_id=40597724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 18, 52)
+use_collision = true
+size = Vector3(23, 36, 20)
+material = ExtResource("2_a5pkr")
+
+[node name="Block21" type="CSGBox3D" parent="Skyline" unique_id=1181156463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67, 16, 81)
+use_collision = true
+size = Vector3(22, 32, 20)
+material = ExtResource("15_1jea7")
+
+[node name="Block22" type="CSGBox3D" parent="Skyline" unique_id=24534510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 28.5, -267)
+use_collision = true
+size = Vector3(21, 57, 23)
+material = ExtResource("15_1jea7")
+
+[node name="Block23" type="CSGBox3D" parent="Skyline" unique_id=1522843625]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 21, -238)
+use_collision = true
+size = Vector3(23, 42, 22)
+material = ExtResource("2_a5pkr")
+
+[node name="Block24" type="CSGBox3D" parent="Skyline" unique_id=2094404450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 35.5, -209)
+use_collision = true
+size = Vector3(23, 71, 23)
+material = ExtResource("8_aw2a2")
+
+[node name="Block25" type="CSGBox3D" parent="Skyline" unique_id=744846748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 22.5, 52)
+use_collision = true
+size = Vector3(20, 45, 19)
+material = ExtResource("2_a5pkr")
+
+[node name="Block26" type="CSGBox3D" parent="Skyline" unique_id=412565241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 18.5, 81)
+use_collision = true
+size = Vector3(22, 37, 24)
+material = ExtResource("15_1jea7")
+
+[node name="Block27" type="CSGBox3D" parent="Skyline" unique_id=1859913819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 13, 110)
+use_collision = true
+size = Vector3(21, 26, 19)
+material = ExtResource("15_1jea7")
+
+[node name="Block28" type="CSGBox3D" parent="Skyline" unique_id=1383036880]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 30, -296)
+use_collision = true
+size = Vector3(19, 60, 20)
+material = ExtResource("9_etv2o")
+
+[node name="Block29" type="CSGBox3D" parent="Skyline" unique_id=1967812748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 33, -267)
+use_collision = true
+size = Vector3(20, 66, 18)
+material = ExtResource("2_a5pkr")
+
+[node name="Block30" type="CSGBox3D" parent="Skyline" unique_id=1704254223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 25, -238)
+use_collision = true
+size = Vector3(23, 50, 19)
+material = ExtResource("9_etv2o")
+
+[node name="Block31" type="CSGBox3D" parent="Skyline" unique_id=51344999]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 37, 81)
+use_collision = true
+size = Vector3(18, 74, 21)
+material = ExtResource("2_a5pkr")
+
+[node name="Block32" type="CSGBox3D" parent="Skyline" unique_id=895909396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 34.5, 110)
+use_collision = true
+size = Vector3(25, 69, 24)
+material = ExtResource("2_a5pkr")
+
+[node name="Block33" type="CSGBox3D" parent="Skyline" unique_id=1129276417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 18, -296)
+use_collision = true
+size = Vector3(21, 36, 25)
+material = ExtResource("8_aw2a2")
+
+[node name="Block34" type="CSGBox3D" parent="Skyline" unique_id=1253479110]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 28, -267)
+use_collision = true
+size = Vector3(20, 56, 23)
+material = ExtResource("8_aw2a2")
+
+[node name="Block35" type="CSGBox3D" parent="Skyline" unique_id=581298357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 30.5, 110)
+use_collision = true
+size = Vector3(20, 61, 21)
+material = ExtResource("8_aw2a2")
+
+[node name="Block36" type="CSGBox3D" parent="Skyline" unique_id=430465155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 24, 139)
+use_collision = true
+size = Vector3(19, 48, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block37" type="CSGBox3D" parent="Skyline" unique_id=2132690051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 31.5, -296)
+use_collision = true
+size = Vector3(18, 63, 19)
+material = ExtResource("2_a5pkr")
+
+[node name="Block38" type="CSGBox3D" parent="Skyline" unique_id=1326537259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 14.5, -267)
+use_collision = true
+size = Vector3(23, 29, 24)
+material = ExtResource("9_etv2o")
+
+[node name="Block39" type="CSGBox3D" parent="Skyline" unique_id=1185231185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 24, -151)
+use_collision = true
+size = Vector3(19, 48, 21)
+material = ExtResource("15_1jea7")
+
+[node name="Block40" type="CSGBox3D" parent="Skyline" unique_id=1473760205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 23.5, -122)
+use_collision = true
+size = Vector3(18, 47, 23)
+material = ExtResource("2_a5pkr")
+
+[node name="Block41" type="CSGBox3D" parent="Skyline" unique_id=871596969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 32.5, -93)
+use_collision = true
+size = Vector3(24, 65, 20)
+material = ExtResource("2_a5pkr")
+
+[node name="Block42" type="CSGBox3D" parent="Skyline" unique_id=1710200123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 15.5, -64)
+use_collision = true
+size = Vector3(18, 31, 23)
+material = ExtResource("2_a5pkr")
+
+[node name="Block43" type="CSGBox3D" parent="Skyline" unique_id=471889452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 19, -35)
+use_collision = true
+size = Vector3(22, 38, 19)
+material = ExtResource("2_a5pkr")
+
+[node name="Block44" type="CSGBox3D" parent="Skyline" unique_id=890709426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 16.5, -6)
+use_collision = true
+size = Vector3(23, 33, 21)
+material = ExtResource("2_a5pkr")
+
+[node name="Block45" type="CSGBox3D" parent="Skyline" unique_id=1477984771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 19.5, 110)
+use_collision = true
+size = Vector3(21, 39, 21)
+material = ExtResource("8_aw2a2")
+
+[node name="Block46" type="CSGBox3D" parent="Skyline" unique_id=1513317565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49, 22, 139)
+use_collision = true
+size = Vector3(21, 44, 23)
+material = ExtResource("15_1jea7")
+
+[node name="Block47" type="CSGBox3D" parent="Skyline" unique_id=1220471513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 36.5, -296)
+use_collision = true
+size = Vector3(19, 73, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block48" type="CSGBox3D" parent="Skyline" unique_id=1697200889]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 16.5, -267)
+use_collision = true
+size = Vector3(21, 33, 25)
+material = ExtResource("9_etv2o")
+
+[node name="Block49" type="CSGBox3D" parent="Skyline" unique_id=1661049800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 33.5, -151)
+use_collision = true
+size = Vector3(23, 67, 18)
+material = ExtResource("15_1jea7")
+
+[node name="Block50" type="CSGBox3D" parent="Skyline" unique_id=1706409967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 15.5, -122)
+use_collision = true
+size = Vector3(19, 31, 24)
+material = ExtResource("9_etv2o")
+
+[node name="Block51" type="CSGBox3D" parent="Skyline" unique_id=1222212754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 34.5, -93)
+use_collision = true
+size = Vector3(19, 69, 22)
+material = ExtResource("15_1jea7")
+
+[node name="Block52" type="CSGBox3D" parent="Skyline" unique_id=401841051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 28, -64)
+use_collision = true
+size = Vector3(20, 56, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block53" type="CSGBox3D" parent="Skyline" unique_id=1062955390]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 32, -35)
+use_collision = true
+size = Vector3(19, 64, 25)
+material = ExtResource("2_a5pkr")
+
+[node name="Block54" type="CSGBox3D" parent="Skyline" unique_id=1922340006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 20.5, -6)
+use_collision = true
+size = Vector3(24, 41, 20)
+material = ExtResource("9_etv2o")
+
+[node name="Block55" type="CSGBox3D" parent="Skyline" unique_id=725276054]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 18.5, 110)
+use_collision = true
+size = Vector3(19, 37, 20)
+material = ExtResource("15_1jea7")
+
+[node name="Block56" type="CSGBox3D" parent="Skyline" unique_id=1211624933]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 78, 32.5, 139)
+use_collision = true
+size = Vector3(22, 65, 20)
+material = ExtResource("2_a5pkr")
+
+[node name="Block57" type="CSGBox3D" parent="Skyline" unique_id=220333075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 36, -296)
+use_collision = true
+size = Vector3(24, 72, 22)
+material = ExtResource("8_aw2a2")
+
+[node name="Block58" type="CSGBox3D" parent="Skyline" unique_id=1800014595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 26.5, -267)
+use_collision = true
+size = Vector3(23, 53, 20)
+material = ExtResource("8_aw2a2")
+
+[node name="Block59" type="CSGBox3D" parent="Skyline" unique_id=625307984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 14, -64)
+use_collision = true
+size = Vector3(23, 28, 19)
+material = ExtResource("2_a5pkr")
+
+[node name="Block60" type="CSGBox3D" parent="Skyline" unique_id=276922348]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 21, -35)
+use_collision = true
+size = Vector3(23, 42, 22)
+material = ExtResource("9_etv2o")
+
+[node name="Block61" type="CSGBox3D" parent="Skyline" unique_id=1270557601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 17.5, -6)
+use_collision = true
+size = Vector3(21, 35, 19)
+material = ExtResource("15_1jea7")
+
+[node name="Block62" type="CSGBox3D" parent="Skyline" unique_id=1768282018]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 26.5, 110)
+use_collision = true
+size = Vector3(19, 53, 24)
+material = ExtResource("2_a5pkr")
+
+[node name="Block63" type="CSGBox3D" parent="Skyline" unique_id=2120676202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107, 15.5, 139)
+use_collision = true
+size = Vector3(18, 31, 19)
+material = ExtResource("8_aw2a2")
+
+[node name="Block64" type="CSGBox3D" parent="Skyline" unique_id=1346957697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 15.5, -296)
+use_collision = true
+size = Vector3(21, 31, 23)
+material = ExtResource("9_etv2o")
+
+[node name="Block65" type="CSGBox3D" parent="Skyline" unique_id=272842622]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 26, -267)
+use_collision = true
+size = Vector3(23, 52, 21)
+material = ExtResource("8_aw2a2")
+
+[node name="Block66" type="CSGBox3D" parent="Skyline" unique_id=320825947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 22.5, -238)
+use_collision = true
+size = Vector3(19, 45, 21)
+material = ExtResource("15_1jea7")
+
+[node name="Block67" type="CSGBox3D" parent="Skyline" unique_id=70472696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 17.5, -35)
+use_collision = true
+size = Vector3(25, 35, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block68" type="CSGBox3D" parent="Skyline" unique_id=1202974978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 27, -6)
+use_collision = true
+size = Vector3(18, 54, 21)
+material = ExtResource("8_aw2a2")
+
+[node name="Block69" type="CSGBox3D" parent="Skyline" unique_id=338056729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 30.5, 110)
+use_collision = true
+size = Vector3(23, 61, 23)
+material = ExtResource("2_a5pkr")
+
+[node name="Block70" type="CSGBox3D" parent="Skyline" unique_id=1905657704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 136, 28.5, 139)
+use_collision = true
+size = Vector3(25, 57, 20)
+material = ExtResource("2_a5pkr")
+
+[node name="Block71" type="CSGBox3D" parent="Skyline" unique_id=384419394]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 22.5, -267)
+use_collision = true
+size = Vector3(19, 45, 21)
+material = ExtResource("2_a5pkr")
+
+[node name="Block72" type="CSGBox3D" parent="Skyline" unique_id=1550068907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 26, -238)
+use_collision = true
+size = Vector3(19, 52, 19)
+material = ExtResource("15_1jea7")
+
+[node name="Block73" type="CSGBox3D" parent="Skyline" unique_id=757675228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 37, -35)
+use_collision = true
+size = Vector3(19, 74, 22)
+material = ExtResource("9_etv2o")
+
+[node name="Block74" type="CSGBox3D" parent="Skyline" unique_id=2129126157]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 17, -6)
+use_collision = true
+size = Vector3(24, 34, 20)
+material = ExtResource("8_aw2a2")
+
+[node name="Block75" type="CSGBox3D" parent="Skyline" unique_id=196171669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 28, 110)
+use_collision = true
+size = Vector3(22, 56, 19)
+material = ExtResource("15_1jea7")
+
+[node name="Block76" type="CSGBox3D" parent="Skyline" unique_id=293189468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 33.5, 139)
+use_collision = true
+size = Vector3(20, 67, 22)
+material = ExtResource("8_aw2a2")
+
+[node name="Block77" type="CSGBox3D" parent="Skyline" unique_id=512563513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 22, -267)
+use_collision = true
+size = Vector3(23, 44, 22)
+material = ExtResource("9_etv2o")
+
+[node name="Block78" type="CSGBox3D" parent="Skyline" unique_id=47111745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 15, -238)
+use_collision = true
+size = Vector3(20, 30, 23)
+material = ExtResource("8_aw2a2")
+
+[node name="Block79" type="CSGBox3D" parent="Skyline" unique_id=2116013260]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 21, -209)
+use_collision = true
+size = Vector3(18, 42, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block80" type="CSGBox3D" parent="Skyline" unique_id=1370926872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 25, -180)
+use_collision = true
+size = Vector3(21, 50, 24)
+material = ExtResource("9_etv2o")
+
+[node name="Block81" type="CSGBox3D" parent="Skyline" unique_id=1448989165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 24.5, -151)
+use_collision = true
+size = Vector3(18, 49, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block82" type="CSGBox3D" parent="Skyline" unique_id=775506992]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 19, -35)
+use_collision = true
+size = Vector3(23, 38, 22)
+material = ExtResource("8_aw2a2")
+
+[node name="Block83" type="CSGBox3D" parent="Skyline" unique_id=297907143]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 28, -6)
+use_collision = true
+size = Vector3(20, 56, 22)
+material = ExtResource("9_etv2o")
+
+[node name="Block84" type="CSGBox3D" parent="Skyline" unique_id=1590668039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 34.5, 110)
+use_collision = true
+size = Vector3(20, 69, 21)
+material = ExtResource("15_1jea7")
+
+[node name="Block85" type="CSGBox3D" parent="Skyline" unique_id=1945194849]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 194, 13.5, 139)
+use_collision = true
+size = Vector3(25, 27, 20)
+material = ExtResource("2_a5pkr")
+
+[node name="Block86" type="CSGBox3D" parent="Skyline" unique_id=728036736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 223, 18.5, -209)
+use_collision = true
+size = Vector3(19, 37, 25)
+material = ExtResource("15_1jea7")
+
+[node name="Block87" type="CSGBox3D" parent="Skyline" unique_id=544689189]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 223, 33, -180)
+use_collision = true
+size = Vector3(23, 66, 23)
+material = ExtResource("9_etv2o")
+
+[node name="Block88" type="CSGBox3D" parent="Skyline" unique_id=2098179939]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 223, 14.5, -151)
+use_collision = true
+size = Vector3(23, 29, 23)
+material = ExtResource("8_aw2a2")
+
+[node name="Block89" type="CSGBox3D" parent="Skyline" unique_id=1993068353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 223, 29.5, 110)
+use_collision = true
+size = Vector3(20, 59, 20)
+material = ExtResource("15_1jea7")
+
+[node name="Block90" type="CSGBox3D" parent="Skyline" unique_id=1105683510]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 223, 26.5, 139)
+use_collision = true
+size = Vector3(24, 53, 24)
+material = ExtResource("8_aw2a2")
+
+[node name="Block91" type="CSGBox3D" parent="Skyline" unique_id=648000042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252, 27.5, -180)
+use_collision = true
+size = Vector3(22, 55, 18)
+material = ExtResource("9_etv2o")
+
+[node name="Block92" type="CSGBox3D" parent="Skyline" unique_id=1658697595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252, 29.5, -151)
+use_collision = true
+size = Vector3(20, 59, 24)
+material = ExtResource("15_1jea7")
+
+[node name="Block93" type="CSGBox3D" parent="Skyline" unique_id=1635541562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252, 26, -122)
+use_collision = true
+size = Vector3(21, 52, 19)
+material = ExtResource("9_etv2o")
+
+[node name="Block94" type="CSGBox3D" parent="Skyline" unique_id=1036213407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252, 36.5, 81)
+use_collision = true
+size = Vector3(24, 73, 22)
+material = ExtResource("8_aw2a2")
+
+[node name="Block95" type="CSGBox3D" parent="Skyline" unique_id=131175211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252, 29.5, 110)
+use_collision = true
+size = Vector3(25, 59, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block96" type="CSGBox3D" parent="Skyline" unique_id=1615304519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 252, 31, 139)
+use_collision = true
+size = Vector3(19, 62, 18)
+material = ExtResource("2_a5pkr")
+
+[node name="Block97" type="CSGBox3D" parent="Skyline" unique_id=878281155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 37, -151)
+use_collision = true
+size = Vector3(19, 74, 21)
+material = ExtResource("9_etv2o")
+
+[node name="Block98" type="CSGBox3D" parent="Skyline" unique_id=50970227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 32, -122)
+use_collision = true
+size = Vector3(22, 64, 20)
+material = ExtResource("9_etv2o")
+
+[node name="Block99" type="CSGBox3D" parent="Skyline" unique_id=2077137728]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 18.5, 81)
+use_collision = true
+size = Vector3(23, 37, 24)
+material = ExtResource("8_aw2a2")
+
+[node name="Block100" type="CSGBox3D" parent="Skyline" unique_id=25726578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 281, 18.5, 110)
+use_collision = true
+size = Vector3(21, 37, 22)
+material = ExtResource("9_etv2o")
+
+[node name="Block101" type="CSGBox3D" parent="Skyline" unique_id=1162021952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 17, -151)
+use_collision = true
+size = Vector3(22, 34, 20)
+material = ExtResource("15_1jea7")
+
+[node name="Block102" type="CSGBox3D" parent="Skyline" unique_id=141966538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 13, -122)
+use_collision = true
+size = Vector3(23, 26, 23)
+material = ExtResource("2_a5pkr")
+
+[node name="Block103" type="CSGBox3D" parent="Skyline" unique_id=1026501434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 22, -93)
+use_collision = true
+size = Vector3(21, 44, 20)
+material = ExtResource("2_a5pkr")
+
+[node name="Block104" type="CSGBox3D" parent="Skyline" unique_id=1643676226]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 18.5, -64)
+use_collision = true
+size = Vector3(23, 37, 19)
+material = ExtResource("8_aw2a2")
+
+[node name="Block105" type="CSGBox3D" parent="Skyline" unique_id=1107243588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 25, -35)
+use_collision = true
+size = Vector3(23, 50, 20)
+material = ExtResource("9_etv2o")
+
+[node name="Block106" type="CSGBox3D" parent="Skyline" unique_id=765794075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 35, -6)
+use_collision = true
+size = Vector3(25, 70, 18)
+material = ExtResource("15_1jea7")
+
+[node name="Block107" type="CSGBox3D" parent="Skyline" unique_id=783025721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 36, 23)
+use_collision = true
+size = Vector3(22, 72, 20)
+material = ExtResource("15_1jea7")
+
+[node name="Block108" type="CSGBox3D" parent="Skyline" unique_id=2003030908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 15, 52)
+use_collision = true
+size = Vector3(21, 30, 22)
+material = ExtResource("15_1jea7")
+
+[node name="Block109" type="CSGBox3D" parent="Skyline" unique_id=1694615758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 36.5, 81)
+use_collision = true
+size = Vector3(21, 73, 22)
+material = ExtResource("15_1jea7")
+
+[node name="Block110" type="CSGBox3D" parent="Skyline" unique_id=819167081]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 310, 29, 110)
+use_collision = true
+size = Vector3(24, 58, 23)
+material = ExtResource("15_1jea7")
+
+[node name="Block111" type="CSGBox3D" parent="Skyline" unique_id=449894066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 29.5, -122)
+use_collision = true
+size = Vector3(18, 59, 22)
+material = ExtResource("9_etv2o")
+
+[node name="Block112" type="CSGBox3D" parent="Skyline" unique_id=1956505675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 26.5, -93)
+use_collision = true
+size = Vector3(23, 53, 24)
+material = ExtResource("2_a5pkr")
+
+[node name="Block113" type="CSGBox3D" parent="Skyline" unique_id=424788990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 17.5, -64)
+use_collision = true
+size = Vector3(24, 35, 24)
+material = ExtResource("2_a5pkr")
+
+[node name="Block114" type="CSGBox3D" parent="Skyline" unique_id=869522707]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 19.5, -35)
+use_collision = true
+size = Vector3(21, 39, 25)
+material = ExtResource("8_aw2a2")
+
+[node name="Block115" type="CSGBox3D" parent="Skyline" unique_id=1299353964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 32.5, -6)
+use_collision = true
+size = Vector3(20, 65, 22)
+material = ExtResource("9_etv2o")
+
+[node name="Block116" type="CSGBox3D" parent="Skyline" unique_id=45972790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 33.5, 23)
+use_collision = true
+size = Vector3(22, 67, 23)
+material = ExtResource("15_1jea7")
+
+[node name="Block117" type="CSGBox3D" parent="Skyline" unique_id=1853405467]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 22, 52)
+use_collision = true
+size = Vector3(24, 44, 25)
+material = ExtResource("2_a5pkr")
+
+[node name="Block118" type="CSGBox3D" parent="Skyline" unique_id=2093993754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 339, 31.5, 81)
+use_collision = true
+size = Vector3(18, 63, 22)
+material = ExtResource("15_1jea7")
+
+[node name="Player" parent="." unique_id=431474523 instance=ExtResource("23_vjxvu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -4)
+floor_max_angle = 0.79539883
+
+[node name="Game" parent="." unique_id=1005279672 instance=ExtResource("24_s7j0x")]

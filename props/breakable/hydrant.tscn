@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://art/low_poly/low_poly_prism.gd" id="1"]
+[ext_resource type="Material" path="res://art/materials/breakable.tres" id="2"]
+[ext_resource type="Script" path="res://props/breakable.gd" id="3"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="4"]
+
+[sub_resource type="PrimitiveMesh" id="post"]
+material = ExtResource("2")
+script = ExtResource("1")
+bottom_radius = 0.2
+top_radius = 0.16
+height = 0.7
+sides = 6
+
+[sub_resource type="PrimitiveMesh" id="cap"]
+material = ExtResource("4")
+script = ExtResource("1")
+bottom_radius = 0.22
+top_radius = 0.05
+height = 0.18
+sides = 6
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(0.45, 0.9, 0.45)
+
+[node name="Hydrant" type="StaticBody3D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3")
+
+[node name="Post" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+mesh = SubResource("post")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.79, 0)
+mesh = SubResource("cap")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("shape")

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://buildings/city/city_building.gd" id="1"]
+[ext_resource type="Material" path="res://art/materials/mid_dark.tres" id="2"]
+[ext_resource type="PackedScene" path="res://buildings/floors/floor_lobby.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://buildings/floors/floor_office.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://buildings/floors/roof_terrace.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://buildings/floors/floor_tower.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://buildings/floors/roof_tower.tscn" id="7"]
+
+[node name="Tower" type="Node3D"]
+script = ExtResource("1")
+wall = ExtResource("2")
+
+[node name="Floor01" parent="." instance=ExtResource("3")]
+
+[node name="Floor02" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="Floor03" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+
+[node name="Floor04" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.5, 0)
+
+[node name="Floor05" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14, 0)
+
+[node name="Floor06" parent="." instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.5, 0)
+
+[node name="Terrace" parent="." instance=ExtResource("5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21, 0)
+
+[node name="Floor07" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 21.2, -3)
+
+[node name="Floor08" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 24.7, -3)
+
+[node name="Floor09" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.2, -3)
+
+[node name="Floor10" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 31.7, -3)
+
+[node name="Floor11" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 35.2, -3)
+
+[node name="Floor12" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 38.7, -3)
+
+[node name="Floor13" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 42.2, -3)
+
+[node name="Floor14" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45.7, -3)
+
+[node name="Floor15" parent="." instance=ExtResource("6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 49.2, -3)
+
+[node name="Roof" parent="." instance=ExtResource("7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 52.7, -3)

@@ -1,5 +1,5 @@
 # GAME RULES
-# What ties a map together: adding up score, timing laps, resetting with R. Attached to game.tscn.
+# What ties a map together: adding up score, timing laps, resetting with R, hiding the text with F2. Attached to game.tscn.
 # Every map needs one game.tscn and one player.tscn.
 #
 # You don't wire anything up. It finds props, lap gates and the surf start by their groups when the map loads.
@@ -38,8 +38,8 @@ func _process(_delta: float) -> void:
 	var lap := "Lap: --"
 	if lap_start >= 0.0:
 		lap = "Lap: %.2f s" % (clock - lap_start)
-	elif last_lap > 0.0:
-		lap = "Last: %.2f s   Best: %.2f s" % [last_lap, best_lap]
+	if last_lap > 0.0:
+		lap += "   Last: %.2f s   Best: %.2f s" % [last_lap, best_lap]
 	hud.show_run(_speed(), lap)
 
 
@@ -48,7 +48,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed("surf_course") and surf_start:
+	if event.is_action_pressed("hide_hud"):
+		hud.visible = not hud.visible
+	elif event.is_action_pressed("surf_course") and surf_start:
 		player.teleport(surf_start.global_position)
 
 

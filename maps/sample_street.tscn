@@ -3,13 +3,18 @@
 [ext_resource type="PackedScene" path="res://map_pieces/lighting.tscn" id="1_xnk05"]
 [ext_resource type="Material" path="res://art/materials/pale.tres" id="2_ms84r"]
 [ext_resource type="PackedScene" path="res://map_pieces/road_segment.tscn" id="3_6f8i1"]
-[ext_resource type="Script" path="res://map_pieces/street.gd" id="3_hsqbw"]
+[ext_resource type="Script" path="res://map_pieces/chain.gd" id="3_hsqbw"]
 [ext_resource type="PackedScene" path="res://map_pieces/lap_gate.tscn" id="4_hsqbw"]
 [ext_resource type="PackedScene" path="res://buildings/lots/lot_cottage.tscn" id="5_rt6o6"]
 [ext_resource type="PackedScene" path="res://buildings/lots/lot_two_storey.tscn" id="6_a1nkr"]
+[ext_resource type="PackedScene" path="res://buildings/city/loft.tscn" id="6_sbrfs"]
 [ext_resource type="PackedScene" path="res://buildings/lots/lot_ranch.tscn" id="7_tvxs8"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="7_xg0sf"]
 [ext_resource type="PackedScene" path="res://props/solid/street_lamp.tscn" id="8_sbrfs"]
+[ext_resource type="PackedScene" path="res://buildings/city/tower.tscn" id="8_tfuaj"]
+[ext_resource type="PackedScene" path="res://buildings/city/walkup.tscn" id="9_ir71q"]
 [ext_resource type="PackedScene" path="res://props/breakable/car.tscn" id="9_xg0sf"]
+[ext_resource type="Material" path="res://art/materials/light.tres" id="10_k2fxa"]
 [ext_resource type="PackedScene" path="res://props/breakable/trash_can.tscn" id="10_tfuaj"]
 [ext_resource type="PackedScene" path="res://player/player.tscn" id="11_ir71q"]
 [ext_resource type="PackedScene" path="res://game/game.tscn" id="12_k2fxa"]
@@ -35,6 +40,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
 
 [node name="GateStart" parent="Street/Straight01" unique_id=1883247386 instance=ExtResource("4_hsqbw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+
+[node name="StartLoft" parent="Street/Straight01" unique_id=1618764845 instance=ExtResource("6_sbrfs")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 15, 0, 0.4999987)
+wall = ExtResource("7_xg0sf")
+
+[node name="StartTower" parent="Street/Straight01" unique_id=943553246 instance=ExtResource("8_tfuaj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0.5)
+
+[node name="StartWalkup" parent="Street/Straight01" unique_id=252505499 instance=ExtResource("9_ir71q")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -15, 0, 0.5000013)
+wall = ExtResource("10_k2fxa")
 
 [node name="Straight02" parent="Street" unique_id=1514477188 instance=ExtResource("3_6f8i1")]
 
@@ -585,6 +601,17 @@ transform = Transform3D(0.7071067, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.70710
 [node name="GateFinish" parent="Street/Straight22" unique_id=721801982 instance=ExtResource("4_hsqbw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 is_finish = true
+
+[node name="EndLoft" parent="Street/Straight22" unique_id=1964233316 instance=ExtResource("6_sbrfs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -20.5)
+wall = ExtResource("7_xg0sf")
+
+[node name="EndTower" parent="Street/Straight22" unique_id=389080819 instance=ExtResource("8_tfuaj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20.5)
+
+[node name="EndWalkup" parent="Street/Straight22" unique_id=1939026748 instance=ExtResource("9_ir71q")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, -20.5)
+wall = ExtResource("10_k2fxa")
 
 [node name="Player" parent="." unique_id=431474523 instance=ExtResource("11_ir71q")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)

@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://art/low_poly/low_poly_prism.gd" id="1"]
+[ext_resource type="Material" path="res://art/materials/mid.tres" id="2"]
+[ext_resource type="Material" path="res://art/materials/dark.tres" id="3"]
+
+[sub_resource type="PrimitiveMesh" id="tank"]
+material = ExtResource("2")
+script = ExtResource("1")
+bottom_radius = 1.5
+top_radius = 1.4
+height = 2.6
+sides = 8
+
+[sub_resource type="PrimitiveMesh" id="lid"]
+material = ExtResource("3")
+script = ExtResource("1")
+bottom_radius = 1.7
+top_radius = 0.0
+height = 1.0
+sides = 8
+
+[sub_resource type="PrimitiveMesh" id="leg"]
+material = ExtResource("3")
+script = ExtResource("1")
+bottom_radius = 0.1
+top_radius = 0.1
+height = 2.2
+sides = 4
+
+[sub_resource type="CylinderShape3D" id="shape"]
+height = 5.2
+radius = 1.45
+
+[node name="WaterTower" type="StaticBody3D"]
+
+[node name="Tank" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+mesh = SubResource("tank")
+
+[node name="Lid" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
+mesh = SubResource("lid")
+
+[node name="Leg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.1, -0.9)
+mesh = SubResource("leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.1, -0.9)
+mesh = SubResource("leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 1.1, 0.9)
+mesh = SubResource("leg")
+
+[node name="Leg4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 1.1, 0.9)
+mesh = SubResource("leg")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, 0)
+shape = SubResource("shape")

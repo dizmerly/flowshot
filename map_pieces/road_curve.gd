@@ -2,11 +2,15 @@
 # A bent piece of road. Attached to road_curve.tscn.
 #
 # Set Radius (bigger is gentler) and Angle (positive turns right, negative turns left) in the Inspector. The road redraws
-# itself and moves its End marker, which is where the next piece joins. See street.gd.
+# itself and moves its End marker, which is where the next piece joins. See chain.gd.
 
 @tool
 class_name RoadCurve
 extends Node3D
+
+# Loaded by path, not by class name: if Godot is open while files update, it can load a map before it has learned new class
+# names, and the curves would come out blank with the road after them out of place.
+const Bend := preload("res://art/low_poly/low_poly_bend.gd")
 
 @export_range(20, 200, 5) var radius := 60.0:
 	set(v):
@@ -40,7 +44,7 @@ func _rebuild() -> void:
 
 
 func _bend(strip: MeshInstance3D, offset: float, width: float, dash_spacing := 0.0) -> void:
-	var mesh := LowPolyBend.new()
+	var mesh := Bend.new()
 	mesh.radius = radius + offset
 	mesh.angle = angle
 	mesh.width = width

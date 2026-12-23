@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://art/low_poly/low_poly_boxes.gd" id="1"]
+[ext_resource type="Material" path="res://art/materials/dark.tres" id="2"]
+
+[sub_resource type="PrimitiveMesh" id="mesh"]
+material = ExtResource("2")
+script = ExtResource("1")
+boxes = Array[AABB]([AABB(-7, 0, -2, 14, 0.4, 4), AABB(-7, 0.4, -2, 14, 0.9, 0.2), AABB(-7, 0.4, 1.8, 14, 0.9, 0.2)])
+
+[sub_resource type="BoxShape3D" id="shape0"]
+size = Vector3(14, 0.4, 4)
+
+[sub_resource type="BoxShape3D" id="shape1"]
+size = Vector3(14, 0.9, 0.2)
+
+[sub_resource type="BoxShape3D" id="shape2"]
+size = Vector3(14, 0.9, 0.2)
+
+[node name="Skybridge" type="StaticBody3D"]
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("mesh")
+
+[node name="Shape1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("shape0")
+
+[node name="Shape2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, -1.9)
+shape = SubResource("shape1")
+
+[node name="Shape3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 1.9)
+shape = SubResource("shape2")
